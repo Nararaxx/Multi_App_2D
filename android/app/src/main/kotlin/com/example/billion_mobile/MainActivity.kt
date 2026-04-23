@@ -1,4 +1,4 @@
-package com.example.billion_mobile
+package com.billion.app
 
 import io.flutter.embedding.android.FlutterActivity
 

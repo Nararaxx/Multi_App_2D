@@ -1,19 +1,12 @@
-import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:path/path.dart' as p;
 import 'dart:io';
 
-part 'app_database.g.dart';
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'tables/courses.dart';
 
-class Courses extends Table {
-  IntColumn get id => integer()();
-  TextColumn get title => text()();
-  TextColumn get body => text()();
-  
-  @override
-  Set<Column> get primaryKey => {id};
-}
+part 'app_database.g.dart';
 
 @DriftDatabase(tables: [Courses])
 class AppDatabase extends _$AppDatabase {

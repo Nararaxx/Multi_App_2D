@@ -1,7 +1,48 @@
-import 'package:billion_mobile/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'app_colors.dart';
 
 class AppTheme {
+  static TextTheme buildTextTheme() {
+    return GoogleFonts.aBeeZeeTextTheme(
+      TextTheme(
+        // h1 -> displayLarge
+        displayLarge: TextStyle(
+          fontSize: 32,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textPrimary,
+        ),
+        // h2 -> displayMedium
+        displayMedium: TextStyle(
+          fontSize: 28,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textPrimary,
+        ),
+        // h3 -> displaySmall
+        displaySmall: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textPrimary,
+        ),
+        // h4 -> headlineMedium
+        headlineMedium: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
+
+        // bodyLg -> bodyLarge
+        bodyLarge: TextStyle(fontSize: 18, color: AppColors.textPrimary),
+        // body (Default) -> bodyMedium
+        bodyMedium: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+        // bodySm -> bodySmall
+        bodySmall: TextStyle(fontSize: 14, color: AppColors.textSecondary),
+        // bodyXs -> labelSmall (or custom)
+        labelSmall: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+      ),
+    );
+  }
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
@@ -9,6 +50,25 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         secondary: AppColors.secondary,
+        surface: Colors.white,
+      ),
+      // Typography ကို Design နဲ့ ဆင်အောင် ဝိုင်းတဲ့ Font သုံးသင့်တယ် (e.g. GoogleFonts.poppins)
+      textTheme: buildTextTheme(),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        color: Colors.white,
+      ),
+      // Button Style
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          minimumSize: const Size(double.infinity, 56),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
       ),
     );
   }

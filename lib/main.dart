@@ -3,7 +3,7 @@ import 'package:billion_mobile/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-void main() {
+Future<void> main() async {
   runApp(const ProviderScope(child: MyApp()));
 }
 
@@ -12,7 +12,6 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // getting the Router config from routerProvider
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
