@@ -15,6 +15,7 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
+  late Animation<double> _scaleAnimation;
   late Animation<double> _progressAnimation;
   String _version = "";
 
@@ -23,26 +24,34 @@ class _SplashScreenState extends State<SplashScreen>
     super.initState();
     _initPackageInfo();
 
-    // Set duration to match your splash timing (3 seconds)
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 3),
+      duration: const Duration(milliseconds: 2500),
     );
 
     _fadeAnimation = CurvedAnimation(
-      parent: _controller, 
-      curve: const Interval(0.0, 0.5, curve: Curves.easeIn),
+      parent: _controller,
+      curve: const Interval(0.0, 0.4, curve: Curves.easeIn),
     );
 
-    // Progress bar animation from 0.0 to 150.0 width
+    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.5, curve: Curves.bounceInOut),
+      ),
+    );
+
     _progressAnimation = Tween<double>(begin: 0, end: 150).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.4, 1.0, curve: Curves.easeInOutCirc),
+      ),
     );
 
     _controller.forward();
 
     Timer(const Duration(seconds: 3), () {
-      if (mounted) context.go('/onboarding');
+      if (mounted) context.go('/check-status');
     });
   }
 
@@ -66,94 +75,131 @@ class _SplashScreenState extends State<SplashScreen>
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: AppColors.primary,
+      backgroundColor: Colors.white,
       body: Stack(
         children: [
-          // Background Decorative Circle
+          // Background Decorative Soft Gradients
           Positioned(
-            top: -100,
-            right: -100,
+            top: -50,
+            left: -50,
+            child: CircleAvatar(
+              radius: 120,
+              backgroundColor: AppColors.primary.withValues(alpha: 0.03),
+            ),
+          ),
+          Positioned(
+            bottom: 100,
+            right: -80,
             child: CircleAvatar(
               radius: 150,
-              backgroundColor: Colors.white.withValues(alpha: 0.05),
+              backgroundColor: AppColors.primary.withValues(alpha: 0.03),
             ),
           ),
 
           Center(
             child: FadeTransition(
               opacity: _fadeAnimation,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Logo Area
-                  Image.asset(
-                    'assets/images/icon.png',
-                    width: 120,
-                    height: 120,
-                  ),
-                  const SizedBox(height: 10),
-                  // App Name
-                  Text(
-                    'BILLION',
-                    style: textTheme.displaySmall?.copyWith(
-                      color: Colors.white,
-                      letterSpacing: 4,
-                      fontWeight: FontWeight.w900,
+              child: ScaleTransition(
+                scale: _scaleAnimation,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Modern Logo Wrapper
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            blurRadius: 30,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
+                      ),
+                      child: Image.asset(
+                        'assets/images/icon.png',
+                        width: 100,
+                        height: 100,
+                        errorBuilder: (c, e, s) => Icon(
+                          Icons.school_rounded,
+                          size: 80,
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ),
-                  ),
-                  Text(
-                    'Japanese Language Academy',
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.8),
-                      letterSpacing: 1.2,
+                    
+                    const SizedBox(height: 30),
+                    
+                    // App Name Section
+                    Text(
+                      'BILLION',
+                      style: textTheme.displaySmall?.copyWith(
+                        color: AppColors.primary, // Darker color for light theme
+                        letterSpacing: 6,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Japanese Language Academy',
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: Colors.grey.shade600,
+                        letterSpacing: 1.5,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
 
-                  const SizedBox(height: 60),
+                    const SizedBox(height: 60),
 
-                  // FIXED: Modern Animated Line Indicator
-                  Container(
-                    width: 150,
-                    height: 6,
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.8),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: AnimatedBuilder(
-                      animation: _progressAnimation,
-                      builder: (context, child) {
-                        return Align(
-                          alignment: Alignment.centerLeft,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 1.0),
+                    // Modern Progress Bar
+                    Container(
+                      width: 150,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: AnimatedBuilder(
+                        animation: _progressAnimation,
+                        builder: (context, child) {
+                          return Align(
+                            alignment: Alignment.centerLeft,
                             child: Container(
                               width: _progressAnimation.value,
-                              height: 5,
+                              height: 4,
                               decoration: BoxDecoration(
-                                color: AppColors.primary,
+                                gradient: LinearGradient(
+                                  colors: [
+                                    AppColors.primary,
+                                    AppColors.primary.withValues(alpha: 0.6),
+                                  ],
+                                ),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
 
           // Bottom Version Text
           Positioned(
-            bottom: 40,
+            bottom: 50,
             left: 0,
             right: 0,
             child: Center(
               child: Text(
                 'Version $_version',
-                style: textTheme.labelSmall?.copyWith(color: Colors.white54),
+                style: textTheme.labelSmall?.copyWith(
+                  color: Colors.grey.shade400,
+                  letterSpacing: 1.2,
+                ),
               ),
             ),
           ),

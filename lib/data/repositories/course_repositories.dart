@@ -1,5 +1,5 @@
 import 'package:billion_mobile/models/course_model.dart';
-import 'package:billion_mobile/providers/course_provider.dart';
+import 'package:billion_mobile/features/course/providers/course_provider.dart';
 import 'package:billion_mobile/services/api_service.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

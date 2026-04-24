@@ -4,7 +4,7 @@ import 'app_colors.dart';
 
 class AppTheme {
   static TextTheme buildTextTheme() {
-    return GoogleFonts.aBeeZeeTextTheme(
+    return GoogleFonts.poppinsTextTheme(
       TextTheme(
         // h1 -> displayLarge
         displayLarge: TextStyle(

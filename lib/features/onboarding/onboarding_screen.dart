@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:billion_mobile/core/storage/local_storage.dart';
 import 'package:billion_mobile/core/theme/app_colors.dart';
 import 'package:billion_mobile/widgets/app_button.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,7 @@ class OnboardingScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: AppColors.primaryLight,
+      backgroundColor: AppColors.secondary,
       body: Stack(
         children: [
           Stack(
@@ -170,7 +171,12 @@ class OnboardingScreen extends StatelessWidget {
 
                         // Start Button (Using Theme's Elevated Button Style)
                         AppButton(
-                          onPressed: () => context.go('/home'),
+                          onPressed: () async {
+                            await LocalStorage.setOnboardingComplete();
+                            if (context.mounted) {
+                              context.go('/home');
+                            }
+                          },
                           text: "Let's get started",
                           backgroundColor: AppColors.background,
                           foregroundColor: AppColors.primaryDark,

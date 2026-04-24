@@ -1,8 +1,8 @@
 import 'package:billion_mobile/models/course_model.dart';
 import 'package:billion_mobile/services/api_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../data/local/app_database.dart';
-import '../data/repositories/course_repositories.dart';
+import '../../../data/local/app_database.dart';
+import '../../../data/repositories/course_repositories.dart';
 
 // Database Provider
 final databaseProvider = Provider<AppDatabase>((ref) {

@@ -1,4 +1,4 @@
-import 'package:billion_mobile/providers/course_provider.dart';
+import 'package:billion_mobile/features/course/providers/course_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
