@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Primary: Deep Navy
-  static const Color primary = Color(0xFF0F277D);
-  static const Color primaryLight = Color(0xFF3F51B5);
-  static const Color primaryDark = Color(0xFF081952);
+  static const Color primary = Color(0xFF0B2D72);
+  static const Color primaryLight = Color(0xFF0AC4E0);
+  static const Color primaryDark = Color(0xFF0B2D72);
 
   static const Color secondary = Color(0xFF7485C1); 
   static const Color secondaryContainer = Color(0xFFE8EAF6);
 
   // Backgrounds: Clean, slightly cool whites to match Navy
-  static const Color background = Color(0xFFF4F6FC);
+  static const Color background = Color.fromARGB(255, 236, 237, 238);
   static const Color cardBg = Colors.white;
 
   // Text: High contrast for readability

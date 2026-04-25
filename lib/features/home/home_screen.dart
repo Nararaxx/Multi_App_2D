@@ -1,4 +1,7 @@
-import 'package:billion_mobile/features/course/providers/course_provider.dart';
+import 'package:billion_mobile/features/home/widgets/home_carouse.dart';
+import 'package:billion_mobile/features/home/widgets/home_categories.dart';
+import 'package:billion_mobile/features/home/widgets/popular_courses_list.dart';
+import 'package:billion_mobile/widgets/layout/my_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,50 +10,31 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final coursesAsync = ref.watch(coursesProvider);
+
+    final List<String> imgList = [
+      'https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=1470&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=1471&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1517605817225-1a38c494d974?q=80&w=1470&auto=format&fit=crop',
+    ];
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Modern Course App'), centerTitle: true),
-      body: coursesAsync.when(
-        data: (courses) => RefreshIndicator(
-          onRefresh: () => ref.refresh(coursesProvider.future),
-          child: ListView.builder(
-            itemCount: courses.length,
-            itemBuilder: (context, index) {
-              final course = courses[index];
-              return Card(
-                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                child: ListTile(
-                  leading: CircleAvatar(child: Text('${course.id}')),
-                  title: Text(
-                    course.title,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  subtitle: Text(
-                    course.body,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  onTap: () {},
-                ),
-              );
-            },
-          ),
-        ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.wifi_off, size: 50, color: Colors.grey),
-              const SizedBox(height: 10),
-              Text('Error: $err'),
-              ElevatedButton(
-                onPressed: () => ref.invalidate(coursesProvider),
-                child: const Text('Retry'),
-              ),
-            ],
-          ),
+      appBar: const MyAppbar(
+        userName: "",
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // --- Carousel Section ---
+            HomeCarousel(imgList: imgList),
+            SizedBox(height: 12),
+            // --- Categories Section ---
+            HomeCategories(),
+            SizedBox(height: 12),
+            // popular courses list
+            PopularCoursesList(),
+            SizedBox(height: 48),
+          ],
         ),
       ),
     );

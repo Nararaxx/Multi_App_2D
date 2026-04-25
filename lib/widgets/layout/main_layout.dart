@@ -23,7 +23,7 @@ class MainLayout extends StatelessWidget {
   Widget _buildModernNav(BuildContext context, ThemeData theme) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
         child: Container(
           height: 60,
           decoration: BoxDecoration(
@@ -70,7 +70,7 @@ class MainLayout extends StatelessWidget {
                     navigationShell.currentIndex == 2
                         ? PhosphorIcons.heart(PhosphorIconsStyle.fill)
                         : PhosphorIcons.heart(),
-                    'Saved',
+                    'Favourites',
                   ),
                   _navItem(
                     context,

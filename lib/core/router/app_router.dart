@@ -1,7 +1,7 @@
 import 'package:billion_mobile/features/auth/login_screen.dart';
 import 'package:billion_mobile/features/course/course_detail_screen.dart';
 import 'package:billion_mobile/features/course/courses_screen.dart';
-import 'package:billion_mobile/features/course/favorite_courses_screen.dart';
+import 'package:billion_mobile/features/course/favorite_screen.dart';
 import 'package:billion_mobile/features/onboarding/onboarding_screen.dart';
 import 'package:billion_mobile/features/onboarding/splash_screen.dart';
 import 'package:billion_mobile/features/settings/setting_screen.dart';
@@ -59,7 +59,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/favourites',
-                builder: (context, state) => const FavoriteCoursesScreen(),
+                builder: (context, state) => const FavoriteScreen(),
               ),
             ],
           ),

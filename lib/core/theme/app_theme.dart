@@ -4,7 +4,7 @@ import 'app_colors.dart';
 
 class AppTheme {
   static TextTheme buildTextTheme() {
-    return GoogleFonts.poppinsTextTheme(
+    return GoogleFonts.plusJakartaSansTextTheme(
       TextTheme(
         // h1 -> displayLarge
         displayLarge: TextStyle(
@@ -27,6 +27,13 @@ class AppTheme {
         // h4 -> headlineMedium
         headlineMedium: TextStyle(
           fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: AppColors.textPrimary,
+        ),
+
+
+        headlineSmall: TextStyle(
+          fontSize: 16,
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
         ),
