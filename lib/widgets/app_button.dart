@@ -11,7 +11,7 @@ class AppButton extends StatelessWidget {
   final Color? foregroundColor;
   final Color? borderColor;
   final double? width;
-  final double? borderRadius; // တိုးလိုက်တဲ့ field
+  final double? borderRadius;
 
   const AppButton({
     super.key,
@@ -22,13 +22,12 @@ class AppButton extends StatelessWidget {
     this.foregroundColor,
     this.borderColor,
     this.width,
-    this.borderRadius, // constructor မှာ ထည့်လိုက်ပါတယ်
+    this.borderRadius,
   });
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    // Radius value ကို variable တစ်ခုထဲ သိမ်းထားပါမယ်
     final double radius = borderRadius ?? 12;
 
     Widget button;
@@ -78,7 +77,9 @@ class AppButton extends StatelessWidget {
         button = TextButton(
           onPressed: onPressed,
           style: TextButton.styleFrom(
-            foregroundColor: foregroundColor ?? Colors.blue,
+            foregroundColor: foregroundColor ?? AppColors.primaryDark,
+            splashFactory: NoSplash.splashFactory,
+            overlayColor: Colors.transparent,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius),
             ),
@@ -87,7 +88,11 @@ class AppButton extends StatelessWidget {
             text,
             style: textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.w700,
-              color: foregroundColor ?? Colors.white,
+              color: foregroundColor ?? Colors.blue,
+              // Underline ထည့်ခြင်း
+              decoration: TextDecoration.underline,
+              // Underline အရောင်ကို စာသားအရောင်နဲ့ တူအောင် ထားခြင်း
+              decorationColor: foregroundColor ?? Colors.blue,
             ),
           ),
         );

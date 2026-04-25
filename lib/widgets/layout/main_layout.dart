@@ -1,29 +1,87 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-class MainLayout extends StatelessWidget {
+class MainLayout extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
 
   const MainLayout({required this.navigationShell, super.key});
+
+  @override
+  State<MainLayout> createState() => _MainLayoutState();
+}
+
+class _MainLayoutState extends State<MainLayout>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _hideBarAnimation;
+  bool _isVisible = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _hideBarAnimation = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    )..value = 1.0;
+  }
+
+  @override
+  void dispose() {
+    _hideBarAnimation.dispose();
+    super.dispose();
+  }
+
+  bool _handleScrollNotification(ScrollNotification notification) {
+    if (notification is UserScrollNotification) {
+      if (notification.direction == ScrollDirection.reverse) {
+        // အောက်ကို scroll ဆွဲလျှင် (Navbar ဖျောက်မည်)
+        if (_isVisible) {
+          setState(() => _isVisible = false);
+          _hideBarAnimation.reverse();
+        }
+      } else if (notification.direction == ScrollDirection.forward) {
+        // အပေါ်ကို scroll ဆွဲလျှင် (Navbar ပြန်ဖော်မည်)
+        if (!_isVisible) {
+          setState(() => _isVisible = true);
+          _hideBarAnimation.forward();
+        }
+      }
+    }
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Scaffold(
-      // body အောက်ထိ background ရောက်စေချင်ရင် extendBody: true သုံးပါ
       extendBody: true,
-      body: navigationShell,
-      bottomNavigationBar: _buildModernNav(context, theme),
+      body: NotificationListener<ScrollNotification>(
+        onNotification: _handleScrollNotification,
+        child: widget.navigationShell,
+      ),
+      bottomNavigationBar: AnimatedBuilder(
+        animation: _hideBarAnimation,
+        builder: (context, child) {
+          return SizeTransition(
+            sizeFactor: _hideBarAnimation,
+            axisAlignment: -1.0,
+            child: FadeTransition(
+              opacity: _hideBarAnimation,
+              child: _buildModernNav(context, theme),
+            ),
+          );
+        },
+      ),
     );
   }
 
   Widget _buildModernNav(BuildContext context, ThemeData theme) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         child: Container(
           height: 60,
           decoration: BoxDecoration(
@@ -37,7 +95,7 @@ class MainLayout extends StatelessWidget {
               ),
             ],
             border: Border.all(
-              color: theme.dividerColor.withValues(alpha: 0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               width: 1,
             ),
           ),
@@ -51,7 +109,7 @@ class MainLayout extends StatelessWidget {
                   _navItem(
                     context,
                     0,
-                    navigationShell.currentIndex == 0
+                    widget.navigationShell.currentIndex == 0
                         ? PhosphorIcons.house(PhosphorIconsStyle.fill)
                         : PhosphorIcons.house(),
                     'Home',
@@ -59,7 +117,7 @@ class MainLayout extends StatelessWidget {
                   _navItem(
                     context,
                     1,
-                    navigationShell.currentIndex == 1
+                    widget.navigationShell.currentIndex == 1
                         ? PhosphorIcons.squaresFour(PhosphorIconsStyle.fill)
                         : PhosphorIcons.squaresFour(),
                     'Courses',
@@ -67,7 +125,7 @@ class MainLayout extends StatelessWidget {
                   _navItem(
                     context,
                     2,
-                    navigationShell.currentIndex == 2
+                    widget.navigationShell.currentIndex == 2
                         ? PhosphorIcons.heart(PhosphorIconsStyle.fill)
                         : PhosphorIcons.heart(),
                     'Favourites',
@@ -75,7 +133,7 @@ class MainLayout extends StatelessWidget {
                   _navItem(
                     context,
                     3,
-                    navigationShell.currentIndex == 3
+                    widget.navigationShell.currentIndex == 3
                         ? PhosphorIcons.gearSix(PhosphorIconsStyle.fill)
                         : PhosphorIcons.gearSix(),
                     'Settings',
@@ -92,23 +150,21 @@ class MainLayout extends StatelessWidget {
   Widget _navItem(
     BuildContext context,
     int index,
-    // IconData အနေနဲ့ပဲ လက်ခံပါမယ်
     IconData icon,
     String label,
   ) {
     final theme = Theme.of(context);
-    final isSelected = navigationShell.currentIndex == index;
-
+    final isSelected = widget.navigationShell.currentIndex == index;
     final activeColor = theme.colorScheme.primary;
     final inactiveColor = theme.colorScheme.onSurfaceVariant.withValues(
-      alpha: 0.6,
+      alpha: 0.8,
     );
 
     return Expanded(
       child: InkWell(
-        onTap: () => navigationShell.goBranch(
+        onTap: () => widget.navigationShell.goBranch(
           index,
-          initialLocation: index == navigationShell.currentIndex,
+          initialLocation: index == widget.navigationShell.currentIndex,
         ),
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
@@ -126,21 +182,18 @@ class MainLayout extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 5),
-
-            // အခုလို ပြောင်းသုံးပါ
             PhosphorIcon(
               icon,
               color: isSelected ? activeColor : inactiveColor,
               size: 20,
             ),
-
             const SizedBox(height: 2),
             Text(
               label,
               style: theme.textTheme.labelSmall?.copyWith(
                 color: isSelected ? activeColor : inactiveColor,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                fontSize: 10
+                fontSize: 10,
               ),
             ),
           ],

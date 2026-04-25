@@ -10,7 +10,7 @@ class AppColors {
   static const Color secondaryContainer = Color(0xFFE8EAF6);
 
   // Backgrounds: Clean, slightly cool whites to match Navy
-  static const Color background = Color.fromARGB(255, 236, 237, 238);
+  static const Color background = Color.fromARGB(255, 243, 244, 245);
   static const Color cardBg = Colors.white;
 
   // Text: High contrast for readability
