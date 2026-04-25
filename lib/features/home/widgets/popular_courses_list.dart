@@ -151,7 +151,7 @@ class CourseCard extends StatelessWidget {
                 child: Icon(
                   PhosphorIcons.dotsThreeOutline(PhosphorIconsStyle.fill),
                   color: Colors.white,
-                  size: 20,
+                  size: 18,
                 ),
               ),
             ],
