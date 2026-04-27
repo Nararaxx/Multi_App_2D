@@ -1,6 +1,6 @@
 import 'package:billion_mobile/core/theme/app_colors.dart';
-import 'package:billion_mobile/features/auth/widgets/contact_admin_modal.dart';
-import 'package:billion_mobile/widgets/app_button.dart';
+import 'package:billion_mobile/presentations/screens/auth/widgets/contact_admin_modal.dart';
+import 'package:billion_mobile/presentations/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 

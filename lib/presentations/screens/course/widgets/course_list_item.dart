@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:billion_mobile/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:billion_mobile/widgets/render_image.dart';
+import 'package:billion_mobile/presentations/widgets/render_image.dart';
 
 class CourseListItem extends StatefulWidget {
   final Map<String, dynamic> course;

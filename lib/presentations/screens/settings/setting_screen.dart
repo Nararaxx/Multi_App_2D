@@ -1,9 +1,9 @@
-import 'package:billion_mobile/widgets/layout/my_appbar.dart';
+import 'package:billion_mobile/presentations/widgets/layout/my_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class FavoriteScreen extends StatelessWidget {
-  const FavoriteScreen({super.key});
+class SettingScreen extends StatelessWidget {
+  const SettingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +15,7 @@ class FavoriteScreen extends StatelessWidget {
         onBackPress: ()=> context.go("/home"),
         showSearch: false,
       ),
-      body: const Text("this is favorites list screen.")
+      body: const Text("this is settings screen.")
     );
   }
 }

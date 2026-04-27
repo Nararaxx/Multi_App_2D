@@ -1,17 +1,33 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorage {
-  static const String _onboardingKey = 'is_first_run';
+  static late SharedPreferences _prefs;
 
-  // checking the onboarding screen is shown
-  static Future<bool> isFirstRun() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(_onboardingKey) ?? true;
+  static const String _onboardingKey = 'is_first_run';
+  static const String _tokenKey = 'jwt_token';
+
+  // intialization function to call from main.dart
+  static Future<void> init() async {
+    _prefs = await SharedPreferences.getInstance();
   }
 
-  // recording the status of showing onboarding screen
+  static bool isFirstRun() {
+    return _prefs.getBool(_onboardingKey) ?? true;
+  }
+
   static Future<void> setOnboardingComplete() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_onboardingKey, false);
+    await _prefs.setBool(_onboardingKey, false);
+  }
+
+  static Future<void> saveToken(String token) async {
+    await _prefs.setString(_tokenKey, token);
+  }
+
+  static String? getToken() {
+    return _prefs.getString(_tokenKey);
+  }
+
+  static Future<void> clearAuth() async {
+    await _prefs.remove(_tokenKey);
   }
 }

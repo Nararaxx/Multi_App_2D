@@ -1,6 +1,6 @@
 import 'package:billion_mobile/core/theme/app_colors.dart';
-import 'package:billion_mobile/features/course/widgets/course_list_item.dart';
-import 'package:billion_mobile/widgets/layout/my_appbar.dart';
+import 'package:billion_mobile/presentations/screens/course/widgets/course_list_item.dart';
+import 'package:billion_mobile/presentations/widgets/layout/my_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -75,7 +75,11 @@ class CoursesScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 48),
         itemCount: courses.length,
         itemBuilder: (context, index) {
-          return CourseListItem(course: courses[index], onTap: () {});
+          final course = courses[index];
+          return CourseListItem(
+            course: courses[index],
+            onTap: () => context.push("/courses/${course["id"]}"),
+          );
         },
       ),
     );

@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:billion_mobile/core/theme/app_colors.dart';
-import 'package:billion_mobile/widgets/app_button.dart';
+import 'package:billion_mobile/presentations/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeCarousel extends StatefulWidget {
   final List<String> imgList;
@@ -53,6 +53,7 @@ class _HomeCarouselState extends State<HomeCarousel> {
   @override
   Widget build(BuildContext context) {
     final appTextTheme = Theme.of(context).textTheme;
+    // Total items is list length + the 1 abstract slide
     final int totalItems = widget.imgList.length + 1;
 
     return Column(
@@ -62,16 +63,11 @@ class _HomeCarouselState extends State<HomeCarousel> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Explore New Courses",
-                    style: appTextTheme.headlineSmall?.copyWith(
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ],
+              Text(
+                "Explore New Courses",
+                style: appTextTheme.headlineSmall?.copyWith(
+                  color: AppColors.textPrimary,
+                ),
               ),
             ],
           ),
@@ -88,44 +84,37 @@ class _HomeCarouselState extends State<HomeCarousel> {
             itemBuilder: (context, index) {
               final int realIndex = index % totalItems;
 
-              // ပထမဆုံး Slide အတွက် Abstract Slide ကို ပြရန်
               if (realIndex == 0) {
                 return _buildAbstractSlide();
               }
 
-              // image list ရဲ့ index ကို ရဖို့ realIndex ထဲက 1 နှုတ်ပေးရပါမယ်
               final String imageUrl = widget.imgList[realIndex - 1];
 
               return Container(
                 margin: const EdgeInsets.symmetric(horizontal: 16.0),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12.0),
-                  child: Stack(
-                    children: [
-                      Shimmer(
-                        duration: const Duration(seconds: 2),
-                        color: Colors.white,
+                  child: Image.network(
+                    imageUrl,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
+                    // Use loadingBuilder to trigger Skeletonizer
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return Skeletonizer(
                         enabled: true,
-                        child: Container(color: Colors.grey[300]),
-                      ),
-                      Image.network(
-                        imageUrl,
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        height: double.infinity,
-                        loadingBuilder: (context, child, loadingProgress) {
-                          if (loadingProgress == null) return child;
-                          return const SizedBox.shrink();
-                        },
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          color: Colors.grey[200],
-                          child: const Icon(
-                            Icons.broken_image,
-                            color: Colors.grey,
-                          ),
+                        child: Container(
+                          color: Colors.grey[300],
+                          width: double.infinity,
+                          height: double.infinity,
                         ),
-                      ),
-                    ],
+                      );
+                    },
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: Colors.grey[200],
+                      child: const Icon(Icons.broken_image, color: Colors.grey),
+                    ),
                   ),
                 ),
               );
@@ -136,7 +125,6 @@ class _HomeCarouselState extends State<HomeCarousel> {
     );
   }
 
-  // Abstract Slide Widget
   Widget _buildAbstractSlide() {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -150,7 +138,6 @@ class _HomeCarouselState extends State<HomeCarousel> {
       ),
       child: Stack(
         children: [
-          // Abstract Background Circles
           Positioned(
             right: -20,
             top: -20,

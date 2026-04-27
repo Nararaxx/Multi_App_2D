@@ -1,5 +1,7 @@
+import 'package:billion_mobile/presentations/screens/home/widgets/category_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:billion_mobile/core/theme/app_colors.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeCategories extends StatelessWidget {
   const HomeCategories({super.key});
@@ -34,7 +36,7 @@ class HomeCategories extends StatelessWidget {
                 ),
               ),
               GestureDetector(
-                onTap: () {},
+                onTap: () => context.push("/course-categories"),
                 child: Text(
                   "See All",
                   style: appTextTheme.labelSmall?.copyWith(
@@ -53,32 +55,11 @@ class HomeCategories extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           child: Row(
             children: categories.map((label) {
-              return _buildCategoryCard(label);
+              return CategoryWidget(label: label);
             }).toList(),
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildCategoryCard(String label) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4.0),
-      child: OutlinedButton(
-        onPressed: () {},
-        style: OutlinedButton.styleFrom(
-          side: BorderSide(color: AppColors.textSecondary.withValues(alpha: 0.1)),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(25),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          foregroundColor: Colors.black87,
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-        ),
-      ),
     );
   }
 }

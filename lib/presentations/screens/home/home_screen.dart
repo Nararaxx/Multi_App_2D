@@ -1,7 +1,7 @@
-import 'package:billion_mobile/features/home/widgets/home_carouse.dart';
-import 'package:billion_mobile/features/home/widgets/home_categories.dart';
-import 'package:billion_mobile/features/home/widgets/popular_courses_list.dart';
-import 'package:billion_mobile/widgets/layout/my_appbar.dart';
+import 'package:billion_mobile/presentations/screens/home/widgets/home_carousel.dart';
+import 'package:billion_mobile/presentations/screens/home/widgets/home_categories.dart';
+import 'package:billion_mobile/presentations/screens/home/widgets/popular_courses_list.dart';
+import 'package:billion_mobile/presentations/widgets/layout/my_appbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

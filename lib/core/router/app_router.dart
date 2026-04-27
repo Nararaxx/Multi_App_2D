@@ -1,15 +1,16 @@
-import 'package:billion_mobile/features/auth/login_screen.dart';
-import 'package:billion_mobile/features/course/course_detail_screen.dart';
-import 'package:billion_mobile/features/course/courses_screen.dart';
-import 'package:billion_mobile/features/course/favorite_screen.dart';
-import 'package:billion_mobile/features/onboarding/onboarding_screen.dart';
-import 'package:billion_mobile/features/onboarding/splash_screen.dart';
-import 'package:billion_mobile/features/settings/setting_screen.dart';
-import 'package:billion_mobile/widgets/intro_check_screen.dart';
-import 'package:billion_mobile/widgets/layout/main_layout.dart';
+import 'package:billion_mobile/presentations/screens/auth/login_screen.dart';
+import 'package:billion_mobile/presentations/screens/course/course_categories_screen.dart';
+import 'package:billion_mobile/presentations/screens/course/course_detail_screen.dart';
+import 'package:billion_mobile/presentations/screens/course/courses_screen.dart';
+import 'package:billion_mobile/presentations/screens/course/favorite_screen.dart';
+import 'package:billion_mobile/presentations/screens/onboarding/onboarding_screen.dart';
+import 'package:billion_mobile/presentations/screens/onboarding/splash_screen.dart';
+import 'package:billion_mobile/presentations/screens/settings/setting_screen.dart';
+import 'package:billion_mobile/presentations/widgets/intro_check_screen.dart';
+import 'package:billion_mobile/presentations/widgets/layout/main_layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../features/home/home_screen.dart';
+import '../../presentations/screens/home/home_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -26,13 +27,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
-        path: '/course-detail',
-        builder: (context, state) => const CourseDetailScreen(),
-        redirect: (context, state) {
-          final isLoggedIn = false;
-          if (!isLoggedIn) '/login';
-          return;
-        },
+        path: '/course-categories',
+        builder: (context, state) => CourseCategoriesScreen(),
+      ),
+      GoRoute(
+        path: '/courses/:id',
+        builder: (context, state) {
+          final courseId = state.pathParameters['id']!;
+          return CourseDetailScreen(courseId: courseId);
+        }
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

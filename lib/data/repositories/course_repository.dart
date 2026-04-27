@@ -1,8 +1,6 @@
 import 'package:billion_mobile/models/course_model.dart';
-import 'package:billion_mobile/features/course/providers/course_provider.dart';
 import 'package:billion_mobile/services/api_service.dart';
 import 'package:drift/drift.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../local/app_database.dart';
 
 class CourseRepository {
@@ -14,7 +12,10 @@ class CourseRepository {
   Future<List<CourseModel>> fetchCourses() async {
     try {
       // 1. Fetch from API using Service Layer
-      final response = await _apiService.get('/posts');
+      final response = await _apiService.get(
+        '/posts',
+        queryParameters: {'_limit': 10},
+      );
       final List data = response.data;
 
       // 2. Map to Domain Model
@@ -25,7 +26,6 @@ class CourseRepository {
 
       return courses;
     } catch (e) {
-      // 4. Fallback to Local Data if API fails (Offline Support)
       return await _fetchFromLocal();
     }
   }
@@ -53,11 +53,3 @@ class CourseRepository {
     }).toList();
   }
 }
-
-// Repository Provider
-final courseRepositoryProvider = Provider((ref) {
-  // Assuming you have a databaseProvider elsewhere
-  final db = ref.read(databaseProvider);
-  final apiService = ref.read(apiServiceProvider);
-  return CourseRepository(db, apiService);
-});

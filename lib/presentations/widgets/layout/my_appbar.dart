@@ -45,11 +45,11 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
       ),
 
       actions: [
-        if (userName!.isEmpty || userName == null)
+        if (userName == null || userName!.isEmpty)
           _buildGlassButton(
             child: IconButton(
               icon: Icon(PhosphorIcons.signIn(), size: 20, color: Colors.black),
-              onPressed: ()=> context.go("/login"),
+              onPressed: ()=> context.push("/login"),
             ),
           ),
         SizedBox(width: 12),
@@ -58,6 +58,7 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
             padding: const EdgeInsets.only(right: 16.0),
             child: _buildGlassButton(
               child: IconButton(
+                onLongPress: onSearchPress ?? ()=> context.push("/search"),
                 icon: Icon(
                   PhosphorIcons.magnifyingGlass(),
                   size: 20,

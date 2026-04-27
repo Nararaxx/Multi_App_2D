@@ -5,7 +5,7 @@ enum AppButtonVariant { filled, outlined, text }
 
 class AppButton extends StatelessWidget {
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final AppButtonVariant variant;
   final Color? backgroundColor;
   final Color? foregroundColor;
@@ -16,8 +16,8 @@ class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
     required this.text,
-    required this.onPressed,
     this.variant = AppButtonVariant.filled,
+    this.onPressed,
     this.backgroundColor,
     this.foregroundColor,
     this.borderColor,
