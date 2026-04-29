@@ -5,10 +5,27 @@ class LocalStorage {
 
   static const String _onboardingKey = 'is_first_run';
   static const String _tokenKey = 'jwt_token';
+  static const String _searchHistoryKey = 'search_history';
 
   // intialization function to call from main.dart
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
+  }
+
+  static Future<void> saveSearchKeyword(String keyword) async {
+    List<String> history = getSearchHistory();
+    history.remove(keyword);
+    history.insert(0, keyword);
+    if (history.length > 20) history = history.sublist(0, 20);
+    await _prefs.setStringList(_searchHistoryKey, history);
+  }
+
+  static List<String> getSearchHistory() {
+    return _prefs.getStringList(_searchHistoryKey) ?? [];
+  }
+
+  static Future<void> clearSearchHistory() async {
+    await _prefs.remove(_searchHistoryKey);
   }
 
   static bool isFirstRun() {

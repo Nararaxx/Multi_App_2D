@@ -31,13 +31,11 @@ class _AccountSettingScreenState extends ConsumerState<AccountSettingScreen> {
   }
 
   Future<void> _updateProfile() async {
-    // Triggers validation across all AppTextFields
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isSaving = true);
 
     try {
-      // Simulate API call delay
       await Future.delayed(const Duration(seconds: 2));
 
       if (mounted) {
@@ -58,24 +56,46 @@ class _AccountSettingScreenState extends ConsumerState<AccountSettingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: MyAppbar(title: "Account Settings"),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Form(
           key: _formKey,
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start, // Align text to start
             children: [
+              // --- Title & Description Section ---
+              Text(
+                "Personal Information",
+                style: textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                "Update your profile details to keep your account information accurate and up to date.",
+                style: textTheme.bodyMedium?.copyWith(
+                  color: Colors.grey[600],
+                  height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 32), // Space before form fields
+              
+              // --- Form Fields ---
+              
               // Name Field
               AppTextField(
                 label: "Full Name",
                 hint: "Enter your name",
                 controller: _nameController,
                 validator: (value) {
-                  if (value == null || value.isEmpty){
+                  if (value == null || value.isEmpty) {
                     return "Name cannot be empty";
                   }
-                    
                   return null;
                 },
               ),
@@ -88,10 +108,9 @@ class _AccountSettingScreenState extends ConsumerState<AccountSettingScreen> {
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
-                  if (value == null || value.isEmpty){
+                  if (value == null || value.isEmpty) {
                     return "Email is required";
                   }
-                   
                   if (!value.contains('@')) return "Enter a valid email";
                   return null;
                 },
@@ -105,7 +124,7 @@ class _AccountSettingScreenState extends ConsumerState<AccountSettingScreen> {
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
                 validator: (value) {
-                  if (value == null || value.isEmpty){
+                  if (value == null || value.isEmpty) {
                     return "Phone number is required";
                   }
                   if (value.length < 9) return "Enter a valid phone number";
@@ -113,9 +132,9 @@ class _AccountSettingScreenState extends ConsumerState<AccountSettingScreen> {
                 },
               ),
 
-              const SizedBox(height: 40),
+              const SizedBox(height: 48), // More space before save button
 
-              // Save Button using AppButton with isLoading support
+              // Save Button
               AppButton(
                 text: "Save Changes",
                 onPressed: _updateProfile,

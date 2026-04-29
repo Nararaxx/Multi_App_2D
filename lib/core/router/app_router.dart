@@ -4,6 +4,7 @@ import 'package:billion_mobile/presentations/screens/course/course_categories_sc
 import 'package:billion_mobile/presentations/screens/course/course_detail_screen.dart';
 import 'package:billion_mobile/presentations/screens/course/courses_screen.dart';
 import 'package:billion_mobile/presentations/screens/course/favorite_screen.dart';
+import 'package:billion_mobile/presentations/screens/course/search_course_screen.dart';
 import 'package:billion_mobile/presentations/screens/onboarding/onboarding_screen.dart';
 import 'package:billion_mobile/presentations/screens/onboarding/splash_screen.dart';
 import 'package:billion_mobile/presentations/screens/settings/account_setting_screen.dart';
@@ -37,7 +38,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final courseId = state.pathParameters['id']!;
           return CourseDetailScreen(courseId: courseId);
-        }
+        },
+      ),
+      GoRoute(
+        path: '/account-setting',
+        builder: (context, state) => const AccountSettingScreen(),
+      ),
+      GoRoute(
+        path: '/search',
+        builder: (context, state) => const SearchCourseScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -81,14 +90,6 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/certificates',
                 builder: (context, state) => const CertificatesListScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/account-setting',
-                builder: (context, state) => const AccountSettingScreen(),
               ),
             ],
           ),

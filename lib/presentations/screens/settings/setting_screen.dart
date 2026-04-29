@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:billion_mobile/core/theme/app_colors.dart';
 import 'package:billion_mobile/presentations/screens/settings/widgets/student_id_card.dart';
 import 'package:billion_mobile/presentations/widgets/confirm_dialog.dart';
+import 'package:billion_mobile/presentations/widgets/app_button.dart'; // AppButton import
 import 'package:billion_mobile/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,43 +33,96 @@ class _SettingScreenState extends ConsumerState<SettingScreen> {
     }
   }
 
+  void showLogoutDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => ConfirmDialog(
+        title: "Logout",
+        message: "Are you sure you want to log out of your account?",
+        confirmText: "Logout",
+        confirmColor: AppColors.error,
+        icon: PhosphorIcons.exclamationMark(PhosphorIconsStyle.bold),
+        onConfirm: () async {
+          await ref.read(authProvider.notifier).logout();
+          if (context.mounted) {
+            Navigator.pop(context);
+          }
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final textTheme = theme.textTheme;
+    final authState = ref.watch(authProvider);
 
-    void showLogoutDialog() {
-      showDialog(
-        context: context,
-        builder: (context) => ConfirmDialog(
-          title: "Logout",
-          message: "Are you sure you want to log out of your account?",
-          confirmText: "Logout",
-          confirmColor: AppColors.error,
-          icon: PhosphorIcons.exclamationMark(PhosphorIconsStyle.bold),
-          onConfirm: () async {
-            await ref.read(authProvider.notifier).logout();
-            if (context.mounted) {
-              context.push("/login");
-            }
-          },
+    return authState.when(
+      data: (auth) {
+        if (auth.status != AuthStatus.unauthenticated) {
+          return _buildGuestUI();
+        }
+        return _buildProfileUI();
+      },
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (e, s) => Scaffold(body: Center(child: Text("Error: $e"))),
+    );
+  }
+
+  // --- Login မဝင်ရသေးသော User များအတွက် UI ---
+  Widget _buildGuestUI() {
+    final textTheme = Theme.of(context).textTheme;
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              PhosphorIcons.userCirclePlus(PhosphorIconsStyle.light),
+              size: 100,
+              color: AppColors.primary.withValues(alpha: 0.2),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              "Sign in Required",
+              style: textTheme.headlineMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              "Please sign in to access your profile, certificates, and student ID card.",
+              textAlign: TextAlign.center,
+              style: textTheme.bodyMedium?.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: 40),
+            AppButton(
+              text: "Sign In",
+              width: double.infinity,
+              onPressed: () => context.push("/login"),
+            ),
+          ],
         ),
-      );
-    }
+      ),
+    );
+  }
+
+  // --- Login ဝင်ထားသော User များအတွက် Profile UI ---
+  Widget _buildProfileUI() {
+    final textTheme = Theme.of(context).textTheme;
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
-
         final router = GoRouter.of(context);
-
         if (router.canPop()) {
           router.pop();
         } else {
-          if (context.mounted) {
-            context.go("/home");
-          }
+          context.go("/home");
         }
       },
       child: Scaffold(
@@ -77,7 +131,7 @@ class _SettingScreenState extends ConsumerState<SettingScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 48),
             child: Column(
               children: [
-                // --- Profile Image ---
+                // Profile Image Section
                 Center(
                   child: Stack(
                     children: [
@@ -104,7 +158,7 @@ class _SettingScreenState extends ConsumerState<SettingScreen> {
                           onTap: _pickImage,
                           child: Container(
                             padding: const EdgeInsets.all(4),
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: AppColors.cardBg,
                               shape: BoxShape.circle,
                               boxShadow: [
@@ -123,124 +177,54 @@ class _SettingScreenState extends ConsumerState<SettingScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-
                 Text("Aung Kyaw", style: textTheme.headlineMedium),
                 Text("aung@example.com", style: textTheme.bodyMedium),
                 const SizedBox(height: 24),
 
+                // Badges
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     _buildBadge(
                       "STUDENT",
-                      Colors.blue.withValues(alpha: .1),
+                      Colors.blue.withValues(alpha: 0.1),
                       Colors.blue,
                     ),
                     const SizedBox(width: 12),
                     _buildBadge(
                       "ACTIVE",
-                      AppColors.success.withAlpha(20),
+                      AppColors.success.withValues(alpha: 0.1),
                       AppColors.success,
                     ),
                   ],
                 ),
                 const SizedBox(height: 40),
 
-                // --- Digital Student ID (Expandable) ---
-                Material(
-                  color: Colors.transparent,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: Colors.grey.withValues(alpha: 0.2),
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
-                      onTap: () => setState(() => _isExpanded = !_isExpanded),
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8.0),
-                            child: ListTile(
-                              enabled: true,
-                              leading: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.grey.withValues(alpha: 0.05),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Icon(
-                                  PhosphorIcons.creditCard(),
-                                  color: const Color(0xFF475569),
-                                ),
-                              ),
-                              title: Text(
-                                "Digital Student ID",
-                                style: textTheme.headlineSmall,
-                              ),
-                              trailing: AnimatedRotation(
-                                duration: const Duration(milliseconds: 300),
-                                turns: _isExpanded
-                                    ? 0.25
-                                    : 0, // Rotates the caret smoothly
-                                child: Icon(
-                                  PhosphorIcons.caretRight(),
-                                  size: 18,
-                                  color: AppColors.textSecondary.withValues(
-                                    alpha: .7,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          // This creates the smooth height and fade transition
-                          AnimatedCrossFade(
-                            firstChild: const SizedBox(width: double.infinity),
-                            secondChild: StudentIDCard(
-                              userImage: _image,
-                              userName: "Aung Kyaw",
-                              studentId: "ZJA-2024-0001",
-                              level: "N5 Basic",
-                            ),
-                            crossFadeState: _isExpanded
-                                ? CrossFadeState.showSecond
-                                : CrossFadeState.showFirst,
-                            duration: const Duration(milliseconds: 300),
-                            sizeCurve: Curves.easeInOut,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                // Digital Student ID
+                _buildExpandableIDCard(textTheme),
 
                 const SizedBox(height: 12),
                 _buildMenuTile(
-                  context,
                   icon: PhosphorIcons.certificate(),
                   title: "My Certificate",
-                  onTap: ()=> context.push("/certificates"),
+                  onTap: () => context.push("/certificates"),
                 ),
                 const SizedBox(height: 12),
-
                 _buildMenuTile(
-                  context,
                   icon: PhosphorIcons.gear(),
                   title: "Account Settings",
-                  onTap: ()=> context.push("/account-setting"),
+                  onTap: () => context.push("/account-setting"),
                 ),
                 const SizedBox(height: 32),
 
-                // --- Logout ---
+                // Logout Button
                 GestureDetector(
                   onTap: showLogoutDialog,
                   child: Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppColors.error.withValues(alpha: .05),
+                      color: AppColors.error.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -265,6 +249,55 @@ class _SettingScreenState extends ConsumerState<SettingScreen> {
     );
   }
 
+  Widget _buildExpandableIDCard(TextTheme textTheme) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.withValues(alpha: 0.2)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => setState(() => _isExpanded = !_isExpanded),
+        child: Column(
+          children: [
+            ListTile(
+              leading: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.grey.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  PhosphorIcons.creditCard(),
+                  color: const Color(0xFF475569),
+                ),
+              ),
+              title: Text("Digital Student ID", style: textTheme.headlineSmall),
+              trailing: AnimatedRotation(
+                duration: const Duration(milliseconds: 300),
+                turns: _isExpanded ? 0.25 : 0,
+                child: Icon(PhosphorIcons.caretRight(), size: 18),
+              ),
+            ),
+            AnimatedCrossFade(
+              firstChild: const SizedBox(width: double.infinity),
+              secondChild: StudentIDCard(
+                userImage: _image,
+                userName: "Aung Kyaw",
+                studentId: "ZJA-2024-0001",
+                level: "N5 Basic",
+              ),
+              crossFadeState: _isExpanded
+                  ? CrossFadeState.showSecond
+                  : CrossFadeState.showFirst,
+              duration: const Duration(milliseconds: 300),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildBadge(String text, Color bgColor, Color textColor) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -283,8 +316,7 @@ class _SettingScreenState extends ConsumerState<SettingScreen> {
     );
   }
 
-  Widget _buildMenuTile(
-    BuildContext context, {
+  Widget _buildMenuTile({
     required IconData icon,
     required String title,
     required VoidCallback onTap,
@@ -315,11 +347,7 @@ class _SettingScreenState extends ConsumerState<SettingScreen> {
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
-            Icon(
-              PhosphorIcons.caretRight(),
-              color: AppColors.textSecondary.withValues(alpha: .7),
-              size: 18,
-            ),
+            Icon(PhosphorIcons.caretRight(), size: 18),
           ],
         ),
       ),

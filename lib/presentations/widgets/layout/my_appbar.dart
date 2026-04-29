@@ -1,5 +1,5 @@
-import 'dart:ui';
 import 'package:billion_mobile/core/theme/app_colors.dart';
+import 'package:billion_mobile/presentations/widgets/app_glass_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -9,7 +9,6 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String? userName;
   final String? userImageUrl;
   final VoidCallback? onBackPress;
-  final VoidCallback? onSearchPress;
   final bool? showSearch;
 
   const MyAppbar({
@@ -18,7 +17,6 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.userName,
     this.userImageUrl,
     this.onBackPress,
-    this.onSearchPress,
     this.showSearch = true,
   });
 
@@ -29,6 +27,7 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final bool canPop = ModalRoute.of(context)?.canPop ?? false;
     final theme = Theme.of(context);
+    final bool hasTitle = title != null && title!.isNotEmpty;
     final bool isLoggedIn = userName != null && userName!.isNotEmpty;
 
     return AppBar(
@@ -45,26 +44,26 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
       ),
 
       actions: [
-        if (userName == null || userName!.isEmpty)
-          _buildGlassButton(
+        if (!isLoggedIn && !hasTitle)
+          AppGlassButton(
             child: IconButton(
               icon: Icon(PhosphorIcons.signIn(), size: 20, color: Colors.black),
-              onPressed: ()=> context.push("/login"),
+              onPressed: () => context.push("/login"),
             ),
           ),
         SizedBox(width: 12),
         if (showSearch == true)
           Padding(
             padding: const EdgeInsets.only(right: 16.0),
-            child: _buildGlassButton(
+            child: AppGlassButton(
               child: IconButton(
-                onLongPress: onSearchPress ?? ()=> context.push("/search"),
                 icon: Icon(
                   PhosphorIcons.magnifyingGlass(),
                   size: 20,
                   color: Colors.black,
                 ),
-                onPressed: onSearchPress,
+                onPressed: () =>
+                    context.push(isLoggedIn ? "/search" : "/login"),
               ),
             ),
           ),
@@ -73,13 +72,11 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   // --- Header Widgets ---
-
-  // ၁။ Title ပါတဲ့ စာမျက်နှာတွေအတွက် View (e.g. Settings, Details)
   Widget _buildTitleView(BuildContext context, bool canPop, ThemeData theme) {
     return Row(
       children: [
         if (canPop || onBackPress != null)
-          _buildGlassButton(
+          AppGlassButton(
             child: IconButton(
               icon: Icon(
                 PhosphorIcons.caretLeft(),
@@ -90,18 +87,22 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
         if (canPop || onBackPress != null) const SizedBox(width: 12),
-        Text(
-          title!,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
+
+        Expanded(
+          child: Text(
+            title!,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
     );
   }
 
-  // ၂။ Home Screen အတွက် User Info Header (Avatar + Name)
   Widget _buildUserHeader(bool isLoggedIn, ThemeData theme) {
     return Row(
       children: [
@@ -150,27 +151,6 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
                   size: 20,
                 ),
               ),
-      ),
-    );
-  }
-
-  // Glass style button helper
-  Widget _buildGlassButton({required Widget child}) {
-    return Center(
-      child: ClipOval(
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.grey.withAlpha(30),
-              border: Border.all(color: Colors.white.withAlpha(50)),
-            ),
-            child: Center(child: child),
-          ),
-        ),
       ),
     );
   }
