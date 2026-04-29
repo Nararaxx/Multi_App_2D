@@ -62,25 +62,41 @@ class CoursesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: MyAppbar(
-        userName: "Min Khant",
-        userImageUrl:
-            "https://images.unsplash.com/photo-1654110455429-cf322b40a906?q=80&w=880&auto=format&fit=crop",
-        onBackPress: () => context.go("/home"),
-        showSearch: true,
-      ),
-      body: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 48),
-        itemCount: courses.length,
-        itemBuilder: (context, index) {
-          final course = courses[index];
-          return CourseListItem(
-            course: courses[index],
-            onTap: () => context.push("/courses/${course["id"]}"),
-          );
-        },
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+
+        final router = GoRouter.of(context);
+
+        if (router.canPop()) {
+          router.pop();
+        } else {
+          if (context.mounted) {
+            context.go("/home");
+          }
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: MyAppbar(
+          userName: "Min Khant",
+          userImageUrl:
+              "https://images.unsplash.com/photo-1654110455429-cf322b40a906?q=80&w=880&auto=format&fit=crop",
+          onBackPress: () => context.go("/home"),
+          showSearch: true,
+        ),
+        body: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 48),
+          itemCount: courses.length,
+          itemBuilder: (context, index) {
+            final course = courses[index];
+            return CourseListItem(
+              course: courses[index],
+              onTap: () => context.push("/courses/${course["id"]}"),
+            );
+          },
+        ),
       ),
     );
   }

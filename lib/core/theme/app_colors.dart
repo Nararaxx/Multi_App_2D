@@ -20,6 +20,6 @@ class AppColors {
   // Accent: Warm gold/amber (Complementary to Navy)
   // Great for Call-to-Action buttons or notifications
   static const Color accent = Color(0xFFFFB039);
-  static const Color error = Color(0xFFBA1A1A);
-  static const Color success = Color(0xFF2E7D32);
+  static const Color error = Color.fromARGB(255, 219, 9, 9);
+  static const Color success = Color.fromARGB(255, 13, 163, 20);
 }

@@ -1,10 +1,12 @@
 import 'package:billion_mobile/presentations/screens/auth/login_screen.dart';
+import 'package:billion_mobile/presentations/screens/certificate/certificates_list_screen.dart';
 import 'package:billion_mobile/presentations/screens/course/course_categories_screen.dart';
 import 'package:billion_mobile/presentations/screens/course/course_detail_screen.dart';
 import 'package:billion_mobile/presentations/screens/course/courses_screen.dart';
 import 'package:billion_mobile/presentations/screens/course/favorite_screen.dart';
 import 'package:billion_mobile/presentations/screens/onboarding/onboarding_screen.dart';
 import 'package:billion_mobile/presentations/screens/onboarding/splash_screen.dart';
+import 'package:billion_mobile/presentations/screens/settings/account_setting_screen.dart';
 import 'package:billion_mobile/presentations/screens/settings/setting_screen.dart';
 import 'package:billion_mobile/presentations/widgets/intro_check_screen.dart';
 import 'package:billion_mobile/presentations/widgets/layout/main_layout.dart';
@@ -71,6 +73,22 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/settings',
                 builder: (context, state) => const SettingScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/certificates',
+                builder: (context, state) => const CertificatesListScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/account-setting',
+                builder: (context, state) => const AccountSettingScreen(),
               ),
             ],
           ),

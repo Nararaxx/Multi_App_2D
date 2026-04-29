@@ -12,6 +12,10 @@ class AppButton extends StatelessWidget {
   final Color? borderColor;
   final double? width;
   final double? borderRadius;
+  final IconData? startIcon;
+  final IconData? endIcon;
+  final double? iconSize;
+  final bool isLoading; // Added this
 
   const AppButton({
     super.key,
@@ -23,83 +27,120 @@ class AppButton extends StatelessWidget {
     this.borderColor,
     this.width,
     this.borderRadius,
+    this.startIcon,
+    this.endIcon,
+    this.iconSize,
+    this.isLoading = false, // Default to false
   });
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final double radius = borderRadius ?? 12;
+    final double radius = borderRadius ?? 8;
+    final Color effectiveForegroundColor =
+        foregroundColor ??
+        (variant == AppButtonVariant.filled ? Colors.white : AppColors.primary);
+
+    // Build the content: either a loader or the text/icons
+    Widget content;
+    if (isLoading) {
+      content = SizedBox(
+        height: 20,
+        width: 20,
+        child: CircularProgressIndicator(
+          strokeWidth: 2,
+          valueColor: AlwaysStoppedAnimation<Color>(effectiveForegroundColor),
+        ),
+      );
+    } else {
+      content = Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (startIcon != null) ...[
+            Icon(
+              startIcon,
+              size: iconSize ?? 18,
+              color: effectiveForegroundColor,
+            ),
+            const SizedBox(width: 8),
+          ],
+          Text(
+            text,
+            style: textTheme.labelMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: effectiveForegroundColor,
+              decoration: variant == AppButtonVariant.text
+                  ? TextDecoration.underline
+                  : null,
+              decorationColor: effectiveForegroundColor,
+            ),
+          ),
+          if (endIcon != null) ...[
+            const SizedBox(width: 8),
+            Icon(
+              endIcon,
+              size: iconSize ?? 18,
+              color: effectiveForegroundColor,
+            ),
+          ],
+        ],
+      );
+    }
 
     Widget button;
+    final VoidCallback? handlePress = isLoading ? null : onPressed;
+
     switch (variant) {
       case AppButtonVariant.filled:
         button = ElevatedButton(
-          onPressed: onPressed,
+          onPressed: handlePress,
           style: ElevatedButton.styleFrom(
             backgroundColor: backgroundColor ?? AppColors.primary,
-            foregroundColor: foregroundColor ?? Colors.white,
+            foregroundColor: effectiveForegroundColor,
+            disabledBackgroundColor: (backgroundColor ?? AppColors.primary)
+                .withValues(alpha: 0.6),
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius),
             ),
           ),
-          child: Text(
-            text,
-            style: textTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: foregroundColor ?? Colors.white,
-            ),
-          ),
+          child: content,
         );
         break;
 
       case AppButtonVariant.outlined:
         button = OutlinedButton(
-          onPressed: onPressed,
+          onPressed: handlePress,
           style: OutlinedButton.styleFrom(
-            foregroundColor: foregroundColor ?? Colors.blue,
-            side: BorderSide(color: borderColor ?? Colors.blue),
+            foregroundColor: effectiveForegroundColor,
+            side: BorderSide(color: borderColor ?? effectiveForegroundColor),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius),
             ),
           ),
-          child: Text(
-            text,
-            style: textTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: foregroundColor ?? Colors.white,
-            ),
-          ),
+          child: content,
         );
         break;
 
       case AppButtonVariant.text:
         button = TextButton(
-          onPressed: onPressed,
+          onPressed: handlePress,
           style: TextButton.styleFrom(
-            foregroundColor: foregroundColor ?? AppColors.primaryDark,
+            foregroundColor: effectiveForegroundColor,
             splashFactory: NoSplash.splashFactory,
             overlayColor: Colors.transparent,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius),
             ),
           ),
-          child: Text(
-            text,
-            style: textTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: foregroundColor ?? Colors.blue,
-              // Underline ထည့်ခြင်း
-              decoration: TextDecoration.underline,
-              // Underline အရောင်ကို စာသားအရောင်နဲ့ တူအောင် ထားခြင်း
-              decorationColor: foregroundColor ?? Colors.blue,
-            ),
-          ),
+          child: content,
         );
         break;
     }
 
-    // Wrap in SizedBox if width is provided
-    return width != null ? SizedBox(width: width, child: button) : button;
+    return width != null
+        ? SizedBox(width: width, height: 52, child: button)
+        : SizedBox(height: 52, child: button);
   }
 }
