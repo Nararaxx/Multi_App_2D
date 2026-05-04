@@ -1,5 +1,5 @@
-import 'package:billion_mobile/core/storage/local_storage.dart';
-import 'package:billion_mobile/data/repositories/auth_repository.dart';
+import 'package:base_2d3d_kit/core/storage/local_storage.dart';
+import 'package:base_2d3d_kit/data/repositories/auth_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum AuthStatus { authenticated, unauthenticated, initial }

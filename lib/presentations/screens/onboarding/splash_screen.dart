@@ -1,8 +1,9 @@
 import 'dart:async';
-import 'package:billion_mobile/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,7 +17,6 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
-  late Animation<double> _progressAnimation;
   String _version = "";
 
   @override
@@ -26,27 +26,18 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2500),
+      duration: const Duration(milliseconds: 1500),
     );
 
-    _fadeAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: const Interval(0.0, 0.4, curve: Curves.easeIn),
-    );
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
 
-    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.0, 0.5, curve: Curves.bounceInOut),
-      ),
-    );
-
-    _progressAnimation = Tween<double>(begin: 0, end: 150).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.4, 1.0, curve: Curves.easeInOutCirc),
-      ),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.8,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.elasticOut));
 
     _controller.forward();
 
@@ -57,11 +48,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   Future<void> _initPackageInfo() async {
     final info = await PackageInfo.fromPlatform();
-    if (mounted) {
-      setState(() {
-        _version = info.version;
-      });
-    }
+    if (mounted) setState(() => _version = info.version);
   }
 
   @override
@@ -72,138 +59,91 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: Stack(
-        children: [
-          // Background Decorative Soft Gradients
-          Positioned(
-            top: -50,
-            left: -50,
-            child: CircleAvatar(
-              radius: 120,
-              backgroundColor: AppColors.primary.withValues(alpha: 0.03),
-            ),
-          ),
-          Positioned(
-            bottom: 100,
-            right: -80,
-            child: CircleAvatar(
-              radius: 150,
-              backgroundColor: AppColors.primary.withValues(alpha: 0.03),
-            ),
-          ),
-
-          Center(
-            child: FadeTransition(
-              opacity: _fadeAnimation,
-              child: ScaleTransition(
-                scale: _scaleAnimation,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Modern Logo Wrapper
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.05),
-                            blurRadius: 30,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                      ),
-                      child: Image.asset(
-                        'assets/images/icon.png',
-                        width: 100,
-                        height: 100,
-                        errorBuilder: (c, e, s) => Icon(
-                          Icons.school_rounded,
-                          size: 80,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
-                    
-                    const SizedBox(height: 30),
-                    
-                    // App Name Section
-                    Text(
-                      'BILLION',
-                      style: textTheme.displaySmall?.copyWith(
-                        color: AppColors.primary, // Darker color for light theme
-                        letterSpacing: 6,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Japanese Language Academy',
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey.shade600,
-                        letterSpacing: 1.5,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-
-                    const SizedBox(height: 60),
-
-                    // Modern Progress Bar
-                    Container(
-                      width: 150,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.shade100,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: AnimatedBuilder(
-                        animation: _progressAnimation,
-                        builder: (context, child) {
-                          return Align(
-                            alignment: Alignment.centerLeft,
-                            child: Container(
-                              width: _progressAnimation.value,
-                              height: 4,
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    AppColors.primary,
-                                    AppColors.primary.withValues(alpha: 0.6),
-                                  ],
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+      backgroundColor: AppColors.background,
+      body: FadeTransition(
+        opacity: _fadeAnimation,
+        child: ScaleTransition(
+          scale: _scaleAnimation,
+          child: Column(
+            children: [
+              const Spacer(),
+              // Logo Section
+              Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.2),
+                      blurRadius: 30,
+                      offset: const Offset(0, 10),
                     ),
                   ],
                 ),
-              ),
-            ),
-          ),
-
-          // Bottom Version Text
-          Positioned(
-            bottom: 50,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Text(
-                'Version $_version',
-                style: textTheme.labelSmall?.copyWith(
-                  color: Colors.grey.shade400,
-                  letterSpacing: 1.2,
+                child: ClipOval(
+                  child: Image.asset(
+                    'assets/images/logo.png',
+                    width: 150,
+                    height: 150,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Container(
+                      width: 150,
+                      height: 150,
+                      color: AppColors.secondaryContainer,
+                      child: PhosphorIcon(
+                        PhosphorIcons.layout(),
+                        size: 60,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
+              const SizedBox(height: 48),
+
+              Text(
+                'BASE 2D3D KIT',
+                style: theme.titleLarge?.copyWith(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w700,
+                  wordSpacing: 1.6,
+                  letterSpacing: 1.3,
+                ),
+              ),
+              const SizedBox(height: 8),
+
+              Text('Lorem ipsum is placeholder text', style: theme.bodyMedium),
+
+              const SizedBox(height: 60),
+
+              // Loading Indicator
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 120),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: LinearProgressIndicator(
+                    backgroundColor: AppColors.secondaryContainer,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      AppColors.primary,
+                    ),
+                    minHeight: 6,
+                  ),
+                ),
+              ),
+              const Spacer(),
+
+              Text(
+                'Version $_version',
+                style: theme.labelSmall?.copyWith(
+                  color: AppColors.textSecondary.withValues(alpha: 0.6),
+                ),
+              ),
+              const SizedBox(height: 40),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

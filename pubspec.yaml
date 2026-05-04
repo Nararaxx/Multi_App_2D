@@ -1,4 +1,4 @@
-name: billion_mobile
+name: base_2d3d_kit
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -69,10 +69,10 @@ flutter_launcher_icons:
   android: true
   ios: true
 
-  image_path: "assets/images/icon.png"
+  image_path: "assets/images/logo.png"
 
-  adaptive_icon_foreground: "assets/images/icon.png"
-  adaptive_icon_background: "#0F277D"
+  adaptive_icon_foreground: "assets/images/logo.png"
+  adaptive_icon_background: "#000000"
 
   remove_alpha_ios: true
 

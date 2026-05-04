@@ -1,4 +1,4 @@
-package com.billion.app
+package com.base.app
 
 import io.flutter.embedding.android.FlutterActivity
 

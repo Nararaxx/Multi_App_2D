@@ -1,5 +1,5 @@
-import 'package:billion_mobile/core/storage/local_storage.dart';
-import 'package:billion_mobile/providers/auth_provider.dart';
+import 'package:base_2d3d_kit/core/storage/local_storage.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';

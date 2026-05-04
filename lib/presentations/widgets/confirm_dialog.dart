@@ -1,6 +1,6 @@
-import 'package:billion_mobile/presentations/widgets/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/app_button.dart';
 import 'package:flutter/material.dart';
-import 'package:billion_mobile/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 
 class ConfirmDialog extends StatelessWidget {
   final String title;

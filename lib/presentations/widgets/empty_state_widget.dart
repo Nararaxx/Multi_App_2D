@@ -1,4 +1,4 @@
-import 'package:billion_mobile/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class EmptyStateWidget extends StatelessWidget {

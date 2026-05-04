@@ -1,4 +1,4 @@
-import 'package:billion_mobile/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppTextField extends StatefulWidget {
@@ -37,10 +37,8 @@ class _AppTextFieldState extends State<AppTextField> {
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
             widget.label.toUpperCase(),
-            style: appTextTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w600,
+            style: appTextTheme.labelSmall?.copyWith(
               color: AppColors.primary,
-              letterSpacing: 1.5,
             ),
           ),
         ),
@@ -49,27 +47,36 @@ class _AppTextFieldState extends State<AppTextField> {
           obscureText: widget.isPassword ? _obscureText : false,
           validator: widget.validator,
           keyboardType: widget.keyboardType,
-          style: const TextStyle(fontSize: 15),
+          style: const TextStyle(fontSize: 14),
           decoration: InputDecoration(
             hintText: widget.hint,
-            hintStyle: const TextStyle(color: Colors.grey, fontSize: 15),
+            hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+            errorStyle: const TextStyle(fontSize: 14, height: 2),
             filled: true,
-            fillColor: AppColors.background.withValues(alpha: .5),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+            fillColor: AppColors.cardBg,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 12,
+            ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: BorderSide(color: Colors.black.withValues(alpha: 0.05)),
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(
+                color: Colors.black.withValues(alpha: 0.05),
+              ),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(
+                color: AppColors.primary,
+                width: 1.5,
+              ),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppColors.error, width: 1),
             ),
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: AppColors.error, width: 1.5),
             ),
             suffixIcon: widget.isPassword
@@ -78,7 +85,8 @@ class _AppTextFieldState extends State<AppTextField> {
                       _obscureText ? Icons.visibility_off : Icons.visibility,
                       color: Colors.grey,
                     ),
-                    onPressed: () => setState(() => _obscureText = !_obscureText),
+                    onPressed: () =>
+                        setState(() => _obscureText = !_obscureText),
                   )
                 : null,
           ),

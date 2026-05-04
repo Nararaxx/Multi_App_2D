@@ -1,16 +1,12 @@
-import 'package:billion_mobile/presentations/screens/auth/login_screen.dart';
-import 'package:billion_mobile/presentations/screens/certificate/certificates_list_screen.dart';
-import 'package:billion_mobile/presentations/screens/course/course_categories_screen.dart';
-import 'package:billion_mobile/presentations/screens/course/course_detail_screen.dart';
-import 'package:billion_mobile/presentations/screens/course/courses_screen.dart';
-import 'package:billion_mobile/presentations/screens/course/favorite_screen.dart';
-import 'package:billion_mobile/presentations/screens/course/search_course_screen.dart';
-import 'package:billion_mobile/presentations/screens/onboarding/onboarding_screen.dart';
-import 'package:billion_mobile/presentations/screens/onboarding/splash_screen.dart';
-import 'package:billion_mobile/presentations/screens/settings/account_setting_screen.dart';
-import 'package:billion_mobile/presentations/screens/settings/setting_screen.dart';
-import 'package:billion_mobile/presentations/widgets/intro_check_screen.dart';
-import 'package:billion_mobile/presentations/widgets/layout/main_layout.dart';
+import 'package:base_2d3d_kit/presentations/screens/auth/login_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/auth/register_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/auth/widgets/auth_check_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/calendar/calendar_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/history/history_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/onboarding/splash_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/profile/profile_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/wallet_screen.dart';
+import 'package:base_2d3d_kit/presentations/widgets/layout/main_layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../presentations/screens/home/home_screen.dart';
@@ -22,32 +18,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/', builder: (context, state) => const SplashScreen()),
       GoRoute(
         path: '/check-status',
-        builder: (context, state) => const IntroCheckScreen(),
-      ),
-      GoRoute(
-        path: '/onboarding',
-        builder: (context, state) => const OnboardingScreen(),
+        builder: (context, state) => const AuthCheckScreen(),
       ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
-        path: '/course-categories',
-        builder: (context, state) => CourseCategoriesScreen(),
+        path: '/register',
+        builder: (context, state) => const RegisterScreen(),
       ),
-      GoRoute(
-        path: '/courses/:id',
-        builder: (context, state) {
-          final courseId = state.pathParameters['id']!;
-          return CourseDetailScreen(courseId: courseId);
-        },
-      ),
-      GoRoute(
-        path: '/account-setting',
-        builder: (context, state) => const AccountSettingScreen(),
-      ),
-      GoRoute(
-        path: '/search',
-        builder: (context, state) => const SearchCourseScreen(),
-      ),
+
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return MainLayout(navigationShell: navigationShell);
@@ -64,32 +42,32 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/courses',
-                builder: (context, state) => const CoursesScreen(),
+                path: '/wallet',
+                builder: (context, state) => const WalletScreen(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/favourites',
-                builder: (context, state) => const FavoriteScreen(),
+                path: '/calendar',
+                builder: (context, state) => const CalendarScreen(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/settings',
-                builder: (context, state) => const SettingScreen(),
+                path: '/history',
+                builder: (context, state) => const HistoryScreen(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/certificates',
-                builder: (context, state) => const CertificatesListScreen(),
+                path: '/profile',
+                builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),

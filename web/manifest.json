@@ -1,6 +1,6 @@
 {
-    "name": "billion_mobile",
-    "short_name": "billion_mobile",
+    "name": "base_2d3d_kit",
+    "short_name": "base_2d3d_kit",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

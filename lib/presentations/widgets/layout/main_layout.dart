@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class MainLayout extends StatefulWidget {
@@ -68,81 +69,78 @@ class _MainLayoutState extends State<MainLayout>
           return SizeTransition(
             sizeFactor: _hideBarAnimation,
             axisAlignment: -1.0,
-            child: FadeTransition(
-              opacity: _hideBarAnimation,
-              child: _buildModernNav(context, theme),
-            ),
+            child: _buildBottomNavBar(context, theme),
           );
         },
       ),
     );
   }
 
-  Widget _buildModernNav(BuildContext context, ThemeData theme) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        child: Container(
-          height: 60,
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface.withValues(alpha: 0.85),
-            borderRadius: BorderRadius.circular(35),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.1),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.1),
-              width: 1,
-            ),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(35),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _navItem(
-                    context,
-                    0,
-                    widget.navigationShell.currentIndex == 0
-                        ? PhosphorIcons.house(PhosphorIconsStyle.fill)
-                        : PhosphorIcons.house(),
-                    'Home',
-                  ),
-                  _navItem(
-                    context,
-                    1,
-                    widget.navigationShell.currentIndex == 1
-                        ? PhosphorIcons.squaresFour(PhosphorIconsStyle.fill)
-                        : PhosphorIcons.squaresFour(),
-                    'Courses',
-                  ),
-                  _navItem(
-                    context,
-                    2,
-                    widget.navigationShell.currentIndex == 2
-                        ? PhosphorIcons.heart(PhosphorIconsStyle.fill)
-                        : PhosphorIcons.heart(),
-                    'Favourites',
-                  ),
-                  _navItem(
-                    context,
-                    3,
-                    widget.navigationShell.currentIndex == 3
-                        ? PhosphorIcons.gearSix(PhosphorIconsStyle.fill)
-                        : PhosphorIcons.gearSix(),
-                    'Settings',
-                  ),
-                ],
-              ),
-            ),
-          ),
+  Widget _buildBottomNavBar(BuildContext context, ThemeData theme) {
+    return Container(
+      height: 80,
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(30),
+          topRight: Radius.circular(30),
         ),
+        border: Border.all(
+          color: Colors.black.withValues(alpha: 0.1),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _navItem(
+            context,
+            0,
+            widget.navigationShell.currentIndex == 0
+                ? PhosphorIcons.house(PhosphorIconsStyle.fill)
+                : PhosphorIcons.house(),
+            'Home',
+          ),
+          _navItem(
+            context,
+            1,
+            widget.navigationShell.currentIndex == 1
+                ? PhosphorIcons.wallet(PhosphorIconsStyle.fill)
+                : PhosphorIcons.wallet(),
+            'Wallet',
+          ),
+          _navItem(
+            context,
+            2,
+            widget.navigationShell.currentIndex == 2
+                ? PhosphorIcons.calendarBlank(PhosphorIconsStyle.fill)
+                : PhosphorIcons.calendarBlank(),
+            'Calendar',
+          ),
+          _navItem(
+            context,
+            3,
+            widget.navigationShell.currentIndex == 3
+                ? PhosphorIcons.clockCounterClockwise(PhosphorIconsStyle.fill)
+                : PhosphorIcons.clockCounterClockwise(),
+            'History',
+          ),
+          _navItem(
+            context,
+            4,
+            widget.navigationShell.currentIndex == 4
+                ? PhosphorIcons.user(PhosphorIconsStyle.fill)
+                : PhosphorIcons.user(),
+            'Profile',
+          ),
+        ],
       ),
     );
   }
@@ -155,10 +153,9 @@ class _MainLayoutState extends State<MainLayout>
   ) {
     final theme = Theme.of(context);
     final isSelected = widget.navigationShell.currentIndex == index;
+
     final activeColor = theme.colorScheme.primary;
-    final inactiveColor = theme.colorScheme.onSurfaceVariant.withValues(
-      alpha: 0.8,
-    );
+    final inactiveColor = const Color(0xFF6B7280);
 
     return Expanded(
       child: InkWell(
@@ -172,28 +169,19 @@ class _MainLayoutState extends State<MainLayout>
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              height: 3,
-              width: isSelected ? 20 : 0,
-              decoration: BoxDecoration(
-                color: activeColor,
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            const SizedBox(height: 5),
             PhosphorIcon(
               icon,
               color: isSelected ? activeColor : inactiveColor,
               size: 20,
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 4),
             Text(
               label,
-              style: theme.textTheme.labelSmall?.copyWith(
+              style: TextStyle(
+                fontFamily: GoogleFonts.poppins().fontFamily,
                 color: isSelected ? activeColor : inactiveColor,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                fontSize: 10,
+                fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
+                fontSize: 11,
               ),
             ),
           ],

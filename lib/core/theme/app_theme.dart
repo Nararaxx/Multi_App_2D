@@ -4,48 +4,68 @@ import 'app_colors.dart';
 
 class AppTheme {
   static TextTheme buildTextTheme() {
-    return GoogleFonts.plusJakartaSansTextTheme(
+    return GoogleFonts.notoSansMyanmarTextTheme(
       TextTheme(
         // h1 -> displayLarge
         displayLarge: TextStyle(
           fontSize: 32,
           fontWeight: FontWeight.bold,
           color: AppColors.textPrimary,
+          letterSpacing: -0.1,
         ),
         // h2 -> displayMedium
         displayMedium: TextStyle(
           fontSize: 28,
           fontWeight: FontWeight.bold,
           color: AppColors.textPrimary,
+          letterSpacing: -0.1,
         ),
         // h3 -> displaySmall
         displaySmall: TextStyle(
           fontSize: 24,
           fontWeight: FontWeight.bold,
           color: AppColors.textPrimary,
+          letterSpacing: -0.1,
         ),
         // h4 -> headlineMedium
         headlineMedium: TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
+          letterSpacing: -0.1,
         ),
-
 
         headlineSmall: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
+          letterSpacing: -0.1,
         ),
 
         // bodyLg -> bodyLarge
-        bodyLarge: TextStyle(fontSize: 18, color: AppColors.textPrimary),
+        bodyLarge: TextStyle(
+          fontSize: 18,
+          color: AppColors.textPrimary,
+          letterSpacing: -0.1,
+        ),
         // body (Default) -> bodyMedium
-        bodyMedium: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+        bodyMedium: TextStyle(
+          fontSize: 16,
+          color: AppColors.textPrimary,
+          letterSpacing: -0.1,
+        ),
         // bodySm -> bodySmall
-        bodySmall: TextStyle(fontSize: 14, color: AppColors.textSecondary),
+        bodySmall: TextStyle(
+          fontSize: 14,
+          color: AppColors.textPrimary,
+          letterSpacing: -0.1,
+        ),
         // bodyXs -> labelSmall (or custom)
-        labelSmall: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+        labelSmall: TextStyle(
+          fontSize: 12,
+          color: AppColors.textPrimary,
+          letterSpacing: -0.1,
+        ),
       ),
     );
   }

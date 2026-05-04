@@ -1,4 +1,4 @@
-import 'package:billion_mobile/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 enum AppButtonVariant { filled, outlined, text }
@@ -15,7 +15,7 @@ class AppButton extends StatelessWidget {
   final IconData? startIcon;
   final IconData? endIcon;
   final double? iconSize;
-  final bool isLoading; // Added this
+  final bool isLoading;
 
   const AppButton({
     super.key,
@@ -30,18 +30,17 @@ class AppButton extends StatelessWidget {
     this.startIcon,
     this.endIcon,
     this.iconSize,
-    this.isLoading = false, // Default to false
+    this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final double radius = borderRadius ?? 8;
+    final double radius = borderRadius ?? 24;
     final Color effectiveForegroundColor =
         foregroundColor ??
         (variant == AppButtonVariant.filled ? Colors.white : AppColors.primary);
 
-    // Build the content: either a loader or the text/icons
     Widget content;
     if (isLoading) {
       content = SizedBox(
@@ -68,7 +67,6 @@ class AppButton extends StatelessWidget {
           Text(
             text,
             style: textTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w700,
               color: effectiveForegroundColor,
               decoration: variant == AppButtonVariant.text
                   ? TextDecoration.underline
@@ -140,7 +138,7 @@ class AppButton extends StatelessWidget {
     }
 
     return width != null
-        ? SizedBox(width: width, height: 52, child: button)
-        : SizedBox(height: 52, child: button);
+        ? SizedBox(width: width, height: 40, child: button)
+        : SizedBox(height: 40, child: button);
   }
 }

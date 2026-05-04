@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:billion_mobile/core/network/dio_provider.dart';
+import 'package:base_2d3d_kit/core/network/dio_provider.dart';
 
 class ApiService {
   final Dio _dio;

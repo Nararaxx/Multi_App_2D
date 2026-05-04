@@ -1,5 +1,7 @@
-import 'package:billion_mobile/core/theme/app_colors.dart';
-import 'package:billion_mobile/presentations/widgets/app_glass_button.dart';
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/widgets/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/app_glass_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/brand_logo_circle.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -7,17 +9,19 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
   final String? userName;
+  final String? phoneNumber;
   final String? userImageUrl;
   final VoidCallback? onBackPress;
-  final bool? showSearch;
+  final List<Widget>? actions;
 
   const MyAppbar({
     super.key,
     this.title,
     this.userName,
+    this.phoneNumber,
     this.userImageUrl,
     this.onBackPress,
-    this.showSearch = true,
+    this.actions,
   });
 
   @override
@@ -27,67 +31,76 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final bool canPop = ModalRoute.of(context)?.canPop ?? false;
     final theme = Theme.of(context);
-    final bool hasTitle = title != null && title!.isNotEmpty;
     final bool isLoggedIn = userName != null && userName!.isNotEmpty;
+    final bool hasTitle = title != null && title!.isNotEmpty;
 
     return AppBar(
       backgroundColor: AppColors.background,
       elevation: 0,
       centerTitle: false,
       automaticallyImplyLeading: false,
-      titleSpacing: 0,
-      title: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: title != null
-            ? _buildTitleView(context, canPop, theme)
-            : _buildUserHeader(isLoggedIn, theme),
-      ),
+      titleSpacing: 16,
+      title: hasTitle
+          ? _buildTitleView(context, canPop, theme)
+          : (isLoggedIn ? _buildUserInfo(theme) : BrandLogoCircle(size: 40)),
+      actions: actions ?? _buildDefaultActions(context, isLoggedIn),
+    );
+  }
 
-      actions: [
-        if (!isLoggedIn && !hasTitle)
-          AppGlassButton(
-            child: IconButton(
-              icon: Icon(PhosphorIcons.signIn(), size: 20, color: Colors.black),
-              onPressed: () => context.push("/login"),
-            ),
-          ),
-        SizedBox(width: 12),
-        if (showSearch == true)
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: AppGlassButton(
-              child: IconButton(
-                icon: Icon(
-                  PhosphorIcons.magnifyingGlass(),
-                  size: 20,
-                  color: Colors.black,
-                ),
-                onPressed: () =>
-                    context.push(isLoggedIn ? "/search" : "/login"),
+  // --- User Info View (Home Page အတွက်) ---
+  Widget _buildUserInfo(ThemeData theme) {
+    final maskedPhone = phoneNumber != null && phoneNumber!.length > 3
+        ? "********${phoneNumber!.substring(phoneNumber!.length - 3)}"
+        : "**********";
+
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 20,
+          backgroundImage: userImageUrl != null
+              ? NetworkImage(userImageUrl!)
+              : null,
+          child: userImageUrl == null
+              ? Icon(PhosphorIcons.user(), size: 20)
+              : null,
+        ),
+        const SizedBox(width: 12),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              userName!,
+              style: theme.textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.bold,
               ),
             ),
-          ),
+            Text(
+              maskedPhone,
+              style: theme.textTheme.labelSmall?.copyWith(color: Colors.grey),
+            ),
+          ],
+        ),
       ],
     );
   }
 
-  // --- Header Widgets ---
   Widget _buildTitleView(BuildContext context, bool canPop, ThemeData theme) {
     return Row(
       children: [
-        if (canPop || onBackPress != null)
+        if (canPop || onBackPress != null) ...[
           AppGlassButton(
             child: IconButton(
               icon: Icon(
-                PhosphorIcons.caretLeft(),
+                PhosphorIcons.arrowLeft(),
                 size: 20,
                 color: Colors.black,
               ),
-              onPressed: onBackPress ?? () => Navigator.pop(context),
+              onPressed: onBackPress ?? () => context.pop(),
             ),
           ),
-        if (canPop || onBackPress != null) const SizedBox(width: 12),
-
+          const SizedBox(width: 12),
+        ],
         Expanded(
           child: Text(
             title!,
@@ -103,55 +116,20 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
     );
   }
 
-  Widget _buildUserHeader(bool isLoggedIn, ThemeData theme) {
-    return Row(
-      children: [
-        _buildUserAvatar(),
-        const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              "Hi, ${isLoggedIn ? userName : "Guest"} 👋",
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w700,
-              ),
+  List<Widget> _buildDefaultActions(BuildContext context, bool isLoggedIn) {
+    return [
+      if (!isLoggedIn)
+        Padding(
+          padding: const EdgeInsets.only(right: 12),
+          child: SizedBox(
+            height: 35,
+            width: 120, 
+            child: AppButton(
+              text: "ဝင်ရောက်ရန်",
+              onPressed: () => context.push("/login"),
             ),
-            Text("Welcome Back!", style: theme.textTheme.labelSmall),
-          ],
+          ),
         ),
-      ],
-    );
-  }
-
-  // User Avatar အတွက် helper
-  Widget _buildUserAvatar() {
-    return Container(
-      width: 42,
-      height: 42,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.grey.withAlpha(30)),
-      ),
-      child: ClipOval(
-        child: (userImageUrl != null && userImageUrl!.isNotEmpty)
-            ? Image.network(
-                userImageUrl!,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                    Icon(PhosphorIcons.user(), color: Colors.black54),
-              )
-            : Container(
-                color: Colors.grey.withAlpha(30),
-                child: Icon(
-                  PhosphorIcons.user(),
-                  color: Colors.black54,
-                  size: 20,
-                ),
-              ),
-      ),
-    );
+    ];
   }
 }
