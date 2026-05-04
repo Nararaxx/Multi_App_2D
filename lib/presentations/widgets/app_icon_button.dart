@@ -1,20 +1,19 @@
 import 'dart:ui';
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class AppGlassButton extends StatelessWidget {
+class AppIconButton extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
   final double size;
   final double blur;
-  final double opacity;
 
-  const AppGlassButton({
+  const AppIconButton({
     super.key,
     required this.child,
     this.onTap,
-    this.size = 42,
+    this.size = 38,
     this.blur = 10,
-    this.opacity = 30,
   });
 
   @override
@@ -30,8 +29,11 @@ class AppGlassButton extends StatelessWidget {
               height: size,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.grey.withAlpha(opacity.toInt()),
-                border: Border.all(color: Colors.white.withAlpha(50)),
+                color: Colors.transparent,
+                border: Border.all(
+                  color: AppColors.primary.withValues(alpha: .2),
+                  width: 1,
+                ),
               ),
               child: Center(child: child),
             ),

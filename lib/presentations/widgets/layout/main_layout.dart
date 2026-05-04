@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
@@ -151,10 +152,9 @@ class _MainLayoutState extends State<MainLayout>
     IconData icon,
     String label,
   ) {
-    final theme = Theme.of(context);
     final isSelected = widget.navigationShell.currentIndex == index;
 
-    final activeColor = theme.colorScheme.primary;
+    final activeColor = AppColors.primary;
     final inactiveColor = const Color(0xFF6B7280);
 
     return Expanded(

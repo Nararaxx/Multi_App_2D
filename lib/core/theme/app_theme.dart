@@ -79,7 +79,6 @@ class AppTheme {
         secondary: AppColors.secondary,
         surface: Colors.white,
       ),
-      // Typography ကို Design နဲ့ ဆင်အောင် ဝိုင်းတဲ့ Font သုံးသင့်တယ် (e.g. GoogleFonts.poppins)
       textTheme: buildTextTheme(),
       cardTheme: CardThemeData(
         elevation: 0,

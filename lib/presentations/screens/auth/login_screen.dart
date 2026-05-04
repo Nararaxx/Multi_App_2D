@@ -31,7 +31,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  // get the data from local storage and set to the text field
   void _loadSavedCredentials() {
     final credentials = LocalStorage.getCredentials();
     if (credentials['email'] != null && credentials['password'] != null) {
@@ -46,7 +45,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
 
-    // stroe the email and password to local storage if remember me is checked
     if (_isRememberMe) {
       await LocalStorage.saveCredentials(
         _emailController.text,
@@ -196,9 +194,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     borderColor: Colors.black.withValues(alpha: .2),
                   ),
                 ),
-
-                const SizedBox(height: 32),
-
+                const SizedBox(height: 48),
                 // Register Link
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

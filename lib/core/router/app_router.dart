@@ -5,6 +5,7 @@ import 'package:base_2d3d_kit/presentations/screens/calendar/calendar_screen.dar
 import 'package:base_2d3d_kit/presentations/screens/history/history_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/onboarding/splash_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/profile_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/transactions_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/wallet_screen.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/main_layout.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,7 +26,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/register',
         builder: (context, state) => const RegisterScreen(),
       ),
-
+      GoRoute(
+        path: '/transactions',
+        builder: (context, state) => const TransactionsScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return MainLayout(navigationShell: navigationShell);

@@ -1,9 +1,10 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/widgets/app_button.dart';
-import 'package:base_2d3d_kit/presentations/widgets/app_glass_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/app_icon_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/brand_logo_circle.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
@@ -25,7 +26,7 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(70);
+  Size get preferredSize => const Size.fromHeight(80);
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +44,9 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
       title: hasTitle
           ? _buildTitleView(context, canPop, theme)
           : (isLoggedIn ? _buildUserInfo(theme) : BrandLogoCircle(size: 40)),
-      actions: actions ?? _buildDefaultActions(context, isLoggedIn),
+      actions: !hasTitle
+          ? (actions ?? _buildDefaultActions(context, isLoggedIn))
+          : null,
     );
   }
 
@@ -55,14 +58,22 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
 
     return Row(
       children: [
-        CircleAvatar(
-          radius: 20,
-          backgroundImage: userImageUrl != null
-              ? NetworkImage(userImageUrl!)
-              : null,
-          child: userImageUrl == null
-              ? Icon(PhosphorIcons.user(), size: 20)
-              : null,
+        Container(
+          padding: const EdgeInsets.all(.5),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: .1),
+            shape: BoxShape.circle,
+          ),
+          child: CircleAvatar(
+            backgroundColor: AppColors.cardBg,
+            radius: 25,
+            backgroundImage: userImageUrl != null
+                ? NetworkImage(userImageUrl!)
+                : null,
+            child: userImageUrl == null
+                ? Icon(PhosphorIcons.user(), size: 20)
+                : null,
+          ),
         ),
         const SizedBox(width: 12),
         Column(
@@ -71,13 +82,18 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
           children: [
             Text(
               userName!,
-              style: theme.textTheme.labelMedium?.copyWith(
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontFamily: GoogleFonts.poppins().fontFamily,
                 fontWeight: FontWeight.bold,
               ),
             ),
+            SizedBox(height: 5),
             Text(
               maskedPhone,
-              style: theme.textTheme.labelSmall?.copyWith(color: Colors.grey),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: Colors.grey,
+                fontFamily: GoogleFonts.poppins().fontFamily,
+              ),
             ),
           ],
         ),
@@ -89,12 +105,12 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
     return Row(
       children: [
         if (canPop || onBackPress != null) ...[
-          AppGlassButton(
+          AppIconButton(
             child: IconButton(
               icon: Icon(
-                PhosphorIcons.arrowLeft(),
+                PhosphorIcons.arrowLeft(PhosphorIconsStyle.bold),
                 size: 20,
-                color: Colors.black,
+                color: AppColors.primary,
               ),
               onPressed: onBackPress ?? () => context.pop(),
             ),
@@ -104,10 +120,7 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
         Expanded(
           child: Text(
             title!,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
+            style: theme.textTheme.headlineSmall,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -123,7 +136,7 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsets.only(right: 12),
           child: SizedBox(
             height: 35,
-            width: 120, 
+            width: 120,
             child: AppButton(
               text: "ဝင်ရောက်ရန်",
               onPressed: () => context.push("/login"),
