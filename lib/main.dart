@@ -1,14 +1,24 @@
 import 'package:base_2d3d_kit/core/router/app_router.dart';
 import 'package:base_2d3d_kit/core/storage/local_storage.dart';
 import 'package:base_2d3d_kit/core/theme/app_theme.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await LocalStorage.init();
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
 
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(
+    EasyLocalization(
+      supportedLocales: [Locale('en'), Locale('my')],
+      path: 'assets/translations',
+      fallbackLocale: Locale('en'),
+      child: const ProviderScope(child: MyApp()),
+    ),
+  );
 }
 
 class MyApp extends ConsumerWidget {
@@ -19,9 +29,12 @@ class MyApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
       debugShowCheckedModeBanner: false,
       title: 'Course App',
-      theme: AppTheme.lightTheme,
+      theme: AppTheme.getLightTheme(context.locale),
       routerConfig: router,
     );
   }

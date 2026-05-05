@@ -1,8 +1,8 @@
 import 'dart:async';
+import 'package:base_2d3d_kit/presentations/widgets/brand_logo_circle.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -70,39 +70,8 @@ class _SplashScreenState extends State<SplashScreen>
           child: Column(
             children: [
               const Spacer(),
-              // Logo Section
-              Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.2),
-                      blurRadius: 30,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: ClipOval(
-                  child: Image.asset(
-                    'assets/images/logo.png',
-                    width: 150,
-                    height: 150,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => Container(
-                      width: 150,
-                      height: 150,
-                      color: AppColors.secondaryContainer,
-                      child: PhosphorIcon(
-                        PhosphorIcons.layout(),
-                        size: 60,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 48),
-
+              BrandLogoCircle(),
+              const SizedBox(height: 32),
               Text(
                 'BASE 2D3D KIT',
                 style: theme.titleLarge?.copyWith(

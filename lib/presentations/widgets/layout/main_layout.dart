@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -81,7 +80,7 @@ class _MainLayoutState extends State<MainLayout>
     return Container(
       height: 80,
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withValues(alpha: 0.9),
+        color: AppColors.cardBg,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(30),
           topRight: Radius.circular(30),

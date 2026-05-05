@@ -3,74 +3,51 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTheme {
-  static TextTheme buildTextTheme() {
-    return GoogleFonts.notoSansMyanmarTextTheme(
-      TextTheme(
-        // h1 -> displayLarge
-        displayLarge: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.bold,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
-        // h2 -> displayMedium
-        displayMedium: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.bold,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
-        // h3 -> displaySmall
-        displaySmall: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
-        // h4 -> headlineMedium
-        headlineMedium: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
+  static TextTheme buildTextTheme(Locale locale) {
+    final baseTextTheme =
+        TextTheme(
+          displayLarge: const TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.bold,
+            letterSpacing: -0.1,
+          ),
+          displayMedium: const TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+            letterSpacing: -0.1,
+          ),
+          displaySmall: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            letterSpacing: -0.1,
+          ),
+          headlineMedium: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.1,
+          ),
+          headlineSmall: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.1,
+          ),
+          bodyLarge: const TextStyle(fontSize: 18, letterSpacing: -0.1),
+          bodyMedium: const TextStyle(fontSize: 16, letterSpacing: -0.1),
+          bodySmall: const TextStyle(fontSize: 14, letterSpacing: -0.1),
+          labelSmall: const TextStyle(fontSize: 12, letterSpacing: -0.1),
+        ).apply(
+          bodyColor: AppColors.textPrimary,
+          displayColor: AppColors.textPrimary,
+        );
 
-        headlineSmall: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
-
-        // bodyLg -> bodyLarge
-        bodyLarge: TextStyle(
-          fontSize: 18,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
-        // body (Default) -> bodyMedium
-        bodyMedium: TextStyle(
-          fontSize: 16,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
-        // bodySm -> bodySmall
-        bodySmall: TextStyle(
-          fontSize: 14,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
-        // bodyXs -> labelSmall (or custom)
-        labelSmall: TextStyle(
-          fontSize: 12,
-          color: AppColors.textPrimary,
-          letterSpacing: -0.1,
-        ),
-      ),
-    );
+    if (locale.languageCode == 'my') {
+      return GoogleFonts.notoSansMyanmarTextTheme(baseTextTheme);
+    } else {
+      return GoogleFonts.poppinsTextTheme(baseTextTheme);
+    }
   }
 
-  static ThemeData get lightTheme {
+  static ThemeData getLightTheme(Locale locale) {
     return ThemeData(
       useMaterial3: true,
       scaffoldBackgroundColor: AppColors.background,
@@ -79,7 +56,7 @@ class AppTheme {
         secondary: AppColors.secondary,
         surface: Colors.white,
       ),
-      textTheme: buildTextTheme(),
+      textTheme: buildTextTheme(locale),
       cardTheme: CardThemeData(
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

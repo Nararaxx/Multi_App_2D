@@ -112,7 +112,10 @@ class AppButton extends StatelessWidget {
           onPressed: handlePress,
           style: OutlinedButton.styleFrom(
             foregroundColor: effectiveForegroundColor,
-            side: BorderSide(color: borderColor ?? effectiveForegroundColor),
+            side: BorderSide(
+              color:
+                  borderColor ?? effectiveForegroundColor.withValues(alpha: .2),
+            ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(radius),
             ),

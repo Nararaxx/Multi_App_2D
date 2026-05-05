@@ -26,7 +26,7 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(80);
+  Size get preferredSize => const Size.fromHeight(60);
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +139,7 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
             width: 120,
             child: AppButton(
               text: "ဝင်ရောက်ရန်",
-              onPressed: () => context.push("/login"),
+              onPressed: () => context.go("/login"),
             ),
           ),
         ),

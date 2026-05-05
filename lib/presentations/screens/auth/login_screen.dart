@@ -5,6 +5,7 @@ import 'package:base_2d3d_kit/presentations/widgets/app_checkbox.dart';
 import 'package:base_2d3d_kit/presentations/widgets/app_text_field.dart';
 import 'package:base_2d3d_kit/presentations/widgets/brand_logo_circle.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -87,12 +88,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 BrandLogoCircle(),
                 const SizedBox(height: 24),
                 Text(
-                  "အကောင့်ဝင် စာရင်းသွင်းမည်",
+                  "login.title".tr(),
                   style: appTextTheme.bodyMedium,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "အကောင့်ဝင်ရန်အတွက် အချက်အလက်များကို ဖြည့်သွင်းပါ။",
+                  "login.description".tr(),
                   style: appTextTheme.labelSmall,
                 ),
                 const SizedBox(height: 24),
