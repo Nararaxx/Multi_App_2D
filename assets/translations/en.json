@@ -1,6 +1,31 @@
 {
-    "login": {
-        "title": "Login",
-        "description": "Please enter your information to log in."
-    }
+  "login": {
+    "title": "Login",
+    "description": "Please enter your information to log in."
+  },
+  "register_screen": {
+    "title": "Create new account",
+    "description": "Please enter your information to sign up."
+  },
+  "name": "Name",
+  "name_req_msg": "Name is required.",
+  "phone": "Phone",
+  "phone_req_msg": "Phone number is required.",
+  "email": "Email",
+  "email_req_msg": "Email is required.",
+  "email_inv_msg": "Please enter a valid email.",
+  "password": "Password",
+  "password_req_msg": "Password is required.",
+  "password_min_msg": "Password must be at least 6 characters.",
+  "confirm_password": "Confirm Password",
+  "confirm_password_not_same_msg": "Confirm password does not match.",
+  "remember": "Remember me",
+  "forgot_password": "Forgot password?",
+  "to_login": "Login",
+  "to_use_as_guest": "Continue as guest",
+  "no_acc": "Don't have an account?",
+  "register": "Register",
+  "sign_up": "Sign Up",
+  "accept_term": "Accept the privacy policy and terms.",
+  "have_acc": "Already have an account?"
 }

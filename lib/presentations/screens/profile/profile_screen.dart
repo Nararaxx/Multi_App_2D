@@ -1,16 +1,348 @@
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/screens/profile/widgets/language_selector.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_switch.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
   @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  bool isSoundEnabled = true;
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: MyAppbar(
-        title: "ပရိုဖိုင်",
+    final textTheme = Theme.of(context).textTheme;
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+
+        final router = GoRouter.of(context);
+
+        if (router.canPop()) {
+          router.pop();
+        } else {
+          if (context.mounted) {
+            context.go("/home");
+          }
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: MyAppbar(
+          userName: "Aung Aung",
+          phoneNumber: "097856343342",
+          userImageUrl:
+              "https://images.unsplash.com/photo-1740252117044-2af197eea287?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: SizedBox(
+                height: 35,
+                width: 120,
+                child: AppButton(
+                  text: "ပြင်ဆင်ရန်",
+                  onPressed: () => context.push("/profile-update"),
+                ),
+              ),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Statistics Section
+                Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: BorderSide(
+                      color: AppColors.primary.withValues(alpha: 0.2),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8.0, top: 2, bottom: 3),
+                          child: Text(
+                            "Statistics",
+                            style: textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        GridView.count(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          crossAxisCount: 2,
+                          childAspectRatio: 2,
+                          crossAxisSpacing: 6,
+                          mainAxisSpacing: 6,
+                          children: [
+                            _buildStatCard(
+                              "Balance",
+                              "0 MMK",
+                              PhosphorIcons.wallet(),
+                              textTheme,
+                            ),
+                            _buildStatCard(
+                              "Balance",
+                              "0 MMK",
+                              PhosphorIcons.currencyCircleDollar(),
+                              textTheme,
+                            ),
+                            _buildStatCard(
+                              "2D Total Bet",
+                              "0 MMK",
+                              PhosphorIcons.gridNine(),
+                              textTheme,
+                            ),
+                            _buildStatCard(
+                              "2D Total Win",
+                              "0 MMK",
+                              PhosphorIcons.trophy(),
+                              textTheme,
+                            ),
+                            _buildStatCard(
+                              "3D Total Bet",
+                              "0 MMK",
+                              PhosphorIcons.cube(),
+                              textTheme,
+                            ),
+                            _buildStatCard(
+                              "3D Total Win",
+                              "0 MMK",
+                              PhosphorIcons.trophy(),
+                              textTheme,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Invite Code
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: Text(
+                    "ဖိတ်ကြားကုဒ်",
+                    style: textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      Text("fdnvklsm", style: textTheme.bodyMedium?.copyWith(
+                        fontFamily: GoogleFonts.poppins().fontFamily,
+                      )),
+                      const Spacer(),
+                      Icon(PhosphorIcons.copy(), size: 20),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Settings
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: Text(
+                    "Settings",
+                    style: textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _buildSettingsList(context, textTheme),
+
+                const SizedBox(height: 32),
+
+                AppButton(
+                  variant: AppButtonVariant.outlined,
+                  width: double.infinity,
+                  text: "ထွက်မည်",
+                  startIcon: PhosphorIcons.signOut(),
+                  onPressed: () {},
+                  borderColor: AppColors.primary.withValues(alpha: 0.2),
+                  foregroundColor: AppColors.error,
+                  borderRadius: 8,
+                ),
+                const SizedBox(height: 24),
+              ],
+            ),
+          ),
+        ),
       ),
-      body: Text("Profile screen")
+    );
+  }
+
+  Widget _buildStatCard(
+    String title,
+    String value,
+    PhosphorIconData icon,
+    TextTheme textTheme,
+  ) {
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: BorderSide(color: AppColors.primary.withValues(alpha: 0.2)),
+      ),
+      child: ListTile(
+        title: Row(
+          children: [
+            Icon(icon, size: 18, color: Colors.black.withValues(alpha: .5)),
+            const SizedBox(width: 4),
+            Text(
+              title,
+              style: textTheme.labelSmall?.copyWith(
+                fontFamily: GoogleFonts.poppins().fontFamily,
+                color: Colors.black.withValues(alpha: .5),
+              ),
+            ),
+          ],
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 4.0),
+          child: Text(value, style: textTheme.bodyMedium?.copyWith(
+            fontFamily: GoogleFonts.poppins().fontFamily,
+          )),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSettingsList(BuildContext context, TextTheme textTheme) {
+    return Column(
+      children: [
+        _buildSettingsTile(
+          context,
+          textTheme,
+          PhosphorIcons.bell(),
+          "အသိပေးချက်များ",
+          trailing: Icon(PhosphorIcons.caretRight(), size: 20),
+          onTap: () => context.push("/notifications"),
+        ),
+        _buildSettingsTile(
+          context,
+          textTheme,
+          PhosphorIcons.microphone(),
+          "အသံ",
+          trailing: AppSwitch(
+            value: isSoundEnabled,
+            onChanged: (val) => setState(() => isSoundEnabled = val),
+          ),
+        ),
+        _buildSettingsTile(
+          context,
+          textTheme,
+          PhosphorIcons.globe(),
+          "ဘာသာစကား",
+          trailing: Icon(PhosphorIcons.caretRight(), size: 20),
+          isExpanded: true,
+          expandedChild: const LanguageSelector(),
+        ),
+        _buildSettingsTile(
+          context,
+          textTheme,
+          PhosphorIcons.shieldCheck(),
+          "ကိုယ်ရေးကိုယ်တာမူဝါဒ",
+          trailing: Icon(PhosphorIcons.caretRight(), size: 20),
+        ),
+        _buildSettingsTile(
+          context,
+          textTheme,
+          PhosphorIcons.fileText(),
+          "စည်းကမ်းချက်များ",
+          trailing: Icon(PhosphorIcons.caretRight(), size: 20),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSettingsTile(
+    BuildContext context,
+    TextTheme textTheme,
+    IconData icon,
+    String title, {
+    required Widget trailing,
+    VoidCallback? onTap,
+    bool isExpanded = false,
+    Widget? expandedChild,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: AppColors.primary.withValues(alpha: 0.2)),
+        ),
+        child: isExpanded
+            ? Theme(
+                data: Theme.of(context).copyWith(
+                  dividerColor: Colors.transparent,
+                  splashColor: Colors.transparent,
+                ),
+                child: ExpansionTile(
+                  title: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Icon(icon, color: AppColors.primary, size: 18),
+                      SizedBox(width: 6),
+                      Text(title, style: textTheme.bodyMedium),
+                    ],
+                  ),
+                  children: [expandedChild!],
+                ),
+              )
+            : Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(icon, color: AppColors.primary, size: 18),
+                        const SizedBox(width: 8),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4.0),
+                          child: Text(title, style: textTheme.bodyMedium),
+                        ),
+                      ],
+                    ),
+                    trailing,
+                  ],
+                ),
+              ),
+      ),
     );
   }
 }

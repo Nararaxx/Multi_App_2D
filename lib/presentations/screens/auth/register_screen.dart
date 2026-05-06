@@ -1,9 +1,10 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
-import 'package:base_2d3d_kit/presentations/widgets/app_button.dart';
-import 'package:base_2d3d_kit/presentations/widgets/app_checkbox.dart';
-import 'package:base_2d3d_kit/presentations/widgets/app_text_field.dart';
-import 'package:base_2d3d_kit/presentations/widgets/brand_logo_circle.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_checkbox.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_text_field.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/brand_logo_circle.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -59,7 +60,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Form(
             key: _formKey,
             child: Column(
@@ -67,47 +68,58 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 const SizedBox(height: 24),
                 BrandLogoCircle(),
                 const SizedBox(height: 24),
-                Text("အကောင့်သစ်ပြုလုပ်မည်", style: appTextTheme.bodyMedium),
+                Text("register_screen.title".tr(), style: appTextTheme.bodyMedium),
                 const SizedBox(height: 8),
                 Text(
-                  "အချက်အလက်များကို ဖြည့်သွင်း၍ အကောင့်သစ်ဖွင့်ပါ။",
+                  "register_screen.description".tr(),
                   style: appTextTheme.labelSmall,
                 ),
                 const SizedBox(height: 24),
 
-                // Fields
-                _buildField(
-                  label: "အမည်",
-                  hint: "အမည်ထည့်ပါ",
-                  controller: _nameController,
-                ),
-                _buildField(
-                  label: "အီးမေးလ်",
-                  hint: "email@example.com",
-                  controller: _emailController,
-                  type: TextInputType.emailAddress,
-                ),
-                _buildField(
-                  label: "ဖုန်းနံပါတ်",
-                  hint: "09xxxxxxxxx",
-                  controller: _phoneController,
-                  type: TextInputType.phone,
-                ),
-                _buildField(
-                  label: "စကားဝှက်",
-                  hint: "••••••••",
-                  isPassword: true,
-                  controller: _passwordController,
-                ),
-                _buildField(
-                  label: "စကားဝှက်အတည်ပြုရန်",
-                  hint: "••••••••",
-                  isPassword: true,
-                  controller: _confirmPasswordController,
-                  validator: (val) => val != _passwordController.text
-                      ? "စကားဝှက်မတူညီပါ"
-                      : null,
-                ),
+                AppTextField(
+                label: "name".tr(),
+                hint: "name_req_msg".tr(),
+                controller: _nameController,
+                validator: (val) => (val == null || val.isEmpty) ? "name_req_msg".tr() : null,
+              ),
+              const SizedBox(height: 16),
+              
+              AppTextField(
+                label: "email".tr(),
+                hint: "email@example.com",
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                validator: (val) => (val == null || val.isEmpty) ? "email_req_msg".tr() : null,
+              ),
+              const SizedBox(height: 16),
+
+              AppTextField(
+                label: "phone".tr(),
+                hint: "09xxxxxxxxx",
+                controller: _phoneController,
+                keyboardType: TextInputType.phone,
+                validator: (val) => (val == null || val.isEmpty) ? "phone_req_msg".tr() : null,
+              ),
+              const SizedBox(height: 16),
+
+              AppTextField(
+                label: "password".tr(),
+                hint: "••••••••",
+                isPassword: true,
+                controller: _passwordController,
+                validator: (val) => (val == null || val.isEmpty) ? "password_req_msg".tr() : null,
+              ),
+              const SizedBox(height: 16),
+
+              AppTextField(
+                label: "confirm_password".tr(),
+                hint: "••••••••",
+                isPassword: true,
+                controller: _confirmPasswordController,
+                validator: (val) => val != _passwordController.text ? "confirm_password_not_same_msg".tr() : null,
+              ),
+
+              const SizedBox(height: 24),
 
                 const SizedBox(height: 16),
 
@@ -115,7 +127,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: AppButton(
-                    text: "အကောင့်ဖွင့်မည်",
+                    text: "sign_up".tr(),
                     onPressed: authState.isLoading ? null : _handleRegister,
                     isLoading: authState.isLoading,
                     variant: AppButtonVariant.filled,
@@ -125,7 +137,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
                 const SizedBox(height: 12),
                 AppCheckbox(
-                  label: "Privacy Policy နှင့် Terms ကို သဘောတူသည်",
+                  label: "accept_term".tr(),
                   value: _isAccepted,
                   onChanged: (val) => setState(() => _isAccepted = val!),
                   textStyle: appTextTheme.labelSmall,
@@ -137,13 +149,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      "အကောင့်ရှိပြီးသားလား? ",
+                      "have_acc".tr(),
                       style: appTextTheme.labelSmall,
                     ),
                     GestureDetector(
                       onTap: () => context.go("/login"),
                       child: Text(
-                        "အကောင့်ဝင်ရန်",
+                        " ${"to_login".tr()}",
                         style: appTextTheme.labelSmall?.copyWith(
                           color: AppColors.textSecondary,
                         ),
@@ -156,29 +168,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildField({
-    required String label,
-    required String hint,
-    required TextEditingController controller,
-    bool isPassword = false,
-    TextInputType type = TextInputType.text,
-    String? Function(String?)? validator,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
-      child: AppTextField(
-        label: label,
-        hint: hint,
-        controller: controller,
-        isPassword: isPassword,
-        keyboardType: type,
-        validator:
-            validator ??
-            (val) => (val == null || val.isEmpty) ? "$label ထည့်ပါ" : null,
       ),
     );
   }

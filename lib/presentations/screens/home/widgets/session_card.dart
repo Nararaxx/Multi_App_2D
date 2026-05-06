@@ -1,7 +1,7 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/models/home_session_model.dart';
-import 'package:base_2d3d_kit/presentations/widgets/app_button.dart';
-import 'package:base_2d3d_kit/presentations/widgets/confirm_dialog.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

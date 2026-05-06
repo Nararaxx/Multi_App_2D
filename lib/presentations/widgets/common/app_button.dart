@@ -111,6 +111,7 @@ class AppButton extends StatelessWidget {
         button = OutlinedButton(
           onPressed: handlePress,
           style: OutlinedButton.styleFrom(
+            backgroundColor: backgroundColor ?? Colors.white,
             foregroundColor: effectiveForegroundColor,
             side: BorderSide(
               color:

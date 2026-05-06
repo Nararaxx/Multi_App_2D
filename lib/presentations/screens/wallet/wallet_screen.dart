@@ -18,80 +18,96 @@ class _WalletScreenState extends State<WalletScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      appBar: MyAppbar(
-        userName: "Aung Aung",
-        phoneNumber: "097856343342",
-        userImageUrl:
-            "https://images.unsplash.com/photo-1740252117044-2af197eea287?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-        actions: [
-          IconButton(
-            onPressed: () => context.push("/transactions"),
-            icon: Icon(
-              PhosphorIconsRegular.clockCounterClockwise,
-              size: 24,
-              color: AppColors.primary,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+
+        final router = GoRouter.of(context);
+
+        if (router.canPop()) {
+          router.pop();
+        } else {
+          if (context.mounted) {
+            context.go("/home");
+          }
+        }
+      },
+      child: Scaffold(
+        appBar: MyAppbar(
+          userName: "Aung Aung",
+          phoneNumber: "097856343342",
+          userImageUrl:
+              "https://images.unsplash.com/photo-1740252117044-2af197eea287?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          actions: [
+            IconButton(
+              onPressed: () => context.push("/transactions"),
+              icon: Icon(
+                PhosphorIconsRegular.clockCounterClockwise,
+                size: 24,
+                color: AppColors.primary,
+              ),
             ),
-          ),
-          SizedBox(width: 12),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            _buildBalanceCard(textTheme),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildActionButton(
-                    PhosphorIconsRegular.handCoins,
-                    "ငွေသွင်းမည်",
-                    textTheme,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildActionButton(
-                    PhosphorIconsRegular.handCoins,
-                    "ငွေထုတ်မည်",
-                    textTheme,
-                    isFlipped: true,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            _buildMenuItem(
-              PhosphorIconsRegular.video,
-              "ငွေသွင်းနည်း ဗီဒီယိုကြည့်ရန်",
-            ),
-            _buildMenuItem(
-              PhosphorIconsRegular.video,
-              "ငွေထုတ်နည်း ဗီဒီယိုကြည့်ရန်",
-            ),
-            _buildMenuItem(
-              PhosphorIconsRegular.user,
-              "အကောင့်ဖွင့်နည်း ဗီဒီယိုကြည့်ရန်",
-            ),
-            _buildMenuItem(
-              PhosphorIconsRegular.deviceMobile,
-              "APP အသုံးပြုနည်း ဗီဒီယိုကြည့်ရန်",
-            ),
-            _buildMenuItem(
-              PhosphorIconsRegular.gameController,
-              "2D/3D ကစားနည်း ဗီဒီယိုကြည့်ရန်",
-            ),
-            _buildMenuItem(
-              PhosphorIconsRegular.telegramLogo,
-              "Telegram မှာစုံစမ်းရန်",
-            ),
-            _buildMenuItem(
-              PhosphorIconsRegular.chatsCircle,
-              "Viber မှာစုံစမ်းရန်",
-            ),
+            SizedBox(width: 12),
           ],
+        ),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              _buildBalanceCard(textTheme),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildActionButton(
+                      PhosphorIconsRegular.handCoins,
+                      "ငွေသွင်းမည်",
+                      textTheme,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _buildActionButton(
+                      PhosphorIconsRegular.handCoins,
+                      "ငွေထုတ်မည်",
+                      textTheme,
+                      isFlipped: true,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              _buildMenuItem(
+                PhosphorIconsRegular.video,
+                "ငွေသွင်းနည်း ဗီဒီယိုကြည့်ရန်",
+              ),
+              _buildMenuItem(
+                PhosphorIconsRegular.video,
+                "ငွေထုတ်နည်း ဗီဒီယိုကြည့်ရန်",
+              ),
+              _buildMenuItem(
+                PhosphorIconsRegular.user,
+                "အကောင့်ဖွင့်နည်း ဗီဒီယိုကြည့်ရန်",
+              ),
+              _buildMenuItem(
+                PhosphorIconsRegular.deviceMobile,
+                "APP အသုံးပြုနည်း ဗီဒီယိုကြည့်ရန်",
+              ),
+              _buildMenuItem(
+                PhosphorIconsRegular.gameController,
+                "2D/3D ကစားနည်း ဗီဒီယိုကြည့်ရန်",
+              ),
+              _buildMenuItem(
+                PhosphorIconsRegular.telegramLogo,
+                "Telegram မှာစုံစမ်းရန်",
+              ),
+              _buildMenuItem(
+                PhosphorIconsRegular.chatsCircle,
+                "Viber မှာစုံစမ်းရန်",
+              ),
+            ],
+          ),
         ),
       ),
     );

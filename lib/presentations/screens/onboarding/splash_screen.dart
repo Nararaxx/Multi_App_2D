@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:base_2d3d_kit/presentations/widgets/brand_logo_circle.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/brand_logo_circle.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';

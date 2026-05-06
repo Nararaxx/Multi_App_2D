@@ -1,9 +1,9 @@
 import 'package:base_2d3d_kit/core/storage/local_storage.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
-import 'package:base_2d3d_kit/presentations/widgets/app_button.dart';
-import 'package:base_2d3d_kit/presentations/widgets/app_checkbox.dart';
-import 'package:base_2d3d_kit/presentations/widgets/app_text_field.dart';
-import 'package:base_2d3d_kit/presentations/widgets/brand_logo_circle.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_checkbox.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_text_field.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/brand_logo_circle.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -87,34 +87,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 const SizedBox(height: 24),
                 BrandLogoCircle(),
                 const SizedBox(height: 24),
-                Text(
-                  "login.title".tr(),
-                  style: appTextTheme.bodyMedium,
-                ),
+                Text("login.title".tr(), style: appTextTheme.bodyMedium),
                 const SizedBox(height: 8),
-                Text(
-                  "login.description".tr(),
-                  style: appTextTheme.labelSmall,
-                ),
+                Text("login.description".tr(), style: appTextTheme.labelSmall),
                 const SizedBox(height: 24),
 
                 // Email Field
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: AppTextField(
-                    label: "အီးမေးလ်",
+                    label: "email".tr(),
                     hint: "johndoe@example.com",
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return "အီးမေးလ်ဖြည့်သွင်းပေးပါ";
+                        return "email_req_msg".tr();
                       }
 
                       if (!RegExp(
                         r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
                       ).hasMatch(value)) {
-                        return "အီးမေးလ်ပုံစံ မှားယွင်းနေပါသည်။";
+                        return "email_inv_msg".tr();
                       }
 
                       return null;
@@ -128,17 +122,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: AppTextField(
-                    label: "စကားဝှက်",
+                    label: "password".tr(),
                     hint: "••••••••",
                     isPassword: true,
                     controller: _passwordController,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return "စကားဝှက်ဖြည့်သွင်းပေးပါ";
+                        return "password_req_msg".tr();
                       }
 
                       if (value.length < 6) {
-                        return "စကားဝှက်အနည်းဆုံး ၆ လုံးရှိရပါမည်";
+                        return "password_min_msg".tr();
                       }
 
                       return null;
@@ -151,7 +145,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Row(
                   children: [
                     AppCheckbox(
-                      label: "မှတ်ထားမည်",
+                      label: "remember".tr(),
                       value: _isRememberMe,
                       onChanged: (val) => setState(() => _isRememberMe = val!),
                       textStyle: appTextTheme.labelSmall,
@@ -160,7 +154,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     const Spacer(),
 
                     AppButton(
-                      text: "စကားဝှက်မေ့သွားပါသလား?",
+                      text: "forgot_password".tr(),
                       onPressed: () {},
                       variant: AppButtonVariant.text,
                       backgroundColor: AppColors.primary,
@@ -174,7 +168,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: AppButton(
-                    text: "အကောင့်ဝင်ရန်",
+                    text: "to_login".tr(),
                     onPressed: authState.isLoading ? null : _handleLogin,
                     isLoading: authState.isLoading,
                     variant: AppButtonVariant.filled,
@@ -187,10 +181,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: AppButton(
-                    text: "ဧည့်သည်အဖြစ် ဆက်လက်အသုံးပြုမည်",
+                    text: "to_use_as_guest".tr(),
                     onPressed: () => context.push("/home"),
                     variant: AppButtonVariant.outlined,
-                    backgroundColor: AppColors.primary,
                     width: double.infinity,
                     borderColor: Colors.black.withValues(alpha: .2),
                   ),
@@ -200,14 +193,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      "အကောင့်မရှိသေးဘူးလား? ",
-                      style: appTextTheme.labelSmall,
-                    ),
+                    Text("no_acc".tr(), style: appTextTheme.labelSmall),
                     GestureDetector(
                       onTap: () => context.push("/register"),
                       child: Text(
-                        "စာရင်းသွင်းရန်",
+                        " ${"register".tr()}",
                         style: appTextTheme.labelSmall?.copyWith(
                           color: AppColors.textSecondary,
                         ),

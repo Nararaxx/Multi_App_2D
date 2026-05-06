@@ -4,7 +4,9 @@ import 'package:base_2d3d_kit/presentations/screens/auth/widgets/auth_check_scre
 import 'package:base_2d3d_kit/presentations/screens/calendar/calendar_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/history_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/onboarding/splash_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/profile/notifications_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/profile_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/profile/profile_update_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/transactions_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/wallet_screen.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/main_layout.dart';
@@ -29,6 +31,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/transactions',
         builder: (context, state) => const TransactionsScreen(),
+      ),
+      GoRoute(
+        path: '/profile-update',
+        builder: (context, state) => const ProfileUpdateScreen(),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (context, state) => const NotificationsScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
