@@ -1,0 +1,71 @@
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class HistoryCard extends StatelessWidget {
+  final Map<String, dynamic> data;
+  const HistoryCard({super.key, required this.data});
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Card(
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: BorderSide(color: AppColors.primary.withValues(alpha: .2)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  data['bet'],
+                  style: textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                    fontFamily: GoogleFonts.poppins().fontFamily,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  data['date'],
+                  style: textTheme.bodySmall?.copyWith(
+                    color: Colors.black.withValues(alpha: .5),
+                    fontFamily: GoogleFonts.poppins().fontFamily,
+                  ),
+                ),
+              ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  "${data['amount']} ${"kyat".tr()}",
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: GoogleFonts.poppins().fontFamily,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  data['time'],
+                  style: textTheme.bodySmall?.copyWith(
+                    color: Colors.black.withValues(alpha: .5),
+                    fontFamily: GoogleFonts.poppins().fontFamily,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

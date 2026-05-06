@@ -2,6 +2,7 @@ import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_icon_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/brand_logo_circle.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -130,15 +131,16 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   List<Widget> _buildDefaultActions(BuildContext context, bool isLoggedIn) {
+    final locale = context.locale;
     return [
       if (!isLoggedIn)
         Padding(
           padding: const EdgeInsets.only(right: 12),
           child: SizedBox(
             height: 35,
-            width: 120,
+            width: locale.languageCode == "en" ? 85 : 135,
             child: AppButton(
-              text: "ဝင်ရောက်ရန်",
+              text: "to_login".tr(),
               onPressed: () => context.go("/login"),
             ),
           ),

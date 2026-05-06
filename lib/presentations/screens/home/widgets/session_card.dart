@@ -3,6 +3,7 @@ import 'package:base_2d3d_kit/models/home_session_model.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,7 @@ class SessionCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final locale = context.locale;
     final authState = ref.watch(authProvider);
     final textTheme = Theme.of(context).textTheme;
 
@@ -26,11 +28,10 @@ class SessionCard extends ConsumerWidget {
         showDialog(
           context: context,
           builder: (context) => ConfirmDialog(
-            title: "ထိုးရန် အကောင့်ဝင်ပေးပါ",
-            message:
-                "ဝင်ထိုးရန်နှင့် ငွေသွင်းငွေထုတ် ပြုလုပ်ရန် အကောင့်အသစ် အရင်ဖွင့်ပေးပါ",
-            confirmText: "အတည်ပြုမည်",
-            cancelText: "ပယ်ဖျက်ရန်",
+            title: "req_login_place_bet_title".tr(),
+            message: "req_login_place_bet_des".tr(),
+            confirmText: "con_btn".tr(),
+            cancelText: "can_btn".tr(),
             confirmColor: AppColors.primary,
             onConfirm: () {
               context.go('/login');
@@ -172,8 +173,11 @@ class SessionCard extends ConsumerWidget {
                 ),
                 SizedBox(
                   height: 32,
-                  width: 100,
-                  child: AppButton(text: "ထိုးမည်", onPressed: handleTap),
+                  width: locale.languageCode == "en" ? 110 : 95,
+                  child: AppButton(
+                    text: "place_bet".tr(),
+                    onPressed: handleTap,
+                  ),
                 ),
               ],
             ),

@@ -1,5 +1,6 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -31,7 +32,7 @@ class NotificationsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: MyAppbar(
-        title: 'အသိပေးချက်များ',
+        title: 'notis'.tr(),
         onBackPress: () => context.pop(),
       ),
       body: ListView.separated(

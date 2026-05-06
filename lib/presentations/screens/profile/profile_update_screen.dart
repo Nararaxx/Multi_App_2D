@@ -4,6 +4,7 @@ import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_text_field.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -54,7 +55,7 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: MyAppbar(title: "ပြင်ဆင်ရန်", onBackPress: () => context.pop()),
+      appBar: MyAppbar(title: "update_profile".tr(), onBackPress: () => context.pop()),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Form(
@@ -92,7 +93,7 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
                     bottom: 0,
                     right: 0,
                     child: GestureDetector(
-                      onTap: _pickImage, // ပုံရွေးသည့် function ကို ခေါ်သည်
+                      onTap: _pickImage,
                       child: Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
@@ -121,48 +122,48 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
 
               // Email / Username Field
               AppTextField(
-                label: "နာမည်/ အီးမေးလ်",
+                label: "email".tr(),
                 hint: "example@gmail.com",
                 controller: _emailController,
                 validator: (value) => (value == null || value.isEmpty)
-                    ? "အီးမေးလ် ထည့်ပေးပါ"
+                    ? "email_req_msg".tr()
                     : null,
               ),
               const SizedBox(height: 16),
 
               // Old Password
               AppTextField(
-                label: "စကားဝှက် အဟောင်း",
+                label: "old_password".tr(),
                 hint: "**** **** ****",
                 isPassword: true,
                 controller: _oldPasswordController,
                 validator: (value) => (value?.length ?? 0) < 6
-                    ? "စကားဝှက် အနည်းဆုံး ၆ လုံးရှိရမည်"
+                    ? "password_min_msg".tr()
                     : null,
               ),
               const SizedBox(height: 16),
 
               // New Password
               AppTextField(
-                label: "စကားဝှက် အသစ်",
+                label: "new_password".tr(),
                 hint: "**** **** ****",
                 isPassword: true,
                 controller: _newPasswordController,
                 validator: (value) => (value?.length ?? 0) < 6
-                    ? "စကားဝှက် အနည်းဆုံး ၆ လုံးရှိရမည်"
+                    ? "password_min_msg".tr()
                     : null,
               ),
               const SizedBox(height: 16),
 
               // Confirm Password
               AppTextField(
-                label: "စကားဝှက် အတည်ပြုရန်",
+                label: "confirm_new_password".tr(),
                 hint: "**** **** ****",
                 isPassword: true,
                 controller: _confirmPasswordController,
                 validator: (value) {
                   if (value != _newPasswordController.text) {
-                    return "စကားဝှက် တူညီမှုမရှိပါ";
+                    return "confirm_password_not_same_msg".tr();
                   }
                   return null;
                 },
@@ -173,7 +174,7 @@ class _ProfileUpdateScreenState extends State<ProfileUpdateScreen> {
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(20.0),
-        child: AppButton(text: "ပြင်ဆင်မည်", onPressed: _submitForm),
+        child: AppButton(text: "update".tr(), onPressed: _submitForm),
       ),
     );
   }

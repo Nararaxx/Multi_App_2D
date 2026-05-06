@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
@@ -59,7 +60,7 @@ class TransactionsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: MyAppbar(
-        title: "ငွေသွင်းငွေထုတ် မှတ်တမ်း",
+        title: "trans".tr(),
         onBackPress: () => context.pop(),
       ),
       body: SafeArea(

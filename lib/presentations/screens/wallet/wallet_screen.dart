@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -62,7 +63,7 @@ class _WalletScreenState extends State<WalletScreen> {
                   Expanded(
                     child: _buildActionButton(
                       PhosphorIconsRegular.handCoins,
-                      "ငွေသွင်းမည်",
+                      "cash_in".tr(),
                       textTheme,
                     ),
                   ),
@@ -70,7 +71,7 @@ class _WalletScreenState extends State<WalletScreen> {
                   Expanded(
                     child: _buildActionButton(
                       PhosphorIconsRegular.handCoins,
-                      "ငွေထုတ်မည်",
+                      "cash_out".tr(),
                       textTheme,
                       isFlipped: true,
                     ),
@@ -80,31 +81,31 @@ class _WalletScreenState extends State<WalletScreen> {
               const SizedBox(height: 14),
               _buildMenuItem(
                 PhosphorIconsRegular.video,
-                "ငွေသွင်းနည်း ဗီဒီယိုကြည့်ရန်",
+                "cash_in_vid".tr(),
               ),
               _buildMenuItem(
                 PhosphorIconsRegular.video,
-                "ငွေထုတ်နည်း ဗီဒီယိုကြည့်ရန်",
+                "cash_out_vid".tr(),
               ),
               _buildMenuItem(
                 PhosphorIconsRegular.user,
-                "အကောင့်ဖွင့်နည်း ဗီဒီယိုကြည့်ရန်",
+                "create_acc_vid".tr(),
               ),
               _buildMenuItem(
                 PhosphorIconsRegular.deviceMobile,
-                "APP အသုံးပြုနည်း ဗီဒီယိုကြည့်ရန်",
+                "app_user_guide_vid".tr(),
               ),
               _buildMenuItem(
                 PhosphorIconsRegular.gameController,
-                "2D/3D ကစားနည်း ဗီဒီယိုကြည့်ရန်",
+                "place_bet_vid".tr(),
               ),
               _buildMenuItem(
                 PhosphorIconsRegular.telegramLogo,
-                "Telegram မှာစုံစမ်းရန်",
+                "contact_telegram".tr(),
               ),
               _buildMenuItem(
                 PhosphorIconsRegular.chatsCircle,
-                "Viber မှာစုံစမ်းရန်",
+                "contact_viber".tr(),
               ),
             ],
           ),
@@ -127,7 +128,7 @@ class _WalletScreenState extends State<WalletScreen> {
           Row(
             children: [
               Text(
-                "လက်ကျန်ငွေ",
+                "balance".tr(),
                 style: textTheme.bodySmall?.copyWith(color: Colors.white),
               ),
               IconButton(
@@ -155,7 +156,7 @@ class _WalletScreenState extends State<WalletScreen> {
               ),
               SizedBox(width: 8),
               Text(
-                "ကျပ်",
+                "kyat".tr(),
                 style: textTheme.bodySmall?.copyWith(color: Colors.white),
               ),
             ],

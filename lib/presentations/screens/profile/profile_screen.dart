@@ -2,7 +2,9 @@ import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/widgets/language_selector.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_switch.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -16,11 +18,28 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  bool isSoundEnabled = true;
+  bool _isEnableNoti = true;
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.locale;
     final textTheme = Theme.of(context).textTheme;
+
+    void handleLogout() {
+      showDialog(
+        context: context,
+        builder: (context) => ConfirmDialog(
+          title: "logout_confirm_title".tr(),
+          message: "logout_confirm_description".tr(),
+          confirmText: "con_btn".tr(),
+          cancelText: "can_btn".tr(),
+          confirmColor: AppColors.primary,
+          onConfirm: () {
+            context.go('/login');
+          },
+        ),
+      );
+    }
 
     return PopScope(
       canPop: false,
@@ -49,9 +68,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               padding: const EdgeInsets.only(right: 12),
               child: SizedBox(
                 height: 35,
-                width: 120,
+                width: locale.languageCode == "en" ? 100 : 140,
                 child: AppButton(
-                  text: "ပြင်ဆင်ရန်",
+                  text: "update".tr(),
                   onPressed: () => context.push("/profile-update"),
                 ),
               ),
@@ -78,7 +97,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(left: 8.0, top: 2, bottom: 3),
+                          padding: const EdgeInsets.only(
+                            left: 8.0,
+                            top: 2,
+                            bottom: 3,
+                          ),
                           child: Text(
                             "Statistics",
                             style: textTheme.bodyMedium?.copyWith(
@@ -142,7 +165,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Padding(
                   padding: const EdgeInsets.only(left: 8.0),
                   child: Text(
-                    "ဖိတ်ကြားကုဒ်",
+                    "invitation_code".tr(),
                     style: textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -160,9 +183,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   child: Row(
                     children: [
-                      Text("fdnvklsm", style: textTheme.bodyMedium?.copyWith(
-                        fontFamily: GoogleFonts.poppins().fontFamily,
-                      )),
+                      Text(
+                        "fdnvklsm",
+                        style: textTheme.bodyMedium?.copyWith(
+                          fontFamily: GoogleFonts.poppins().fontFamily,
+                        ),
+                      ),
                       const Spacer(),
                       Icon(PhosphorIcons.copy(), size: 20),
                     ],
@@ -174,7 +200,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Padding(
                   padding: const EdgeInsets.only(left: 8.0),
                   child: Text(
-                    "Settings",
+                    "settings".tr(),
                     style: textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -188,9 +214,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 AppButton(
                   variant: AppButtonVariant.outlined,
                   width: double.infinity,
-                  text: "ထွက်မည်",
+                  text: "logout".tr(),
                   startIcon: PhosphorIcons.signOut(),
-                  onPressed: () {},
+                  onPressed: handleLogout,
                   borderColor: AppColors.primary.withValues(alpha: 0.2),
                   foregroundColor: AppColors.error,
                   borderRadius: 8,
@@ -231,9 +257,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 4.0),
-          child: Text(value, style: textTheme.bodyMedium?.copyWith(
-            fontFamily: GoogleFonts.poppins().fontFamily,
-          )),
+          child: Text(
+            value,
+            style: textTheme.bodyMedium?.copyWith(
+              fontFamily: GoogleFonts.poppins().fontFamily,
+            ),
+          ),
         ),
       ),
     );
@@ -246,25 +275,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
           context,
           textTheme,
           PhosphorIcons.bell(),
-          "အသိပေးချက်များ",
+          "notis".tr(),
           trailing: Icon(PhosphorIcons.caretRight(), size: 20),
           onTap: () => context.push("/notifications"),
         ),
         _buildSettingsTile(
           context,
           textTheme,
-          PhosphorIcons.microphone(),
-          "အသံ",
+          _isEnableNoti
+              ? PhosphorIcons.bellSimpleSlash()
+              : PhosphorIcons.bellSimple(),
+          _isEnableNoti ? "disable_noti".tr() : "enable_noti".tr(),
           trailing: AppSwitch(
-            value: isSoundEnabled,
-            onChanged: (val) => setState(() => isSoundEnabled = val),
+            value: _isEnableNoti,
+            onChanged: (val) => setState(() => _isEnableNoti = val),
           ),
         ),
         _buildSettingsTile(
           context,
           textTheme,
           PhosphorIcons.globe(),
-          "ဘာသာစကား",
+          "language".tr(),
           trailing: Icon(PhosphorIcons.caretRight(), size: 20),
           isExpanded: true,
           expandedChild: const LanguageSelector(),
@@ -273,14 +304,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
           context,
           textTheme,
           PhosphorIcons.shieldCheck(),
-          "ကိုယ်ရေးကိုယ်တာမူဝါဒ",
+          "privacy".tr(),
           trailing: Icon(PhosphorIcons.caretRight(), size: 20),
         ),
         _buildSettingsTile(
           context,
           textTheme,
           PhosphorIcons.fileText(),
-          "စည်းကမ်းချက်များ",
+          "terms".tr(),
           trailing: Icon(PhosphorIcons.caretRight(), size: 20),
         ),
       ],
@@ -323,7 +354,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               )
             : Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 15,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

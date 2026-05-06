@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
@@ -37,7 +38,6 @@ class _MainLayoutState extends State<MainLayout>
   bool _handleScrollNotification(ScrollNotification notification) {
     if (notification is UserScrollNotification) {
       if (notification.direction == ScrollDirection.reverse) {
-        // အောက်ကို scroll ဆွဲလျှင် (Navbar ဖျောက်မည်)
         if (_isVisible) {
           setState(() => _isVisible = false);
           _hideBarAnimation.reverse();
@@ -106,7 +106,7 @@ class _MainLayoutState extends State<MainLayout>
             widget.navigationShell.currentIndex == 0
                 ? PhosphorIcons.house(PhosphorIconsStyle.fill)
                 : PhosphorIcons.house(),
-            'Home',
+            'home'.tr(),
           ),
           _navItem(
             context,
@@ -114,7 +114,7 @@ class _MainLayoutState extends State<MainLayout>
             widget.navigationShell.currentIndex == 1
                 ? PhosphorIcons.wallet(PhosphorIconsStyle.fill)
                 : PhosphorIcons.wallet(),
-            'Wallet',
+            'wallet'.tr(),
           ),
           _navItem(
             context,
@@ -122,7 +122,7 @@ class _MainLayoutState extends State<MainLayout>
             widget.navigationShell.currentIndex == 2
                 ? PhosphorIcons.calendarBlank(PhosphorIconsStyle.fill)
                 : PhosphorIcons.calendarBlank(),
-            'Calendar',
+            'calendar'.tr(),
           ),
           _navItem(
             context,
@@ -130,7 +130,7 @@ class _MainLayoutState extends State<MainLayout>
             widget.navigationShell.currentIndex == 3
                 ? PhosphorIcons.clockCounterClockwise(PhosphorIconsStyle.fill)
                 : PhosphorIcons.clockCounterClockwise(),
-            'History',
+            'history'.tr(),
           ),
           _navItem(
             context,
@@ -138,7 +138,7 @@ class _MainLayoutState extends State<MainLayout>
             widget.navigationShell.currentIndex == 4
                 ? PhosphorIcons.user(PhosphorIconsStyle.fill)
                 : PhosphorIcons.user(),
-            'Profile',
+            'profile'.tr(),
           ),
         ],
       ),

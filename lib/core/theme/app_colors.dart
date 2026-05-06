@@ -5,6 +5,8 @@ class AppColors {
   static const Color primaryLight = Color(0xFF61BDFF);
   static const Color primaryDark = Color(0xFF0B2D72);
 
+  static const Color hightlight = Color(0xFF015F91);
+
   static const Color secondary = Color.fromARGB(255, 200, 201, 205);
   static const Color secondaryContainer = Color.fromARGB(255, 240, 241, 246);
 
