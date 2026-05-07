@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -75,7 +76,7 @@ class AppTable extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                entry.value,
+                isHeader ? entry.value.tr() : entry.value,
                 textAlign: TextAlign.center,
                 style: textTheme.bodySmall?.copyWith(
                   fontFamily: isHeader ? "" : GoogleFonts.poppins().fontFamily,
@@ -105,7 +106,7 @@ class AppTable extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               alignment: Alignment.center,
               child: Text(
-                footerData[0],
+                footerData[0].tr(),
                 textAlign: TextAlign.center,
                 style: textTheme.bodySmall?.copyWith(
                   fontFamily: GoogleFonts.poppins().fontFamily,
@@ -126,7 +127,7 @@ class AppTable extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: textTheme.bodySmall?.copyWith(
                   fontFamily: GoogleFonts.poppins().fontFamily,
-                  fontWeight: FontWeight.bold
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),

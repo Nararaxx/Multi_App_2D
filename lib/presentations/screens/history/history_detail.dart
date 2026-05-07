@@ -24,7 +24,7 @@ class HistoryDetail extends StatelessWidget {
           child: Column(
             children: [
               AppTable(
-                headers: const ["စဉ်", "ထိုးဂဏန်း", "ငွေပမာဏ"],
+                headers: const ["no", "lucky_number", "amount"],
                 rows: const [
                   ["1", "24", "6,000 ကျပ်"],
                   ["2", "34", "6,000 ကျပ်"],
@@ -32,7 +32,7 @@ class HistoryDetail extends StatelessWidget {
                   ["4", "76", "6,000 ကျပ်"],
                   ["5", "23", "6,000 ကျပ်"],
                 ],
-                footer: const ["စုစုပေါင်းထိုးကြေးငွေပမာဏ", "30,000 ကျပ်"],
+                footer: const ["total_amount", "30,000 ကျပ်"],
               ),
             ],
           ),

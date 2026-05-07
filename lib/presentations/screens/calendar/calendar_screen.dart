@@ -1,9 +1,21 @@
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/screens/calendar/widgets/calendar_2d_view.dart';
+import 'package:base_2d3d_kit/presentations/screens/calendar/widgets/calendar_3d_view.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class CalendarScreen extends StatelessWidget {
+class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
+
+  @override
+  State<CalendarScreen> createState() => _CalendarScreenState();
+}
+
+class _CalendarScreenState extends State<CalendarScreen> {
+  int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -11,22 +23,51 @@ class CalendarScreen extends StatelessWidget {
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
-
         final router = GoRouter.of(context);
-
         if (router.canPop()) {
           router.pop();
         } else {
-          if (context.mounted) {
-            context.go("/home");
-          }
+          if (context.mounted) context.go("/home");
         }
       },
       child: Scaffold(
-        appBar: MyAppbar(
-          title: "ပြက္ခဒိန်",
+        backgroundColor: AppColors.background,
+        appBar: MyAppbar(title: "calendar".tr()),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: AppButton(
+                      text: "2D",
+                      variant: _selectedIndex == 0
+                          ? AppButtonVariant.filled
+                          : AppButtonVariant.outlined,
+                      onPressed: () => setState(() => _selectedIndex = 0),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: AppButton(
+                      text: "3D",
+                      variant: _selectedIndex == 1
+                          ? AppButtonVariant.filled
+                          : AppButtonVariant.outlined,
+                      onPressed: () => setState(() => _selectedIndex = 1),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: _selectedIndex == 0 ? Calendar2DView() : Calendar3DView(),
+            ),
+            SizedBox(height: 32,)
+          ],
         ),
-        body: Text("calendar screen")
       ),
     );
   }

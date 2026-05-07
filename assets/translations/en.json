@@ -73,5 +73,8 @@
   "no": "No",
   "lucky_number": "Lucky Number",
   "amount": "Amount",
-  "total_amount": "Total Amount"
+  "total_amount": "Total Amount",
+  "today": "Today",
+  "morning": "Morning",
+  "evening": "Evening"
 }
