@@ -3,6 +3,7 @@ import 'package:base_2d3d_kit/presentations/screens/auth/register_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/widgets/auth_check_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/calendar/calendar_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/history_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/history/widgets/history_detail.dart';
 import 'package:base_2d3d_kit/presentations/screens/onboarding/splash_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/notifications_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/profile_screen.dart';
@@ -39,6 +40,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/notifications',
         builder: (context, state) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/history-detail',
+        builder: (context, state) => const HistoryDetail(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
