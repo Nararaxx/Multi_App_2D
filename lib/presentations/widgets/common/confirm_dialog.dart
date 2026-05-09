@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 
@@ -28,6 +29,7 @@ class ConfirmDialog extends StatelessWidget {
 
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 12),
       elevation: 0,
       backgroundColor: Colors.white,
       child: Padding(
@@ -68,7 +70,7 @@ class ConfirmDialog extends StatelessWidget {
               SizedBox(
                 height: 36,
                 child: AppButton(
-                  text: confirmText ?? "Confirm",
+                  text: confirmText ?? "con_btn".tr(),
                   variant: AppButtonVariant.filled,
                   backgroundColor: confirmColor ?? AppColors.primary,
                   onPressed: () {

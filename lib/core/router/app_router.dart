@@ -8,6 +8,9 @@ import 'package:base_2d3d_kit/presentations/screens/onboarding/splash_screen.dar
 import 'package:base_2d3d_kit/presentations/screens/profile/notifications_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/profile_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/profile_update_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/cash_in_confirm_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/cash_in_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/cash_out_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/transactions_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/wallet_screen.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/main_layout.dart';
@@ -44,6 +47,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/history-detail',
         builder: (context, state) => const HistoryDetail(),
+      ),
+      GoRoute(
+        path: '/cash-in',
+        builder: (context, state) => const CashInScreen(),
+      ),
+      GoRoute(
+        path: '/cash-in-confirm',
+        builder: (context, state) => const CashInConfirmScreen(),
+      ),
+      GoRoute(
+        path: '/cash-out',
+        builder: (context, state) => const CashOutScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

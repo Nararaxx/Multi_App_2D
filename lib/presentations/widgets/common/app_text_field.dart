@@ -1,5 +1,6 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppTextField extends StatefulWidget {
   final String label;
@@ -36,10 +37,8 @@ class _AppTextFieldState extends State<AppTextField> {
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
-            widget.label.toUpperCase(),
-            style: appTextTheme.labelSmall?.copyWith(
-              color: AppColors.primary,
-            ),
+            widget.label,
+            style: appTextTheme.labelSmall?.copyWith(color: AppColors.primary),
           ),
         ),
         TextFormField(
@@ -47,7 +46,10 @@ class _AppTextFieldState extends State<AppTextField> {
           obscureText: widget.isPassword ? _obscureText : false,
           validator: widget.validator,
           keyboardType: widget.keyboardType,
-          style: const TextStyle(fontSize: 14),
+          style: appTextTheme.bodyMedium?.copyWith(
+            color: Colors.black,
+            fontFamily: GoogleFonts.poppins().fontFamily,
+          ),
           decoration: InputDecoration(
             hintText: widget.hint,
             hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),

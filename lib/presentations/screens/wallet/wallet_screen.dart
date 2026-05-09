@@ -65,6 +65,7 @@ class _WalletScreenState extends State<WalletScreen> {
                       PhosphorIconsRegular.handCoins,
                       "cash_in".tr(),
                       textTheme,
+                      onTap: () => context.push("/cash-in"),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -74,6 +75,7 @@ class _WalletScreenState extends State<WalletScreen> {
                       "cash_out".tr(),
                       textTheme,
                       isFlipped: true,
+                      onTap: () => context.push("/cash-out"),
                     ),
                   ),
                 ],
@@ -171,6 +173,7 @@ class _WalletScreenState extends State<WalletScreen> {
     String label,
     TextTheme textTheme, {
     bool isFlipped = false,
+    VoidCallback? onTap,
   }) {
     Widget iconWidget = Icon(
       icon,
@@ -186,7 +189,7 @@ class _WalletScreenState extends State<WalletScreen> {
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () {},
+        onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
