@@ -3,39 +3,32 @@ import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_icon_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/brand_logo_circle.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/render_image.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
+class MyAppbar extends ConsumerWidget implements PreferredSizeWidget {
   final String? title;
-  final String? userName;
-  final String? phoneNumber;
-  final String? userImageUrl;
   final VoidCallback? onBackPress;
   final List<Widget>? actions;
 
-  const MyAppbar({
-    super.key,
-    this.title,
-    this.userName,
-    this.phoneNumber,
-    this.userImageUrl,
-    this.onBackPress,
-    this.actions,
-  });
+  const MyAppbar({super.key, this.title, this.onBackPress, this.actions});
 
   @override
   Size get preferredSize => const Size.fromHeight(60);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final bool canPop = ModalRoute.of(context)?.canPop ?? false;
     final theme = Theme.of(context);
-    final bool isLoggedIn = userName != null;
     final bool hasTitle = title != null && title!.isNotEmpty;
+
+    // Auth State ကို ဒီမှာ watch လုပ်မယ်
+    final authState = ref.watch(authProvider);
 
     return AppBar(
       backgroundColor: AppColors.background,
@@ -45,17 +38,41 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
       titleSpacing: 16,
       title: hasTitle
           ? _buildTitleView(context, canPop, theme)
-          : (isLoggedIn ? _buildUserInfo(theme) : BrandLogoCircle(size: 40)),
+          : _buildDynamicLeading(authState, theme),
       actions: !hasTitle
-          ? (actions ?? _buildDefaultActions(context, isLoggedIn))
+          ? (actions ??
+                _buildDefaultActions(context, authState.value?.user != null))
           : null,
     );
   }
 
-  // --- User Info View (Home Page အတွက်) ---
-  Widget _buildUserInfo(ThemeData theme) {
-    final maskedPhone = phoneNumber != null && phoneNumber!.length > 3
-        ? "********${phoneNumber!.substring(phoneNumber!.length - 3)}"
+  // Title မရှိတဲ့အချိန်မှာ Auth အခြေအနေအရ ပြမယ့် view
+  Widget _buildDynamicLeading(AsyncValue authState, ThemeData theme) {
+    return authState.maybeWhen(
+      data: (state) {
+        final user = state.user;
+        if (user != null) {
+          return _buildUserInfo(
+            theme,
+            user.username ?? "",
+            user.phoneNumber ?? "",
+            "assets/images/default_avatar.png",
+          );
+        }
+        return const BrandLogoCircle(size: 40);
+      },
+      orElse: () => const BrandLogoCircle(size: 40),
+    );
+  }
+
+  Widget _buildUserInfo(
+    ThemeData theme,
+    String name,
+    String phone,
+    String imageUrl,
+  ) {
+    final maskedPhone = phone.length > 3
+        ? "********${phone.substring(phone.length - 3)}"
         : "**********";
 
     return Row(
@@ -67,10 +84,10 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
             shape: BoxShape.circle,
           ),
           child: RenderImage(
-            imageUrl: userImageUrl ?? "",
-            width: 45,
+            imageUrl: imageUrl,
+            width: 45, // Size ကို နည်းနည်းထိန်းလိုက်ပါတယ်
             height: 45,
-            borderRadius: 20,
+            borderRadius: 22.5,
           ),
         ),
         const SizedBox(width: 12),
@@ -79,17 +96,17 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              userName!,
+              name,
               style: theme.textTheme.labelLarge?.copyWith(
                 fontFamily: GoogleFonts.poppins().fontFamily,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 5),
+            const SizedBox(height: 2),
             Text(
               maskedPhone,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: Colors.grey,
+                color: Colors.black.withValues(alpha: .5),
                 fontFamily: GoogleFonts.poppins().fontFamily,
               ),
             ),
@@ -133,12 +150,14 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
       if (!isLoggedIn)
         Padding(
           padding: const EdgeInsets.only(right: 12),
-          child: SizedBox(
-            height: 35,
-            width: locale.languageCode == "en" ? 85 : 135,
-            child: AppButton(
-              text: "to_login".tr(),
-              onPressed: () => context.go("/login"),
+          child: Center(
+            child: SizedBox(
+              height: 35,
+              width: locale.languageCode == "en" ? 85 : 135,
+              child: AppButton(
+                text: "to_login".tr(),
+                onPressed: () => context.go("/login"),
+              ),
             ),
           ),
         ),

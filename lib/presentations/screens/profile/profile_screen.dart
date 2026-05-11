@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/widgets/language_selector.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_switch.dart';
@@ -44,9 +45,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
-    final user = authState.value?.user;
     final locale = context.locale;
     final textTheme = Theme.of(context).textTheme;
+
+    if (authState.value?.status != AuthStatus.authenticated) {
+      return const UnauthenticatedScreen(
+        title: "auth_req_profile_page",
+        message: "auth_req_profile_page_des",
+      );
+    }
 
     return PopScope(
       canPop: false,
@@ -66,9 +73,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: MyAppbar(
-          userName: user?.username,
-          phoneNumber: user?.phoneNumber,
-          userImageUrl: "assets/images/default_avatar.png",
           actions: [
             Padding(
               padding: const EdgeInsets.only(right: 12),

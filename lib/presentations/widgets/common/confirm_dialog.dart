@@ -88,7 +88,7 @@ class ConfirmDialog extends StatelessWidget {
                   text: cancelText!,
                   width: double.infinity,
                   variant: AppButtonVariant.outlined,
-                  foregroundColor: AppColors.primary,
+                  foregroundColor: Colors.black,
                   onPressed: () => Navigator.pop(context),
                 ),
               ),

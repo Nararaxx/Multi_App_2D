@@ -27,7 +27,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   void initState() {
     super.initState();
-    // Screen စတင်ဖွင့်လှစ်ချိန်မှာ Saved Credentials များကို load လုပ်သည်
+    // load saved credentials at the initial state
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadSavedCredentials();
     });

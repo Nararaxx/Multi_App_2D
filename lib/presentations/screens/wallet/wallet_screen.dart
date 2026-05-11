@@ -1,23 +1,49 @@
+import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 
-class WalletScreen extends StatefulWidget {
+class WalletScreen extends ConsumerStatefulWidget {
   const WalletScreen({super.key});
 
   @override
-  State<WalletScreen> createState() => _WalletScreenState();
+  ConsumerState<WalletScreen> createState() => _WalletScreenState();
 }
 
-class _WalletScreenState extends State<WalletScreen> {
+class _WalletScreenState extends ConsumerState<WalletScreen> {
   bool _isBalanceVisible = false;
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
     final textTheme = Theme.of(context).textTheme;
+
+    final isAuthenticated = authState.value?.status == AuthStatus.authenticated;
+
+    void handleCashTap(String href) {
+      if (!isAuthenticated) {
+        showDialog(
+          context: context,
+          builder: (context) => ConfirmDialog(
+            title: "req_login_to_make_transaction_title".tr(),
+            message: "req_login_to_make_transaction_des".tr(),
+            confirmText: "con_btn".tr(),
+            cancelText: "can_btn".tr(),
+            confirmColor: AppColors.primary,
+            onConfirm: () {
+              context.go('/login');
+            },
+          ),
+        );
+        return;
+      }
+      context.push(href);
+    }
 
     return PopScope(
       canPop: false,
@@ -36,10 +62,6 @@ class _WalletScreenState extends State<WalletScreen> {
       },
       child: Scaffold(
         appBar: MyAppbar(
-          userName: "Aung Aung",
-          phoneNumber: "097856343342",
-          userImageUrl:
-              "https://images.unsplash.com/photo-1740252117044-2af197eea287?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
           actions: [
             IconButton(
               onPressed: () => context.push("/transactions"),
@@ -65,7 +87,7 @@ class _WalletScreenState extends State<WalletScreen> {
                       PhosphorIconsRegular.handCoins,
                       "cash_in".tr(),
                       textTheme,
-                      onTap: () => context.push("/cash-in"),
+                      onTap: () => handleCashTap("/cash-in"),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -75,24 +97,15 @@ class _WalletScreenState extends State<WalletScreen> {
                       "cash_out".tr(),
                       textTheme,
                       isFlipped: true,
-                      onTap: () => context.push("/cash-out"),
+                      onTap: () => handleCashTap("/cash-out"),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 14),
-              _buildMenuItem(
-                PhosphorIconsRegular.video,
-                "cash_in_vid".tr(),
-              ),
-              _buildMenuItem(
-                PhosphorIconsRegular.video,
-                "cash_out_vid".tr(),
-              ),
-              _buildMenuItem(
-                PhosphorIconsRegular.user,
-                "create_acc_vid".tr(),
-              ),
+              _buildMenuItem(PhosphorIconsRegular.video, "cash_in_vid".tr()),
+              _buildMenuItem(PhosphorIconsRegular.video, "cash_out_vid".tr()),
+              _buildMenuItem(PhosphorIconsRegular.user, "create_acc_vid".tr()),
               _buildMenuItem(
                 PhosphorIconsRegular.deviceMobile,
                 "app_user_guide_vid".tr(),

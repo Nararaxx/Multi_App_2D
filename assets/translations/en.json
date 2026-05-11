@@ -18,6 +18,8 @@
   "phone": "Phone",
   "username_or_phone": "Username or phone",
   "username_or_phone_req_msg": "Username or phone number is required.",
+  "username": "Username",
+  "username_req_msg": "Username is required.",
   "username_or_phone_too_short": "Username or phone number must be at least 6 characters.",
   "phone_req_msg": "Phone number is required.",
   "email": "Email",
@@ -104,5 +106,14 @@
   "empty_acc": "No accounts stored",
   "upload_acc": "Add Account",
   "choose_cash_out_amount": "Choose Cash Out Amount",
-  "please_select_payment_method": "Please select a payment method"
+  "please_select_payment_method": "Please select a payment method",
+  "back_to_home": "Back to Home",
+  "auth_req_profile_page": "Authentication Required",
+  "auth_req_profile_page_des": "Please log in to view your profile page.",
+  "auth_req_bet_history_page": "Authentication Required",
+  "auth_req_bet_history_page_des": "Please log in to view your betting history.",
+  "auth_req_transactions_page": "Login Required",
+  "auth_req_transactions_page_des": "Please log in to view your\n transactions list.",
+  "req_login_to_make_transaction_title": "Login Required",
+  "req_login_to_make_transaction_des": "Please log in to your account to proceed with the transaction."
 }

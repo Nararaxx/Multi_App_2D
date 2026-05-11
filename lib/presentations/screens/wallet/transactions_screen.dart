@@ -1,6 +1,9 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -52,11 +55,22 @@ final List<Transaction> dummyTransactions = [
   ),
 ];
 
-class TransactionsScreen extends StatelessWidget {
+class TransactionsScreen extends ConsumerWidget {
   const TransactionsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authProvider);
+
+     if (authState.value?.status != AuthStatus.authenticated) {
+      return UnauthenticatedScreen(
+        title: "auth_req_transactions_page",
+        message: "auth_req_transactions_page_des",
+        appbarTitle: "trans".tr(),
+        onBackPress: () => context.pop(),
+      );
+    }
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: MyAppbar(

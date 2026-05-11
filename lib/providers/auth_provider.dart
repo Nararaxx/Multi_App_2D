@@ -97,6 +97,39 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
     }
   }
 
+  Future<void> register(
+    String username,
+    String password,
+    String confirmPassword,
+    String phoneNumber,
+    String? invitationCode,
+  ) async {
+    state = const AsyncLoading();
+    try {
+      final tokens = await ref
+          .read(authRepositoryProvider)
+          .register(username, password, confirmPassword, phoneNumber, invitationCode);
+
+      final access = tokens['access']!;
+      final refresh = tokens['refresh']!;
+
+      await LocalStorage.saveTokens(access, refresh);
+
+      final user = await _fetchAndSetProfile();
+
+      state = AsyncData(
+        AuthState(
+          status: AuthStatus.authenticated,
+          accessToken: access,
+          refreshToken: refresh,
+          user: user,
+        ),
+      );
+    } catch (e, stack) {
+      state = AsyncError(e, stack);
+    }
+  }
+
   Future<void> logout() async {
     state = const AsyncLoading();
     await LocalStorage.clearAuth();

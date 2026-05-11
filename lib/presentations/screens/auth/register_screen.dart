@@ -18,8 +18,8 @@ class RegisterScreen extends ConsumerStatefulWidget {
 
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
-  final _emailController = TextEditingController();
+  final _usernameController = TextEditingController();
+  final _invitationController = TextEditingController();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
@@ -28,8 +28,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
+    _usernameController.dispose();
+    _invitationController.dispose();
     _phoneController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
@@ -48,13 +48,45 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       );
       return;
     }
-    // Register logic here
+    await ref
+        .read(authProvider.notifier)
+        .register(
+          _usernameController.text,
+          _passwordController.text,
+          _confirmPasswordController.text,
+          _phoneController.text,
+          _invitationController.text,
+        );
   }
 
   @override
   Widget build(BuildContext context) {
     final appTextTheme = Theme.of(context).textTheme;
     final authState = ref.watch(authProvider);
+
+    ref.listen<AsyncValue<AuthState>>(authProvider, (previous, next) {
+      next.whenOrNull(
+        data: (state) {
+          if (state.status == AuthStatus.authenticated) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text("login_success".tr()),
+                backgroundColor: AppColors.success,
+              ),
+            );
+            context.go("/home");
+          }
+        },
+        error: (error, stackTrace) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(error.toString()),
+              backgroundColor: Colors.redAccent,
+            ),
+          );
+        },
+      );
+    });
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -68,7 +100,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 const SizedBox(height: 24),
                 BrandLogoCircle(),
                 const SizedBox(height: 24),
-                Text("register_screen.title".tr(), style: appTextTheme.bodyMedium),
+                Text(
+                  "register_screen.title".tr(),
+                  style: appTextTheme.bodyMedium,
+                ),
                 const SizedBox(height: 8),
                 Text(
                   "register_screen.description".tr(),
@@ -77,62 +112,62 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 const SizedBox(height: 24),
 
                 AppTextField(
-                label: "name".tr(),
-                hint: "name_req_msg".tr(),
-                controller: _nameController,
-                validator: (val) => (val == null || val.isEmpty) ? "name_req_msg".tr() : null,
-              ),
-              const SizedBox(height: 16),
-              
-              AppTextField(
-                label: "email".tr(),
-                hint: "email@example.com",
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                validator: (val) => (val == null || val.isEmpty) ? "email_req_msg".tr() : null,
-              ),
-              const SizedBox(height: 16),
-
-              AppTextField(
-                label: "phone".tr(),
-                hint: "09xxxxxxxxx",
-                controller: _phoneController,
-                keyboardType: TextInputType.phone,
-                validator: (val) => (val == null || val.isEmpty) ? "phone_req_msg".tr() : null,
-              ),
-              const SizedBox(height: 16),
-
-              AppTextField(
-                label: "password".tr(),
-                hint: "••••••••",
-                isPassword: true,
-                controller: _passwordController,
-                validator: (val) => (val == null || val.isEmpty) ? "password_req_msg".tr() : null,
-              ),
-              const SizedBox(height: 16),
-
-              AppTextField(
-                label: "confirm_password".tr(),
-                hint: "••••••••",
-                isPassword: true,
-                controller: _confirmPasswordController,
-                validator: (val) => val != _passwordController.text ? "confirm_password_not_same_msg".tr() : null,
-              ),
-
-              const SizedBox(height: 24),
-
+                  label: "username".tr(),
+                  hint: "username_req_msg".tr(),
+                  controller: _usernameController,
+                  validator: (val) => (val == null || val.isEmpty)
+                      ? "username_req_msg".tr()
+                      : null,
+                ),
                 const SizedBox(height: 16),
 
+                AppTextField(
+                  label: "phone".tr(),
+                  hint: "09xxxxxxxxx",
+                  controller: _phoneController,
+                  keyboardType: TextInputType.phone,
+                  validator: (val) => (val == null || val.isEmpty)
+                      ? "phone_req_msg".tr()
+                      : null,
+                ),
+                const SizedBox(height: 16),
+
+                AppTextField(
+                  label: "password".tr(),
+                  hint: "••••••••",
+                  isPassword: true,
+                  controller: _passwordController,
+                  validator: (val) => (val == null || val.isEmpty)
+                      ? "password_req_msg".tr()
+                      : null,
+                ),
+                const SizedBox(height: 16),
+
+                AppTextField(
+                  label: "confirm_password".tr(),
+                  hint: "••••••••",
+                  isPassword: true,
+                  controller: _confirmPasswordController,
+                  validator: (val) => val != _passwordController.text
+                      ? "confirm_password_not_same_msg".tr()
+                      : null,
+                ),
+                const SizedBox(height: 16),
+
+                AppTextField(
+                  hint: "abcde",
+                  label: "invitation_code".tr(),
+                  controller: _invitationController,
+                ),
+                const SizedBox(height: 32),
+
                 // Submit Button
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: AppButton(
-                    text: "sign_up".tr(),
-                    onPressed: authState.isLoading ? null : _handleRegister,
-                    isLoading: authState.isLoading,
-                    variant: AppButtonVariant.filled,
-                    backgroundColor: AppColors.primary,
-                  ),
+                AppButton(
+                  text: "sign_up".tr(),
+                  onPressed: authState.isLoading ? null : _handleRegister,
+                  isLoading: authState.isLoading,
+                  variant: AppButtonVariant.filled,
+                  backgroundColor: AppColors.primary,
                 ),
 
                 const SizedBox(height: 12),
@@ -148,10 +183,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      "have_acc".tr(),
-                      style: appTextTheme.labelSmall,
-                    ),
+                    Text("have_acc".tr(), style: appTextTheme.labelSmall),
                     GestureDetector(
                       onTap: () => context.go("/login"),
                       child: Text(

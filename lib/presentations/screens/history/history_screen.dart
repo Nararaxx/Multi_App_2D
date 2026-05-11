@@ -1,26 +1,37 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/widgets/history_list_2d.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/widgets/history_list_3d.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class HistoryScreen extends StatefulWidget {
+class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
 
   @override
-  State<HistoryScreen> createState() => _HistoryScreenState();
+  ConsumerState<HistoryScreen> createState() => _HistoryScreenState();
 }
 
-class _HistoryScreenState extends State<HistoryScreen> {
+class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
     final textTheme = Theme.of(context).textTheme;
     final locale = context.locale.languageCode;
+
+     if (authState.value?.status != AuthStatus.authenticated) {
+      return const UnauthenticatedScreen(
+        title: "auth_req_bet_history_page",
+        message: "auth_req_bet_history_page_des",
+      );
+    }
 
     return PopScope(
       canPop: false,

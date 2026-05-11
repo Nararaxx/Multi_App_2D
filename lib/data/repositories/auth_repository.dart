@@ -1,6 +1,7 @@
 import 'package:base_2d3d_kit/data/local/app_database.dart';
 import 'package:base_2d3d_kit/models/user_model.dart';
 import 'package:base_2d3d_kit/providers/course_provider.dart';
+import 'package:base_2d3d_kit/providers/fcm_token_provider.dart';
 import 'package:base_2d3d_kit/services/api_service.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,12 +9,41 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class AuthRepository {
   final AppDatabase _db;
   final ApiService _api;
-  AuthRepository(this._api, this._db);
+  final String? fcmToken;
+  AuthRepository(this._api, this._db, this.fcmToken);
 
   Future<Map<String, String>> login(String email, String password) async {
     final response = await _api.post(
       '/user/auth/login',
-      data: {'username': email, 'password': password, 'firebaseToken': ""},
+      data: {
+        'username': email,
+        'password': password,
+        'firebaseToken': fcmToken ?? "",
+      },
+    );
+    return {
+      'access': response.data['token'],
+      'refresh': response.data['refreshToken'],
+    };
+  }
+
+  Future<Map<String, String>> register(
+    String username,
+    String password,
+    String confirmPassword,
+    String phoneNumber,
+    String? invitationCode,
+  ) async {
+    final response = await _api.post(
+      '/user/auth/register',
+      data: {
+        'username': username,
+        'password': password,
+        'confirmPassword': confirmPassword,
+        'phoneNumber': phoneNumber,
+        'invitationCode': invitationCode,
+        'firebaseToken': fcmToken ?? "",
+      },
     );
     return {
       'access': response.data['token'],
@@ -84,5 +114,7 @@ class AuthRepository {
 final authRepositoryProvider = Provider((ref) {
   final db = ref.read(databaseProvider);
   final api = ref.read(apiServiceProvider);
-  return AuthRepository(api, db);
+  final fcmToken = ref.watch(fcmTokenProvider);
+
+  return AuthRepository(api, db, fcmToken);
 });
