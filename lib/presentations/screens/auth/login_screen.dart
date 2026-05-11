@@ -19,24 +19,32 @@ class LoginScreen extends ConsumerStatefulWidget {
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _identifierController = TextEditingController();
   final _passwordController = TextEditingController();
 
   bool _isRememberMe = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Screen စတင်ဖွင့်လှစ်ချိန်မှာ Saved Credentials များကို load လုပ်သည်
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadSavedCredentials();
+    });
+  }
+
+  @override
   void dispose() {
-    _emailController.dispose();
+    _identifierController.dispose();
     _passwordController.dispose();
-    _loadSavedCredentials();
     super.dispose();
   }
 
   void _loadSavedCredentials() {
     final credentials = LocalStorage.getCredentials();
-    if (credentials['email'] != null && credentials['password'] != null) {
+    if (credentials['identifier'] != null && credentials['password'] != null) {
       setState(() {
-        _emailController.text = credentials['email']!;
+        _identifierController.text = credentials['identifier']!;
         _passwordController.text = credentials['password']!;
         _isRememberMe = true;
       });
@@ -46,34 +54,48 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
 
+    final identifier = _identifierController.text.trim();
+
     if (_isRememberMe) {
-      await LocalStorage.saveCredentials(
-        _emailController.text,
-        _passwordController.text,
-      );
+      await LocalStorage.saveCredentials(identifier, _passwordController.text);
     } else {
       await LocalStorage.clearCredentials();
     }
 
-    try {
-      await ref
-          .read(authProvider.notifier)
-          .login(_emailController.text.trim(), _passwordController.text);
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("အကောင့်ဝင်ရန် မအောင်မြင်ပါ: ${e.toString()}"),
-          ),
-        );
-      }
-    }
+    await ref
+        .read(authProvider.notifier)
+        .login(identifier, _passwordController.text);
   }
 
   @override
   Widget build(BuildContext context) {
     final appTextTheme = Theme.of(context).textTheme;
     final authState = ref.watch(authProvider);
+
+    // အောင်မြင်ခြင်း သို့မဟုတ် အမှားတက်ခြင်းကို နားထောင်ရန်
+    ref.listen<AsyncValue<AuthState>>(authProvider, (previous, next) {
+      next.whenOrNull(
+        data: (state) {
+          if (state.status == AuthStatus.authenticated) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text("login_success".tr()),
+                backgroundColor: AppColors.success,
+              ),
+            );
+            context.go("/home");
+          }
+        },
+        error: (error, stackTrace) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(error.toString()),
+              backgroundColor: Colors.redAccent,
+            ),
+          );
+        },
+      );
+    });
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -85,32 +107,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: Column(
               children: [
                 const SizedBox(height: 24),
-                BrandLogoCircle(),
+                const BrandLogoCircle(),
                 const SizedBox(height: 24),
                 Text("login.title".tr(), style: appTextTheme.bodyMedium),
                 const SizedBox(height: 8),
                 Text("login.description".tr(), style: appTextTheme.labelSmall),
                 const SizedBox(height: 24),
 
-                // Email Field
+                // Identifier Field
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: AppTextField(
-                    label: "email".tr(),
-                    hint: "johndoe@example.com",
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
+                    label: "username_or_phone".tr(),
+                    hint: "09xxxxxxxxx",
+                    controller: _identifierController,
+                    keyboardType: TextInputType.text,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return "email_req_msg".tr();
+                        return "username_or_phone_req_msg".tr();
                       }
-
-                      if (!RegExp(
-                        r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                      ).hasMatch(value)) {
-                        return "email_inv_msg".tr();
+                      if (value.length < 3) {
+                        return "identifier_too_short".tr();
                       }
-
                       return null;
                     },
                   ),
@@ -130,11 +148,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       if (value == null || value.isEmpty) {
                         return "password_req_msg".tr();
                       }
-
                       if (value.length < 6) {
                         return "password_min_msg".tr();
                       }
-
                       return null;
                     },
                   ),
@@ -150,9 +166,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       onChanged: (val) => setState(() => _isRememberMe = val!),
                       textStyle: appTextTheme.labelSmall,
                     ),
-
                     const Spacer(),
-
                     AppButton(
                       text: "forgot_password".tr(),
                       onPressed: () {},
@@ -177,7 +191,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 12),
 
-                // continue as guest
+                // Continue as guest
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: AppButton(
@@ -185,10 +199,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     onPressed: () => context.push("/home"),
                     variant: AppButtonVariant.outlined,
                     width: double.infinity,
-                    borderColor: Colors.black.withValues(alpha: .2),
                   ),
                 ),
                 const SizedBox(height: 48),
+
                 // Register Link
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

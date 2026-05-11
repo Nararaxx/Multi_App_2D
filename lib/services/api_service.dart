@@ -80,44 +80,21 @@ class ApiService {
     }
   }
 
-  // Error Handling
+  // ApiService.dart ထဲမှာ
   String _handleError(DioException e) {
+    String message = "";
     if (e.response != null) {
-      // Server က response ပြန်ပေးတဲ့ error (e.g. 400, 401, 404, 500)
-      final statusCode = e.response?.statusCode;
-      final message = e.response?.data['message'] ?? "Unknown server error";
-
-      switch (statusCode) {
-        case 400:
-          return "Bad Request: $message";
-        case 401:
-          return "Unauthorized. Please login again.";
-        case 403:
-          return "Forbidden: You don't have permission.";
-        case 404:
-          return "Resource not found.";
-        case 500:
-          return "Internal Server Error. Try again later.";
-        default:
-          return "Error: $statusCode - $message";
+      final responseData = e.response?.data;
+      if (responseData is Map<String, dynamic>) {
+        message = responseData['message'] ?? "Unknown server error";
+      } else {
+        message = "Error: ${e.response?.statusCode}";
       }
+    } else {
+      message = "No internet connection.";
     }
 
-    // Network သို့မဟုတ် အခြား error များ
-    switch (e.type) {
-      case DioExceptionType.connectionTimeout:
-        return "Connection timeout. Check your internet.";
-      case DioExceptionType.sendTimeout:
-        return "Send timeout in association with server.";
-      case DioExceptionType.receiveTimeout:
-        return "Receive timeout in connection with server.";
-      case DioExceptionType.cancel:
-        return "Request to server was cancelled.";
-      case DioExceptionType.connectionError:
-        return "No internet connection.";
-      default:
-        return "Something went wrong. Please try again.";
-    }
+    throw message;
   }
 }
 

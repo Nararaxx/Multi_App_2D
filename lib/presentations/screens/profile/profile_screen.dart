@@ -4,42 +4,49 @@ import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_switch.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-class ProfileScreen extends StatefulWidget {
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool _isEnableNoti = true;
+
+  void handleLogout() {
+    showDialog(
+      context: context,
+      builder: (context) => ConfirmDialog(
+        title: "logout_confirm_title".tr(),
+        message: "logout_confirm_description".tr(),
+        confirmText: "con_btn".tr(),
+        cancelText: "can_btn".tr(),
+        confirmColor: AppColors.error,
+        onConfirm: () {
+          ref.read(authProvider.notifier).logout();
+          if (context.mounted) {
+            context.go('/login');
+          }
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authProvider);
+    final user = authState.value?.user;
     final locale = context.locale;
     final textTheme = Theme.of(context).textTheme;
-
-    void handleLogout() {
-      showDialog(
-        context: context,
-        builder: (context) => ConfirmDialog(
-          title: "logout_confirm_title".tr(),
-          message: "logout_confirm_description".tr(),
-          confirmText: "con_btn".tr(),
-          cancelText: "can_btn".tr(),
-          confirmColor: AppColors.primary,
-          onConfirm: () {
-            context.go('/login');
-          },
-        ),
-      );
-    }
 
     return PopScope(
       canPop: false,
@@ -59,10 +66,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: MyAppbar(
-          userName: "Aung Aung",
-          phoneNumber: "097856343342",
-          userImageUrl:
-              "https://images.unsplash.com/photo-1740252117044-2af197eea287?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+          userName: user?.username,
+          phoneNumber: user?.phoneNumber,
+          userImageUrl: "assets/images/default_avatar.png",
           actions: [
             Padding(
               padding: const EdgeInsets.only(right: 12),

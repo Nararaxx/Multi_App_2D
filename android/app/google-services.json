@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "797681583317",
+    "project_id": "lottery-saas",
+    "storage_bucket": "lottery-saas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:797681583317:android:f32dc28e96d1bcb913ce5c",
+        "android_client_info": {
+          "package_name": "com.base.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANqZk59nKEuC3euNjzWz91aRN_G6XA9nI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

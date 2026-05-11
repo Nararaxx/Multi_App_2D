@@ -14,12 +14,16 @@ import 'package:base_2d3d_kit/presentations/screens/wallet/cash_out_screen.dart'
 import 'package:base_2d3d_kit/presentations/screens/wallet/transactions_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/wallet_screen.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/main_layout.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../presentations/screens/home/home_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
+  final rootNavigatorKey = GlobalKey<NavigatorState>();
+
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: '/',
     routes: [
       GoRoute(path: '/', builder: (context, state) => const SplashScreen()),

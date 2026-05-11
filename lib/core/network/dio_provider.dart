@@ -1,3 +1,4 @@
+import 'package:base_2d3d_kit/core/constants.dart';
 import 'package:base_2d3d_kit/core/storage/local_storage.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:dio/dio.dart';
@@ -8,12 +9,13 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://jsonplaceholder.typicode.com',
+      baseUrl: AppConstants.baseUrl,
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 10),
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
+        'agentCode': AppConstants.agentCode,
       },
     ),
   );
@@ -30,7 +32,7 @@ final dioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(
     InterceptorsWrapper(
       onRequest: (options, handler) async {
-        final token = LocalStorage.getToken();
+        final token = LocalStorage.getAccessToken();
         if (token != null) {
           options.headers['Authorization'] = 'Bearer $token';
         }
@@ -38,7 +40,7 @@ final dioProvider = Provider<Dio>((ref) {
       },
       onError: (e, handler) {
         if (e.response?.statusCode == 401) {
-          // Token expire ဖြစ်ရင် logout လုပ်ခိုင်းတာမျိုး ဒီမှာ handle လုပ်နိုင်တယ်
+          // logic when access token is expired
           ref.read(authProvider.notifier).logout();
         }
         return handler.next(e);

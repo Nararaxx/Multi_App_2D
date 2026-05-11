@@ -6,7 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 class LocalStorage {
   static late SharedPreferences _prefs;
 
-  static const String _tokenKey = 'jwt_token';
+  static const String _accessTokenKey = 'access_token';
+  static const String _refreshTokenKey = 'refresh_token';
+  static const String _fcmTokenKey = 'fcm_token';
   static const String _rememberEmailKey = 'remember_email';
   static const String _rememberPasswordKey = 'remember_password';
   static const String _accountsKey = 'saved_accounts';
@@ -15,17 +17,24 @@ class LocalStorage {
     _prefs = await SharedPreferences.getInstance();
   }
 
-  static Future<void> saveToken(String token) async {
-    await _prefs.setString(_tokenKey, token);
+  static Future<void> saveTokens(String access, String refresh) async {
+    await _prefs.setString(_accessTokenKey, access);
+    await _prefs.setString(_refreshTokenKey, refresh);
   }
 
-  static String? getToken() {
-    return _prefs.getString(_tokenKey);
-  }
+  static String? getAccessToken() => _prefs.getString(_accessTokenKey);
+  static String? getRefreshToken() => _prefs.getString(_refreshTokenKey);
 
   static Future<void> clearAuth() async {
-    await _prefs.remove(_tokenKey);
+    await _prefs.remove(_accessTokenKey);
+    await _prefs.remove(_refreshTokenKey);
   }
+
+  static Future<void> saveFCMToken(String token) async {
+    await _prefs.setString(_fcmTokenKey, token);
+  }
+
+  static String? getFCMToken() => _prefs.getString(_fcmTokenKey);
 
   // remember email and password
   static Future<void> saveCredentials(String email, String password) async {

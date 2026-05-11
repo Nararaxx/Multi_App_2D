@@ -7,6 +7,7 @@
     "title": "Create new account",
     "description": "Please enter your information to sign up."
   },
+  "login_success": "Login successful",
   "home": "Home",
   "wallet": "Wallet",
   "calendar": "Calendar",
@@ -15,6 +16,9 @@
   "name": "Name",
   "name_req_msg": "Name is required.",
   "phone": "Phone",
+  "username_or_phone": "Username or phone",
+  "username_or_phone_req_msg": "Username or phone number is required.",
+  "username_or_phone_too_short": "Username or phone number must be at least 6 characters.",
   "phone_req_msg": "Phone number is required.",
   "email": "Email",
   "email_req_msg": "Email is required.",

@@ -1,19 +1,88 @@
+import 'package:base_2d3d_kit/data/local/app_database.dart';
+import 'package:base_2d3d_kit/models/user_model.dart';
+import 'package:base_2d3d_kit/providers/course_provider.dart';
 import 'package:base_2d3d_kit/services/api_service.dart';
+import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AuthRepository {
+  final AppDatabase _db;
   final ApiService _api;
-  AuthRepository(this._api);
+  AuthRepository(this._api, this._db);
 
-  Future<String> login(String email, String password) async {
+  Future<Map<String, String>> login(String email, String password) async {
     final response = await _api.post(
-      '/login',
-      data: {'email': email, 'password': password},
+      '/user/auth/login',
+      data: {'username': email, 'password': password, 'firebaseToken': ""},
     );
-    return response.data['token'];
+    return {
+      'access': response.data['token'],
+      'refresh': response.data['refreshToken'],
+    };
+  }
+
+  Future<UserModel> fetchProfile() async {
+    try {
+      final response = await _api.get('/user/auth/me');
+      final user = UserModel.fromJson(response.data["data"]);
+
+      await _syncLocalDatabase(user);
+      return user;
+    } catch (e) {
+      return await _fetchFromLocal();
+    }
+  }
+
+  Future<void> _syncLocalDatabase(UserModel user) async {
+    await _db.delete(_db.user).go();
+
+    await _db
+        .into(_db.user)
+        .insertOnConflictUpdate(
+          UserCompanion.insert(
+            id: user.id,
+            username: user.username,
+            phoneNumber: user.phoneNumber,
+            invitedBy: Value(user.invitedBy),
+            status: user.status,
+            role: user.role,
+            invitationCode: user.invitationCode,
+            balance: Value(user.balance),
+            twoDWinRate: Value(user.totalTwoDBetAmount),
+            threeDWinRate: Value(user.totalThreeDBetAmount),
+            createdAt: user.createdAt,
+            updatedAt: Value(user.updatedAt),
+            agentId: Value(user.agentId),
+          ),
+        );
+  }
+
+  // Local Database မှ User ကို ပြန်ထုတ်ပြီး UserModel သို့ ပြောင်းခြင်း
+  Future<UserModel> _fetchFromLocal() async {
+    final query = await _db.select(_db.user).get();
+    if (query.isEmpty) throw Exception("No local user data found");
+
+    final local = query.first;
+    return UserModel(
+      id: local.id,
+      username: local.username,
+      phoneNumber: local.phoneNumber,
+      invitedBy: local.invitedBy,
+      status: local.status,
+      role: local.role,
+      invitationCode: local.invitationCode,
+      balance: local.balance,
+      totalTwoDBetAmount: local.twoDWinRate,
+      totalThreeDBetAmount: local.threeDWinRate,
+      createdAt: local.createdAt,
+      updatedAt: local.updatedAt,
+      agentId: local.agentId,
+    );
   }
 }
 
-final authRepositoryProvider = Provider(
-  (ref) => AuthRepository(ref.read(apiServiceProvider)),
-);
+final authRepositoryProvider = Provider((ref) {
+  final db = ref.read(databaseProvider);
+  final api = ref.read(apiServiceProvider);
+  return AuthRepository(api, db);
+});

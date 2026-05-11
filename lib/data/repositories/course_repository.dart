@@ -34,8 +34,8 @@ class CourseRepository {
   Future<void> _syncLocalDatabase(List<CourseModel> courses) async {
     await _db.batch((batch) {
       for (var model in courses) {
-        batch.insertAllOnConflictUpdate(_db.courses, [
-          CoursesCompanion.insert(
+        batch.insertAllOnConflictUpdate(_db.course, [
+          CourseCompanion.insert(
             id: Value(model.id),
             title: model.title,
             body: model.body,
@@ -47,7 +47,7 @@ class CourseRepository {
 
   // Helper: Get local data
   Future<List<CourseModel>> _fetchFromLocal() async {
-    final localData = await _db.select(_db.courses).get();
+    final localData = await _db.select(_db.course).get();
     return localData.map((dbRow) {
       return CourseModel(id: dbRow.id, title: dbRow.title, body: dbRow.body);
     }).toList();

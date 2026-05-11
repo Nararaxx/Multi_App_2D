@@ -2,6 +2,7 @@ import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_icon_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/brand_logo_circle.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/render_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -33,7 +34,7 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final bool canPop = ModalRoute.of(context)?.canPop ?? false;
     final theme = Theme.of(context);
-    final bool isLoggedIn = userName != null && userName!.isNotEmpty;
+    final bool isLoggedIn = userName != null;
     final bool hasTitle = title != null && title!.isNotEmpty;
 
     return AppBar(
@@ -65,15 +66,11 @@ class MyAppbar extends StatelessWidget implements PreferredSizeWidget {
             color: AppColors.primary.withValues(alpha: .1),
             shape: BoxShape.circle,
           ),
-          child: CircleAvatar(
-            backgroundColor: AppColors.cardBg,
-            radius: 25,
-            backgroundImage: userImageUrl != null
-                ? NetworkImage(userImageUrl!)
-                : null,
-            child: userImageUrl == null
-                ? Icon(PhosphorIcons.user(), size: 20)
-                : null,
+          child: RenderImage(
+            imageUrl: userImageUrl ?? "",
+            width: 45,
+            height: 45,
+            borderRadius: 20,
           ),
         ),
         const SizedBox(width: 12),
