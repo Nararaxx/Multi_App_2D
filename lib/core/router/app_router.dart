@@ -1,6 +1,8 @@
 import 'package:base_2d3d_kit/presentations/screens/auth/login_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/register_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/widgets/auth_check_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/threed_betting_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/twod_betting_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/calendar/calendar_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/history_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/history_detail.dart';
@@ -63,6 +65,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/cash-out',
         builder: (context, state) => const CashOutScreen(),
+      ),
+      GoRoute(
+        path: '/play-2d',
+        builder: (context, state) => const TwodBettingScreen(),
+      ),
+      GoRoute(
+        path: '/play-3d',
+        builder: (context, state) => const ThreedBettingScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

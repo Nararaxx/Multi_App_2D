@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:base_2d3d_kit/models/live_data_model.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:base_2d3d_kit/core/network/dio_provider.dart';
@@ -80,7 +83,36 @@ class ApiService {
     }
   }
 
-  // ApiService.dart ထဲမှာ
+  // ApiService.dart ထဲမှာ ထည့်ရန်
+  Stream<LiveDataModel> getLiveStream(String path) async* {
+    try {
+      final response = await _dio.get(
+        path,
+        options: Options(
+          responseType: ResponseType.stream,
+          headers: {'Accept': 'text/event-stream', 'Cache-Control': 'no-cache'},
+        ),
+      );
+
+      // response.data.stream ကို Stream<List<int>> အဖြစ် cast လုပ်ပေးဖို့ လိုပါတယ်
+      final Stream<List<int>> unit8Stream = response.data.stream
+          .cast<List<int>>();
+
+      yield* unit8Stream
+          .transform(utf8.decoder) // အခု ဒီနေရာမှာ error မတက်တော့ပါဘူး
+          .transform(const LineSplitter())
+          .where((line) => line.startsWith('data:'))
+          .map((line) {
+            final dataString = line.substring(5).trim();
+            final decoded = jsonDecode(dataString);
+            return LiveDataModel.fromJson(decoded);
+          });
+    } on DioException catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  // error handling
   String _handleError(DioException e) {
     String message = "";
     if (e.response != null) {

@@ -108,7 +108,13 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
     try {
       final tokens = await ref
           .read(authRepositoryProvider)
-          .register(username, password, confirmPassword, phoneNumber, invitationCode);
+          .register(
+            username,
+            password,
+            confirmPassword,
+            phoneNumber,
+            invitationCode,
+          );
 
       final access = tokens['access']!;
       final refresh = tokens['refresh']!;
@@ -122,6 +128,46 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
           status: AuthStatus.authenticated,
           accessToken: access,
           refreshToken: refresh,
+          user: user,
+        ),
+      );
+    } catch (e, stack) {
+      state = AsyncError(e, stack);
+    }
+  }
+
+  Future<void> updateProfile({
+    required String username,
+    required String phoneNumber,
+    required String oldPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    state = const AsyncLoading();
+    try {
+      await ref
+          .read(authRepositoryProvider)
+          .updateProfile(
+            username,
+            phoneNumber,
+            oldPassword,
+            newPassword,
+            confirmPassword,
+          );
+
+      final savedCreds = LocalStorage.getCredentials();
+      if (savedCreds['email'] != null && savedCreds['password'] != null) {
+        await LocalStorage.saveCredentials(username, newPassword);
+      }
+
+      // 4. Refresh user profile data
+      final user = await _fetchAndSetProfile();
+
+      state = AsyncData(
+        AuthState(
+          status: AuthStatus.authenticated,
+          accessToken: LocalStorage.getAccessToken(),
+          refreshToken: LocalStorage.getRefreshToken(),
           user: user,
         ),
       );

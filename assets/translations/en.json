@@ -115,5 +115,13 @@
   "auth_req_transactions_page": "Login Required",
   "auth_req_transactions_page_des": "Please log in to view your\n transactions list.",
   "req_login_to_make_transaction_title": "Login Required",
-  "req_login_to_make_transaction_des": "Please log in to your account to proceed with the transaction."
+  "req_login_to_make_transaction_des": "Please log in to your account to proceed with the transaction.",
+  "register_success": "Registration successful. You can now proceed to the home screen without needing to log in again.",
+  "profile_update_success": "Profile updated successfully.",
+  "no_session_title": "No Sessions Found",
+  "no_session_des": "There are no 2D sessions available at the moment. Please check back later.",
+  "play_2d": "Play 2D",
+  "play_3d": "Play 3D",
+  "for_next_session_warning_title": "Current Session Closed",
+  "for_next_session_warning_des": "The current session has ended. Would you like to place your bet for the next session?"
 }

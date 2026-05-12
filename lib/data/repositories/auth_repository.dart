@@ -1,6 +1,6 @@
 import 'package:base_2d3d_kit/data/local/app_database.dart';
 import 'package:base_2d3d_kit/models/user_model.dart';
-import 'package:base_2d3d_kit/providers/course_provider.dart';
+import 'package:base_2d3d_kit/providers/database_provider.dart';
 import 'package:base_2d3d_kit/providers/fcm_token_provider.dart';
 import 'package:base_2d3d_kit/services/api_service.dart';
 import 'package:drift/drift.dart';
@@ -49,6 +49,26 @@ class AuthRepository {
       'access': response.data['token'],
       'refresh': response.data['refreshToken'],
     };
+  }
+
+  Future<Map<String, String>> updateProfile(
+    String username,
+    String phoneNumber,
+    String oldPassword,
+    String newPassword,
+    String confirmPassword,
+  ) async {
+    final response = await _api.post(
+      '/user/auth/edit-profile',
+      data: {
+        'username': username,
+        'phoneNumber': phoneNumber,
+        'oldPassword': oldPassword,
+        'newPassword': newPassword,
+        'confirmPassword': confirmPassword,
+      },
+    );
+    return response.data;
   }
 
   Future<UserModel> fetchProfile() async {

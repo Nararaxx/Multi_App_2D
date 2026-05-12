@@ -43,7 +43,6 @@ class _MainLayoutState extends State<MainLayout>
           _hideBarAnimation.reverse();
         }
       } else if (notification.direction == ScrollDirection.forward) {
-        // အပေါ်ကို scroll ဆွဲလျှင် (Navbar ပြန်ဖော်မည်)
         if (!_isVisible) {
           setState(() => _isVisible = true);
           _hideBarAnimation.forward();

@@ -3,243 +3,6 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $CourseTable extends Course with TableInfo<$CourseTable, CourseData> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $CourseTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _idMeta = const VerificationMeta('id');
-  @override
-  late final GeneratedColumn<int> id = GeneratedColumn<int>(
-    'id',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _titleMeta = const VerificationMeta('title');
-  @override
-  late final GeneratedColumn<String> title = GeneratedColumn<String>(
-    'title',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
-  @override
-  late final GeneratedColumn<String> body = GeneratedColumn<String>(
-    'body',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  @override
-  List<GeneratedColumn> get $columns => [id, title, body];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'course';
-  @override
-  VerificationContext validateIntegrity(
-    Insertable<CourseData> instance, {
-    bool isInserting = false,
-  }) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    }
-    if (data.containsKey('title')) {
-      context.handle(
-        _titleMeta,
-        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_titleMeta);
-    }
-    if (data.containsKey('body')) {
-      context.handle(
-        _bodyMeta,
-        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_bodyMeta);
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {id};
-  @override
-  CourseData map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return CourseData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      title: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}title'],
-      )!,
-      body: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}body'],
-      )!,
-    );
-  }
-
-  @override
-  $CourseTable createAlias(String alias) {
-    return $CourseTable(attachedDatabase, alias);
-  }
-}
-
-class CourseData extends DataClass implements Insertable<CourseData> {
-  final int id;
-  final String title;
-  final String body;
-  const CourseData({required this.id, required this.title, required this.body});
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
-    map['title'] = Variable<String>(title);
-    map['body'] = Variable<String>(body);
-    return map;
-  }
-
-  CourseCompanion toCompanion(bool nullToAbsent) {
-    return CourseCompanion(
-      id: Value(id),
-      title: Value(title),
-      body: Value(body),
-    );
-  }
-
-  factory CourseData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return CourseData(
-      id: serializer.fromJson<int>(json['id']),
-      title: serializer.fromJson<String>(json['title']),
-      body: serializer.fromJson<String>(json['body']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'title': serializer.toJson<String>(title),
-      'body': serializer.toJson<String>(body),
-    };
-  }
-
-  CourseData copyWith({int? id, String? title, String? body}) => CourseData(
-    id: id ?? this.id,
-    title: title ?? this.title,
-    body: body ?? this.body,
-  );
-  CourseData copyWithCompanion(CourseCompanion data) {
-    return CourseData(
-      id: data.id.present ? data.id.value : this.id,
-      title: data.title.present ? data.title.value : this.title,
-      body: data.body.present ? data.body.value : this.body,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('CourseData(')
-          ..write('id: $id, ')
-          ..write('title: $title, ')
-          ..write('body: $body')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode => Object.hash(id, title, body);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is CourseData &&
-          other.id == this.id &&
-          other.title == this.title &&
-          other.body == this.body);
-}
-
-class CourseCompanion extends UpdateCompanion<CourseData> {
-  final Value<int> id;
-  final Value<String> title;
-  final Value<String> body;
-  const CourseCompanion({
-    this.id = const Value.absent(),
-    this.title = const Value.absent(),
-    this.body = const Value.absent(),
-  });
-  CourseCompanion.insert({
-    this.id = const Value.absent(),
-    required String title,
-    required String body,
-  }) : title = Value(title),
-       body = Value(body);
-  static Insertable<CourseData> custom({
-    Expression<int>? id,
-    Expression<String>? title,
-    Expression<String>? body,
-  }) {
-    return RawValuesInsertable({
-      if (id != null) 'id': id,
-      if (title != null) 'title': title,
-      if (body != null) 'body': body,
-    });
-  }
-
-  CourseCompanion copyWith({
-    Value<int>? id,
-    Value<String>? title,
-    Value<String>? body,
-  }) {
-    return CourseCompanion(
-      id: id ?? this.id,
-      title: title ?? this.title,
-      body: body ?? this.body,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (id.present) {
-      map['id'] = Variable<int>(id.value);
-    }
-    if (title.present) {
-      map['title'] = Variable<String>(title.value);
-    }
-    if (body.present) {
-      map['body'] = Variable<String>(body.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('CourseCompanion(')
-          ..write('id: $id, ')
-          ..write('title: $title, ')
-          ..write('body: $body')
-          ..write(')'))
-        .toString();
-  }
-}
-
 class $UserTable extends User with TableInfo<$UserTable, UserData> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -1004,160 +767,1123 @@ class UserCompanion extends UpdateCompanion<UserData> {
   }
 }
 
+class $SessionTable extends Session with TableInfo<$SessionTable, SessionData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SessionTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _betTimeMeta = const VerificationMeta(
+    'betTime',
+  );
+  @override
+  late final GeneratedColumn<String> betTime = GeneratedColumn<String>(
+    'bet_time',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _betTimeStrMeta = const VerificationMeta(
+    'betTimeStr',
+  );
+  @override
+  late final GeneratedColumn<String> betTimeStr = GeneratedColumn<String>(
+    'bet_time_str',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _betDateMeta = const VerificationMeta(
+    'betDate',
+  );
+  @override
+  late final GeneratedColumn<String> betDate = GeneratedColumn<String>(
+    'bet_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _closTimeMeta = const VerificationMeta(
+    'closTime',
+  );
+  @override
+  late final GeneratedColumn<String> closTime = GeneratedColumn<String>(
+    'clos_time',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nextSessionDateMeta = const VerificationMeta(
+    'nextSessionDate',
+  );
+  @override
+  late final GeneratedColumn<String> nextSessionDate = GeneratedColumn<String>(
+    'next_session_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _luckyNumberMeta = const VerificationMeta(
+    'luckyNumber',
+  );
+  @override
+  late final GeneratedColumn<String> luckyNumber = GeneratedColumn<String>(
+    'lucky_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _setMeta = const VerificationMeta('set');
+  @override
+  late final GeneratedColumn<String> set = GeneratedColumn<String>(
+    'set',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _modernMeta = const VerificationMeta('modern');
+  @override
+  late final GeneratedColumn<String> modern = GeneratedColumn<String>(
+    'modern',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _internetMeta = const VerificationMeta(
+    'internet',
+  );
+  @override
+  late final GeneratedColumn<String> internet = GeneratedColumn<String>(
+    'internet',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _threeDDisplayNumberMeta =
+      const VerificationMeta('threeDDisplayNumber');
+  @override
+  late final GeneratedColumn<String> threeDDisplayNumber =
+      GeneratedColumn<String>(
+        'three_d_display_number',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    betTime,
+    betTimeStr,
+    betDate,
+    closTime,
+    nextSessionDate,
+    status,
+    luckyNumber,
+    set,
+    value,
+    modern,
+    internet,
+    threeDDisplayNumber,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'session';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SessionData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bet_time')) {
+      context.handle(
+        _betTimeMeta,
+        betTime.isAcceptableOrUnknown(data['bet_time']!, _betTimeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_betTimeMeta);
+    }
+    if (data.containsKey('bet_time_str')) {
+      context.handle(
+        _betTimeStrMeta,
+        betTimeStr.isAcceptableOrUnknown(
+          data['bet_time_str']!,
+          _betTimeStrMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_betTimeStrMeta);
+    }
+    if (data.containsKey('bet_date')) {
+      context.handle(
+        _betDateMeta,
+        betDate.isAcceptableOrUnknown(data['bet_date']!, _betDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_betDateMeta);
+    }
+    if (data.containsKey('clos_time')) {
+      context.handle(
+        _closTimeMeta,
+        closTime.isAcceptableOrUnknown(data['clos_time']!, _closTimeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_closTimeMeta);
+    }
+    if (data.containsKey('next_session_date')) {
+      context.handle(
+        _nextSessionDateMeta,
+        nextSessionDate.isAcceptableOrUnknown(
+          data['next_session_date']!,
+          _nextSessionDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_nextSessionDateMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('lucky_number')) {
+      context.handle(
+        _luckyNumberMeta,
+        luckyNumber.isAcceptableOrUnknown(
+          data['lucky_number']!,
+          _luckyNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('set')) {
+      context.handle(
+        _setMeta,
+        set.isAcceptableOrUnknown(data['set']!, _setMeta),
+      );
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    }
+    if (data.containsKey('modern')) {
+      context.handle(
+        _modernMeta,
+        modern.isAcceptableOrUnknown(data['modern']!, _modernMeta),
+      );
+    }
+    if (data.containsKey('internet')) {
+      context.handle(
+        _internetMeta,
+        internet.isAcceptableOrUnknown(data['internet']!, _internetMeta),
+      );
+    }
+    if (data.containsKey('three_d_display_number')) {
+      context.handle(
+        _threeDDisplayNumberMeta,
+        threeDDisplayNumber.isAcceptableOrUnknown(
+          data['three_d_display_number']!,
+          _threeDDisplayNumberMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SessionData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SessionData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      betTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_time'],
+      )!,
+      betTimeStr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_time_str'],
+      )!,
+      betDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_date'],
+      )!,
+      closTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}clos_time'],
+      )!,
+      nextSessionDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}next_session_date'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      luckyNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lucky_number'],
+      ),
+      set: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}set'],
+      ),
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      ),
+      modern: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}modern'],
+      ),
+      internet: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}internet'],
+      ),
+      threeDDisplayNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}three_d_display_number'],
+      ),
+    );
+  }
+
+  @override
+  $SessionTable createAlias(String alias) {
+    return $SessionTable(attachedDatabase, alias);
+  }
+}
+
+class SessionData extends DataClass implements Insertable<SessionData> {
+  final int id;
+  final String betTime;
+  final String betTimeStr;
+  final String betDate;
+  final String closTime;
+  final String nextSessionDate;
+  final String status;
+  final String? luckyNumber;
+  final String? set;
+  final String? value;
+  final String? modern;
+  final String? internet;
+  final String? threeDDisplayNumber;
+  const SessionData({
+    required this.id,
+    required this.betTime,
+    required this.betTimeStr,
+    required this.betDate,
+    required this.closTime,
+    required this.nextSessionDate,
+    required this.status,
+    this.luckyNumber,
+    this.set,
+    this.value,
+    this.modern,
+    this.internet,
+    this.threeDDisplayNumber,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['bet_time'] = Variable<String>(betTime);
+    map['bet_time_str'] = Variable<String>(betTimeStr);
+    map['bet_date'] = Variable<String>(betDate);
+    map['clos_time'] = Variable<String>(closTime);
+    map['next_session_date'] = Variable<String>(nextSessionDate);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || luckyNumber != null) {
+      map['lucky_number'] = Variable<String>(luckyNumber);
+    }
+    if (!nullToAbsent || set != null) {
+      map['set'] = Variable<String>(set);
+    }
+    if (!nullToAbsent || value != null) {
+      map['value'] = Variable<String>(value);
+    }
+    if (!nullToAbsent || modern != null) {
+      map['modern'] = Variable<String>(modern);
+    }
+    if (!nullToAbsent || internet != null) {
+      map['internet'] = Variable<String>(internet);
+    }
+    if (!nullToAbsent || threeDDisplayNumber != null) {
+      map['three_d_display_number'] = Variable<String>(threeDDisplayNumber);
+    }
+    return map;
+  }
+
+  SessionCompanion toCompanion(bool nullToAbsent) {
+    return SessionCompanion(
+      id: Value(id),
+      betTime: Value(betTime),
+      betTimeStr: Value(betTimeStr),
+      betDate: Value(betDate),
+      closTime: Value(closTime),
+      nextSessionDate: Value(nextSessionDate),
+      status: Value(status),
+      luckyNumber: luckyNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(luckyNumber),
+      set: set == null && nullToAbsent ? const Value.absent() : Value(set),
+      value: value == null && nullToAbsent
+          ? const Value.absent()
+          : Value(value),
+      modern: modern == null && nullToAbsent
+          ? const Value.absent()
+          : Value(modern),
+      internet: internet == null && nullToAbsent
+          ? const Value.absent()
+          : Value(internet),
+      threeDDisplayNumber: threeDDisplayNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(threeDDisplayNumber),
+    );
+  }
+
+  factory SessionData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SessionData(
+      id: serializer.fromJson<int>(json['id']),
+      betTime: serializer.fromJson<String>(json['betTime']),
+      betTimeStr: serializer.fromJson<String>(json['betTimeStr']),
+      betDate: serializer.fromJson<String>(json['betDate']),
+      closTime: serializer.fromJson<String>(json['closTime']),
+      nextSessionDate: serializer.fromJson<String>(json['nextSessionDate']),
+      status: serializer.fromJson<String>(json['status']),
+      luckyNumber: serializer.fromJson<String?>(json['luckyNumber']),
+      set: serializer.fromJson<String?>(json['set']),
+      value: serializer.fromJson<String?>(json['value']),
+      modern: serializer.fromJson<String?>(json['modern']),
+      internet: serializer.fromJson<String?>(json['internet']),
+      threeDDisplayNumber: serializer.fromJson<String?>(
+        json['threeDDisplayNumber'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'betTime': serializer.toJson<String>(betTime),
+      'betTimeStr': serializer.toJson<String>(betTimeStr),
+      'betDate': serializer.toJson<String>(betDate),
+      'closTime': serializer.toJson<String>(closTime),
+      'nextSessionDate': serializer.toJson<String>(nextSessionDate),
+      'status': serializer.toJson<String>(status),
+      'luckyNumber': serializer.toJson<String?>(luckyNumber),
+      'set': serializer.toJson<String?>(set),
+      'value': serializer.toJson<String?>(value),
+      'modern': serializer.toJson<String?>(modern),
+      'internet': serializer.toJson<String?>(internet),
+      'threeDDisplayNumber': serializer.toJson<String?>(threeDDisplayNumber),
+    };
+  }
+
+  SessionData copyWith({
+    int? id,
+    String? betTime,
+    String? betTimeStr,
+    String? betDate,
+    String? closTime,
+    String? nextSessionDate,
+    String? status,
+    Value<String?> luckyNumber = const Value.absent(),
+    Value<String?> set = const Value.absent(),
+    Value<String?> value = const Value.absent(),
+    Value<String?> modern = const Value.absent(),
+    Value<String?> internet = const Value.absent(),
+    Value<String?> threeDDisplayNumber = const Value.absent(),
+  }) => SessionData(
+    id: id ?? this.id,
+    betTime: betTime ?? this.betTime,
+    betTimeStr: betTimeStr ?? this.betTimeStr,
+    betDate: betDate ?? this.betDate,
+    closTime: closTime ?? this.closTime,
+    nextSessionDate: nextSessionDate ?? this.nextSessionDate,
+    status: status ?? this.status,
+    luckyNumber: luckyNumber.present ? luckyNumber.value : this.luckyNumber,
+    set: set.present ? set.value : this.set,
+    value: value.present ? value.value : this.value,
+    modern: modern.present ? modern.value : this.modern,
+    internet: internet.present ? internet.value : this.internet,
+    threeDDisplayNumber: threeDDisplayNumber.present
+        ? threeDDisplayNumber.value
+        : this.threeDDisplayNumber,
+  );
+  SessionData copyWithCompanion(SessionCompanion data) {
+    return SessionData(
+      id: data.id.present ? data.id.value : this.id,
+      betTime: data.betTime.present ? data.betTime.value : this.betTime,
+      betTimeStr: data.betTimeStr.present
+          ? data.betTimeStr.value
+          : this.betTimeStr,
+      betDate: data.betDate.present ? data.betDate.value : this.betDate,
+      closTime: data.closTime.present ? data.closTime.value : this.closTime,
+      nextSessionDate: data.nextSessionDate.present
+          ? data.nextSessionDate.value
+          : this.nextSessionDate,
+      status: data.status.present ? data.status.value : this.status,
+      luckyNumber: data.luckyNumber.present
+          ? data.luckyNumber.value
+          : this.luckyNumber,
+      set: data.set.present ? data.set.value : this.set,
+      value: data.value.present ? data.value.value : this.value,
+      modern: data.modern.present ? data.modern.value : this.modern,
+      internet: data.internet.present ? data.internet.value : this.internet,
+      threeDDisplayNumber: data.threeDDisplayNumber.present
+          ? data.threeDDisplayNumber.value
+          : this.threeDDisplayNumber,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SessionData(')
+          ..write('id: $id, ')
+          ..write('betTime: $betTime, ')
+          ..write('betTimeStr: $betTimeStr, ')
+          ..write('betDate: $betDate, ')
+          ..write('closTime: $closTime, ')
+          ..write('nextSessionDate: $nextSessionDate, ')
+          ..write('status: $status, ')
+          ..write('luckyNumber: $luckyNumber, ')
+          ..write('set: $set, ')
+          ..write('value: $value, ')
+          ..write('modern: $modern, ')
+          ..write('internet: $internet, ')
+          ..write('threeDDisplayNumber: $threeDDisplayNumber')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    betTime,
+    betTimeStr,
+    betDate,
+    closTime,
+    nextSessionDate,
+    status,
+    luckyNumber,
+    set,
+    value,
+    modern,
+    internet,
+    threeDDisplayNumber,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SessionData &&
+          other.id == this.id &&
+          other.betTime == this.betTime &&
+          other.betTimeStr == this.betTimeStr &&
+          other.betDate == this.betDate &&
+          other.closTime == this.closTime &&
+          other.nextSessionDate == this.nextSessionDate &&
+          other.status == this.status &&
+          other.luckyNumber == this.luckyNumber &&
+          other.set == this.set &&
+          other.value == this.value &&
+          other.modern == this.modern &&
+          other.internet == this.internet &&
+          other.threeDDisplayNumber == this.threeDDisplayNumber);
+}
+
+class SessionCompanion extends UpdateCompanion<SessionData> {
+  final Value<int> id;
+  final Value<String> betTime;
+  final Value<String> betTimeStr;
+  final Value<String> betDate;
+  final Value<String> closTime;
+  final Value<String> nextSessionDate;
+  final Value<String> status;
+  final Value<String?> luckyNumber;
+  final Value<String?> set;
+  final Value<String?> value;
+  final Value<String?> modern;
+  final Value<String?> internet;
+  final Value<String?> threeDDisplayNumber;
+  const SessionCompanion({
+    this.id = const Value.absent(),
+    this.betTime = const Value.absent(),
+    this.betTimeStr = const Value.absent(),
+    this.betDate = const Value.absent(),
+    this.closTime = const Value.absent(),
+    this.nextSessionDate = const Value.absent(),
+    this.status = const Value.absent(),
+    this.luckyNumber = const Value.absent(),
+    this.set = const Value.absent(),
+    this.value = const Value.absent(),
+    this.modern = const Value.absent(),
+    this.internet = const Value.absent(),
+    this.threeDDisplayNumber = const Value.absent(),
+  });
+  SessionCompanion.insert({
+    this.id = const Value.absent(),
+    required String betTime,
+    required String betTimeStr,
+    required String betDate,
+    required String closTime,
+    required String nextSessionDate,
+    required String status,
+    this.luckyNumber = const Value.absent(),
+    this.set = const Value.absent(),
+    this.value = const Value.absent(),
+    this.modern = const Value.absent(),
+    this.internet = const Value.absent(),
+    this.threeDDisplayNumber = const Value.absent(),
+  }) : betTime = Value(betTime),
+       betTimeStr = Value(betTimeStr),
+       betDate = Value(betDate),
+       closTime = Value(closTime),
+       nextSessionDate = Value(nextSessionDate),
+       status = Value(status);
+  static Insertable<SessionData> custom({
+    Expression<int>? id,
+    Expression<String>? betTime,
+    Expression<String>? betTimeStr,
+    Expression<String>? betDate,
+    Expression<String>? closTime,
+    Expression<String>? nextSessionDate,
+    Expression<String>? status,
+    Expression<String>? luckyNumber,
+    Expression<String>? set,
+    Expression<String>? value,
+    Expression<String>? modern,
+    Expression<String>? internet,
+    Expression<String>? threeDDisplayNumber,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (betTime != null) 'bet_time': betTime,
+      if (betTimeStr != null) 'bet_time_str': betTimeStr,
+      if (betDate != null) 'bet_date': betDate,
+      if (closTime != null) 'clos_time': closTime,
+      if (nextSessionDate != null) 'next_session_date': nextSessionDate,
+      if (status != null) 'status': status,
+      if (luckyNumber != null) 'lucky_number': luckyNumber,
+      if (set != null) 'set': set,
+      if (value != null) 'value': value,
+      if (modern != null) 'modern': modern,
+      if (internet != null) 'internet': internet,
+      if (threeDDisplayNumber != null)
+        'three_d_display_number': threeDDisplayNumber,
+    });
+  }
+
+  SessionCompanion copyWith({
+    Value<int>? id,
+    Value<String>? betTime,
+    Value<String>? betTimeStr,
+    Value<String>? betDate,
+    Value<String>? closTime,
+    Value<String>? nextSessionDate,
+    Value<String>? status,
+    Value<String?>? luckyNumber,
+    Value<String?>? set,
+    Value<String?>? value,
+    Value<String?>? modern,
+    Value<String?>? internet,
+    Value<String?>? threeDDisplayNumber,
+  }) {
+    return SessionCompanion(
+      id: id ?? this.id,
+      betTime: betTime ?? this.betTime,
+      betTimeStr: betTimeStr ?? this.betTimeStr,
+      betDate: betDate ?? this.betDate,
+      closTime: closTime ?? this.closTime,
+      nextSessionDate: nextSessionDate ?? this.nextSessionDate,
+      status: status ?? this.status,
+      luckyNumber: luckyNumber ?? this.luckyNumber,
+      set: set ?? this.set,
+      value: value ?? this.value,
+      modern: modern ?? this.modern,
+      internet: internet ?? this.internet,
+      threeDDisplayNumber: threeDDisplayNumber ?? this.threeDDisplayNumber,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (betTime.present) {
+      map['bet_time'] = Variable<String>(betTime.value);
+    }
+    if (betTimeStr.present) {
+      map['bet_time_str'] = Variable<String>(betTimeStr.value);
+    }
+    if (betDate.present) {
+      map['bet_date'] = Variable<String>(betDate.value);
+    }
+    if (closTime.present) {
+      map['clos_time'] = Variable<String>(closTime.value);
+    }
+    if (nextSessionDate.present) {
+      map['next_session_date'] = Variable<String>(nextSessionDate.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (luckyNumber.present) {
+      map['lucky_number'] = Variable<String>(luckyNumber.value);
+    }
+    if (set.present) {
+      map['set'] = Variable<String>(set.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (modern.present) {
+      map['modern'] = Variable<String>(modern.value);
+    }
+    if (internet.present) {
+      map['internet'] = Variable<String>(internet.value);
+    }
+    if (threeDDisplayNumber.present) {
+      map['three_d_display_number'] = Variable<String>(
+        threeDDisplayNumber.value,
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SessionCompanion(')
+          ..write('id: $id, ')
+          ..write('betTime: $betTime, ')
+          ..write('betTimeStr: $betTimeStr, ')
+          ..write('betDate: $betDate, ')
+          ..write('closTime: $closTime, ')
+          ..write('nextSessionDate: $nextSessionDate, ')
+          ..write('status: $status, ')
+          ..write('luckyNumber: $luckyNumber, ')
+          ..write('set: $set, ')
+          ..write('value: $value, ')
+          ..write('modern: $modern, ')
+          ..write('internet: $internet, ')
+          ..write('threeDDisplayNumber: $threeDDisplayNumber')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BannerTable extends Banner with TableInfo<$BannerTable, BannerData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BannerTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _imgUrlMeta = const VerificationMeta('imgUrl');
+  @override
+  late final GeneratedColumn<String> imgUrl = GeneratedColumn<String>(
+    'img_url',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _linkMeta = const VerificationMeta('link');
+  @override
+  late final GeneratedColumn<String> link = GeneratedColumn<String>(
+    'link',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _contentMeta = const VerificationMeta(
+    'content',
+  );
+  @override
+  late final GeneratedColumn<String> content = GeneratedColumn<String>(
+    'content',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _priorityMeta = const VerificationMeta(
+    'priority',
+  );
+  @override
+  late final GeneratedColumn<int> priority = GeneratedColumn<int>(
+    'priority',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, imgUrl, link, content, priority];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'banner';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BannerData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('img_url')) {
+      context.handle(
+        _imgUrlMeta,
+        imgUrl.isAcceptableOrUnknown(data['img_url']!, _imgUrlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_imgUrlMeta);
+    }
+    if (data.containsKey('link')) {
+      context.handle(
+        _linkMeta,
+        link.isAcceptableOrUnknown(data['link']!, _linkMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_linkMeta);
+    }
+    if (data.containsKey('content')) {
+      context.handle(
+        _contentMeta,
+        content.isAcceptableOrUnknown(data['content']!, _contentMeta),
+      );
+    }
+    if (data.containsKey('priority')) {
+      context.handle(
+        _priorityMeta,
+        priority.isAcceptableOrUnknown(data['priority']!, _priorityMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BannerData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BannerData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      imgUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}img_url'],
+      )!,
+      link: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}link'],
+      )!,
+      content: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}content'],
+      ),
+      priority: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}priority'],
+      )!,
+    );
+  }
+
+  @override
+  $BannerTable createAlias(String alias) {
+    return $BannerTable(attachedDatabase, alias);
+  }
+}
+
+class BannerData extends DataClass implements Insertable<BannerData> {
+  final int id;
+  final String imgUrl;
+  final String link;
+  final String? content;
+  final int priority;
+  const BannerData({
+    required this.id,
+    required this.imgUrl,
+    required this.link,
+    this.content,
+    required this.priority,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['img_url'] = Variable<String>(imgUrl);
+    map['link'] = Variable<String>(link);
+    if (!nullToAbsent || content != null) {
+      map['content'] = Variable<String>(content);
+    }
+    map['priority'] = Variable<int>(priority);
+    return map;
+  }
+
+  BannerCompanion toCompanion(bool nullToAbsent) {
+    return BannerCompanion(
+      id: Value(id),
+      imgUrl: Value(imgUrl),
+      link: Value(link),
+      content: content == null && nullToAbsent
+          ? const Value.absent()
+          : Value(content),
+      priority: Value(priority),
+    );
+  }
+
+  factory BannerData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BannerData(
+      id: serializer.fromJson<int>(json['id']),
+      imgUrl: serializer.fromJson<String>(json['imgUrl']),
+      link: serializer.fromJson<String>(json['link']),
+      content: serializer.fromJson<String?>(json['content']),
+      priority: serializer.fromJson<int>(json['priority']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'imgUrl': serializer.toJson<String>(imgUrl),
+      'link': serializer.toJson<String>(link),
+      'content': serializer.toJson<String?>(content),
+      'priority': serializer.toJson<int>(priority),
+    };
+  }
+
+  BannerData copyWith({
+    int? id,
+    String? imgUrl,
+    String? link,
+    Value<String?> content = const Value.absent(),
+    int? priority,
+  }) => BannerData(
+    id: id ?? this.id,
+    imgUrl: imgUrl ?? this.imgUrl,
+    link: link ?? this.link,
+    content: content.present ? content.value : this.content,
+    priority: priority ?? this.priority,
+  );
+  BannerData copyWithCompanion(BannerCompanion data) {
+    return BannerData(
+      id: data.id.present ? data.id.value : this.id,
+      imgUrl: data.imgUrl.present ? data.imgUrl.value : this.imgUrl,
+      link: data.link.present ? data.link.value : this.link,
+      content: data.content.present ? data.content.value : this.content,
+      priority: data.priority.present ? data.priority.value : this.priority,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BannerData(')
+          ..write('id: $id, ')
+          ..write('imgUrl: $imgUrl, ')
+          ..write('link: $link, ')
+          ..write('content: $content, ')
+          ..write('priority: $priority')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, imgUrl, link, content, priority);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BannerData &&
+          other.id == this.id &&
+          other.imgUrl == this.imgUrl &&
+          other.link == this.link &&
+          other.content == this.content &&
+          other.priority == this.priority);
+}
+
+class BannerCompanion extends UpdateCompanion<BannerData> {
+  final Value<int> id;
+  final Value<String> imgUrl;
+  final Value<String> link;
+  final Value<String?> content;
+  final Value<int> priority;
+  const BannerCompanion({
+    this.id = const Value.absent(),
+    this.imgUrl = const Value.absent(),
+    this.link = const Value.absent(),
+    this.content = const Value.absent(),
+    this.priority = const Value.absent(),
+  });
+  BannerCompanion.insert({
+    this.id = const Value.absent(),
+    required String imgUrl,
+    required String link,
+    this.content = const Value.absent(),
+    this.priority = const Value.absent(),
+  }) : imgUrl = Value(imgUrl),
+       link = Value(link);
+  static Insertable<BannerData> custom({
+    Expression<int>? id,
+    Expression<String>? imgUrl,
+    Expression<String>? link,
+    Expression<String>? content,
+    Expression<int>? priority,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (imgUrl != null) 'img_url': imgUrl,
+      if (link != null) 'link': link,
+      if (content != null) 'content': content,
+      if (priority != null) 'priority': priority,
+    });
+  }
+
+  BannerCompanion copyWith({
+    Value<int>? id,
+    Value<String>? imgUrl,
+    Value<String>? link,
+    Value<String?>? content,
+    Value<int>? priority,
+  }) {
+    return BannerCompanion(
+      id: id ?? this.id,
+      imgUrl: imgUrl ?? this.imgUrl,
+      link: link ?? this.link,
+      content: content ?? this.content,
+      priority: priority ?? this.priority,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (imgUrl.present) {
+      map['img_url'] = Variable<String>(imgUrl.value);
+    }
+    if (link.present) {
+      map['link'] = Variable<String>(link.value);
+    }
+    if (content.present) {
+      map['content'] = Variable<String>(content.value);
+    }
+    if (priority.present) {
+      map['priority'] = Variable<int>(priority.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BannerCompanion(')
+          ..write('id: $id, ')
+          ..write('imgUrl: $imgUrl, ')
+          ..write('link: $link, ')
+          ..write('content: $content, ')
+          ..write('priority: $priority')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
-  late final $CourseTable course = $CourseTable(this);
   late final $UserTable user = $UserTable(this);
+  late final $SessionTable session = $SessionTable(this);
+  late final $BannerTable banner = $BannerTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [course, user];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [user, session, banner];
 }
 
-typedef $$CourseTableCreateCompanionBuilder =
-    CourseCompanion Function({
-      Value<int> id,
-      required String title,
-      required String body,
-    });
-typedef $$CourseTableUpdateCompanionBuilder =
-    CourseCompanion Function({
-      Value<int> id,
-      Value<String> title,
-      Value<String> body,
-    });
-
-class $$CourseTableFilterComposer
-    extends Composer<_$AppDatabase, $CourseTable> {
-  $$CourseTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get title => $composableBuilder(
-    column: $table.title,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get body => $composableBuilder(
-    column: $table.body,
-    builder: (column) => ColumnFilters(column),
-  );
-}
-
-class $$CourseTableOrderingComposer
-    extends Composer<_$AppDatabase, $CourseTable> {
-  $$CourseTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get title => $composableBuilder(
-    column: $table.title,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get body => $composableBuilder(
-    column: $table.body,
-    builder: (column) => ColumnOrderings(column),
-  );
-}
-
-class $$CourseTableAnnotationComposer
-    extends Composer<_$AppDatabase, $CourseTable> {
-  $$CourseTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
-
-  GeneratedColumn<String> get title =>
-      $composableBuilder(column: $table.title, builder: (column) => column);
-
-  GeneratedColumn<String> get body =>
-      $composableBuilder(column: $table.body, builder: (column) => column);
-}
-
-class $$CourseTableTableManager
-    extends
-        RootTableManager<
-          _$AppDatabase,
-          $CourseTable,
-          CourseData,
-          $$CourseTableFilterComposer,
-          $$CourseTableOrderingComposer,
-          $$CourseTableAnnotationComposer,
-          $$CourseTableCreateCompanionBuilder,
-          $$CourseTableUpdateCompanionBuilder,
-          (CourseData, BaseReferences<_$AppDatabase, $CourseTable, CourseData>),
-          CourseData,
-          PrefetchHooks Function()
-        > {
-  $$CourseTableTableManager(_$AppDatabase db, $CourseTable table)
-    : super(
-        TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$CourseTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$CourseTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$CourseTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<String> title = const Value.absent(),
-                Value<String> body = const Value.absent(),
-              }) => CourseCompanion(id: id, title: title, body: body),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                required String title,
-                required String body,
-              }) => CourseCompanion.insert(id: id, title: title, body: body),
-          withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
-              .toList(),
-          prefetchHooksCallback: null,
-        ),
-      );
-}
-
-typedef $$CourseTableProcessedTableManager =
-    ProcessedTableManager<
-      _$AppDatabase,
-      $CourseTable,
-      CourseData,
-      $$CourseTableFilterComposer,
-      $$CourseTableOrderingComposer,
-      $$CourseTableAnnotationComposer,
-      $$CourseTableCreateCompanionBuilder,
-      $$CourseTableUpdateCompanionBuilder,
-      (CourseData, BaseReferences<_$AppDatabase, $CourseTable, CourseData>),
-      CourseData,
-      PrefetchHooks Function()
-    >;
 typedef $$UserTableCreateCompanionBuilder =
     UserCompanion Function({
       required String id,
@@ -1510,11 +2236,552 @@ typedef $$UserTableProcessedTableManager =
       UserData,
       PrefetchHooks Function()
     >;
+typedef $$SessionTableCreateCompanionBuilder =
+    SessionCompanion Function({
+      Value<int> id,
+      required String betTime,
+      required String betTimeStr,
+      required String betDate,
+      required String closTime,
+      required String nextSessionDate,
+      required String status,
+      Value<String?> luckyNumber,
+      Value<String?> set,
+      Value<String?> value,
+      Value<String?> modern,
+      Value<String?> internet,
+      Value<String?> threeDDisplayNumber,
+    });
+typedef $$SessionTableUpdateCompanionBuilder =
+    SessionCompanion Function({
+      Value<int> id,
+      Value<String> betTime,
+      Value<String> betTimeStr,
+      Value<String> betDate,
+      Value<String> closTime,
+      Value<String> nextSessionDate,
+      Value<String> status,
+      Value<String?> luckyNumber,
+      Value<String?> set,
+      Value<String?> value,
+      Value<String?> modern,
+      Value<String?> internet,
+      Value<String?> threeDDisplayNumber,
+    });
+
+class $$SessionTableFilterComposer
+    extends Composer<_$AppDatabase, $SessionTable> {
+  $$SessionTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get betTime => $composableBuilder(
+    column: $table.betTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get betTimeStr => $composableBuilder(
+    column: $table.betTimeStr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get betDate => $composableBuilder(
+    column: $table.betDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get closTime => $composableBuilder(
+    column: $table.closTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nextSessionDate => $composableBuilder(
+    column: $table.nextSessionDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get luckyNumber => $composableBuilder(
+    column: $table.luckyNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get set => $composableBuilder(
+    column: $table.set,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get modern => $composableBuilder(
+    column: $table.modern,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get internet => $composableBuilder(
+    column: $table.internet,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get threeDDisplayNumber => $composableBuilder(
+    column: $table.threeDDisplayNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SessionTableOrderingComposer
+    extends Composer<_$AppDatabase, $SessionTable> {
+  $$SessionTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betTime => $composableBuilder(
+    column: $table.betTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betTimeStr => $composableBuilder(
+    column: $table.betTimeStr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betDate => $composableBuilder(
+    column: $table.betDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get closTime => $composableBuilder(
+    column: $table.closTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nextSessionDate => $composableBuilder(
+    column: $table.nextSessionDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get luckyNumber => $composableBuilder(
+    column: $table.luckyNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get set => $composableBuilder(
+    column: $table.set,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get modern => $composableBuilder(
+    column: $table.modern,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get internet => $composableBuilder(
+    column: $table.internet,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get threeDDisplayNumber => $composableBuilder(
+    column: $table.threeDDisplayNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SessionTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SessionTable> {
+  $$SessionTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get betTime =>
+      $composableBuilder(column: $table.betTime, builder: (column) => column);
+
+  GeneratedColumn<String> get betTimeStr => $composableBuilder(
+    column: $table.betTimeStr,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get betDate =>
+      $composableBuilder(column: $table.betDate, builder: (column) => column);
+
+  GeneratedColumn<String> get closTime =>
+      $composableBuilder(column: $table.closTime, builder: (column) => column);
+
+  GeneratedColumn<String> get nextSessionDate => $composableBuilder(
+    column: $table.nextSessionDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get luckyNumber => $composableBuilder(
+    column: $table.luckyNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get set =>
+      $composableBuilder(column: $table.set, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+
+  GeneratedColumn<String> get modern =>
+      $composableBuilder(column: $table.modern, builder: (column) => column);
+
+  GeneratedColumn<String> get internet =>
+      $composableBuilder(column: $table.internet, builder: (column) => column);
+
+  GeneratedColumn<String> get threeDDisplayNumber => $composableBuilder(
+    column: $table.threeDDisplayNumber,
+    builder: (column) => column,
+  );
+}
+
+class $$SessionTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SessionTable,
+          SessionData,
+          $$SessionTableFilterComposer,
+          $$SessionTableOrderingComposer,
+          $$SessionTableAnnotationComposer,
+          $$SessionTableCreateCompanionBuilder,
+          $$SessionTableUpdateCompanionBuilder,
+          (
+            SessionData,
+            BaseReferences<_$AppDatabase, $SessionTable, SessionData>,
+          ),
+          SessionData,
+          PrefetchHooks Function()
+        > {
+  $$SessionTableTableManager(_$AppDatabase db, $SessionTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SessionTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SessionTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SessionTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> betTime = const Value.absent(),
+                Value<String> betTimeStr = const Value.absent(),
+                Value<String> betDate = const Value.absent(),
+                Value<String> closTime = const Value.absent(),
+                Value<String> nextSessionDate = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> luckyNumber = const Value.absent(),
+                Value<String?> set = const Value.absent(),
+                Value<String?> value = const Value.absent(),
+                Value<String?> modern = const Value.absent(),
+                Value<String?> internet = const Value.absent(),
+                Value<String?> threeDDisplayNumber = const Value.absent(),
+              }) => SessionCompanion(
+                id: id,
+                betTime: betTime,
+                betTimeStr: betTimeStr,
+                betDate: betDate,
+                closTime: closTime,
+                nextSessionDate: nextSessionDate,
+                status: status,
+                luckyNumber: luckyNumber,
+                set: set,
+                value: value,
+                modern: modern,
+                internet: internet,
+                threeDDisplayNumber: threeDDisplayNumber,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String betTime,
+                required String betTimeStr,
+                required String betDate,
+                required String closTime,
+                required String nextSessionDate,
+                required String status,
+                Value<String?> luckyNumber = const Value.absent(),
+                Value<String?> set = const Value.absent(),
+                Value<String?> value = const Value.absent(),
+                Value<String?> modern = const Value.absent(),
+                Value<String?> internet = const Value.absent(),
+                Value<String?> threeDDisplayNumber = const Value.absent(),
+              }) => SessionCompanion.insert(
+                id: id,
+                betTime: betTime,
+                betTimeStr: betTimeStr,
+                betDate: betDate,
+                closTime: closTime,
+                nextSessionDate: nextSessionDate,
+                status: status,
+                luckyNumber: luckyNumber,
+                set: set,
+                value: value,
+                modern: modern,
+                internet: internet,
+                threeDDisplayNumber: threeDDisplayNumber,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SessionTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SessionTable,
+      SessionData,
+      $$SessionTableFilterComposer,
+      $$SessionTableOrderingComposer,
+      $$SessionTableAnnotationComposer,
+      $$SessionTableCreateCompanionBuilder,
+      $$SessionTableUpdateCompanionBuilder,
+      (SessionData, BaseReferences<_$AppDatabase, $SessionTable, SessionData>),
+      SessionData,
+      PrefetchHooks Function()
+    >;
+typedef $$BannerTableCreateCompanionBuilder =
+    BannerCompanion Function({
+      Value<int> id,
+      required String imgUrl,
+      required String link,
+      Value<String?> content,
+      Value<int> priority,
+    });
+typedef $$BannerTableUpdateCompanionBuilder =
+    BannerCompanion Function({
+      Value<int> id,
+      Value<String> imgUrl,
+      Value<String> link,
+      Value<String?> content,
+      Value<int> priority,
+    });
+
+class $$BannerTableFilterComposer
+    extends Composer<_$AppDatabase, $BannerTable> {
+  $$BannerTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get imgUrl => $composableBuilder(
+    column: $table.imgUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get link => $composableBuilder(
+    column: $table.link,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get content => $composableBuilder(
+    column: $table.content,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priority => $composableBuilder(
+    column: $table.priority,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BannerTableOrderingComposer
+    extends Composer<_$AppDatabase, $BannerTable> {
+  $$BannerTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get imgUrl => $composableBuilder(
+    column: $table.imgUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get link => $composableBuilder(
+    column: $table.link,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get content => $composableBuilder(
+    column: $table.content,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priority => $composableBuilder(
+    column: $table.priority,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BannerTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BannerTable> {
+  $$BannerTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get imgUrl =>
+      $composableBuilder(column: $table.imgUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get link =>
+      $composableBuilder(column: $table.link, builder: (column) => column);
+
+  GeneratedColumn<String> get content =>
+      $composableBuilder(column: $table.content, builder: (column) => column);
+
+  GeneratedColumn<int> get priority =>
+      $composableBuilder(column: $table.priority, builder: (column) => column);
+}
+
+class $$BannerTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BannerTable,
+          BannerData,
+          $$BannerTableFilterComposer,
+          $$BannerTableOrderingComposer,
+          $$BannerTableAnnotationComposer,
+          $$BannerTableCreateCompanionBuilder,
+          $$BannerTableUpdateCompanionBuilder,
+          (BannerData, BaseReferences<_$AppDatabase, $BannerTable, BannerData>),
+          BannerData,
+          PrefetchHooks Function()
+        > {
+  $$BannerTableTableManager(_$AppDatabase db, $BannerTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BannerTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BannerTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BannerTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> imgUrl = const Value.absent(),
+                Value<String> link = const Value.absent(),
+                Value<String?> content = const Value.absent(),
+                Value<int> priority = const Value.absent(),
+              }) => BannerCompanion(
+                id: id,
+                imgUrl: imgUrl,
+                link: link,
+                content: content,
+                priority: priority,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String imgUrl,
+                required String link,
+                Value<String?> content = const Value.absent(),
+                Value<int> priority = const Value.absent(),
+              }) => BannerCompanion.insert(
+                id: id,
+                imgUrl: imgUrl,
+                link: link,
+                content: content,
+                priority: priority,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BannerTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BannerTable,
+      BannerData,
+      $$BannerTableFilterComposer,
+      $$BannerTableOrderingComposer,
+      $$BannerTableAnnotationComposer,
+      $$BannerTableCreateCompanionBuilder,
+      $$BannerTableUpdateCompanionBuilder,
+      (BannerData, BaseReferences<_$AppDatabase, $BannerTable, BannerData>),
+      BannerData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$CourseTableTableManager get course =>
-      $$CourseTableTableManager(_db, _db.course);
   $$UserTableTableManager get user => $$UserTableTableManager(_db, _db.user);
+  $$SessionTableTableManager get session =>
+      $$SessionTableTableManager(_db, _db.session);
+  $$BannerTableTableManager get banner =>
+      $$BannerTableTableManager(_db, _db.banner);
 }

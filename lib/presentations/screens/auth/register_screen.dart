@@ -70,7 +70,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           if (state.status == AuthStatus.authenticated) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text("login_success".tr()),
+                content: Text("register_success".tr()),
                 backgroundColor: AppColors.success,
               ),
             );
@@ -113,7 +113,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
                 AppTextField(
                   label: "username".tr(),
-                  hint: "username_req_msg".tr(),
+                  hint: "Mg Mg",
                   controller: _usernameController,
                   validator: (val) => (val == null || val.isEmpty)
                       ? "username_req_msg".tr()
