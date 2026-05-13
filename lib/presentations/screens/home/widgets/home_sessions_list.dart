@@ -81,7 +81,7 @@ class HomeSessionsList extends ConsumerWidget {
             child: ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: 2,
+              itemCount: 3,
               itemBuilder: (context, index) {
                 return SessionCard(data: _getDummySession());
               },
@@ -102,16 +102,16 @@ class HomeSessionsList extends ConsumerWidget {
   SessionModel _getDummySession() {
     return SessionModel(
       betTime: "12:00:00",
-      betTimeStr: "12:01 PM",
+      betTimeStr: "12:00 PM",
       betDate: "2026-05-12",
-      closTime: "12:01 PM",
+      closTime: "00:00 AM",
       nextSessionDate: "2026-05-12",
-      status: SessionStatus.closed,
+      status: SessionStatus.open,
       luckyNumber: "00",
       set: "1234.56",
       value: "12345.67",
-      modern: "Modern",
-      internet: "Internet",
+      modern: "1234.56",
+      internet: "1234.56",
     );
   }
 }

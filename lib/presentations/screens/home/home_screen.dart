@@ -2,6 +2,7 @@ import 'package:base_2d3d_kit/presentations/screens/home/widgets/home_carousel.d
 import 'package:base_2d3d_kit/presentations/screens/home/widgets/home_sessions_list.dart';
 import 'package:base_2d3d_kit/presentations/screens/home/widgets/live_2d_widget.dart';
 import 'package:base_2d3d_kit/presentations/screens/home/widgets/recommended_games_list.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/no_internet_banner.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:base_2d3d_kit/presentations/widgets/marquee_widget.dart';
 import 'package:base_2d3d_kit/providers/banner_provider.dart';
@@ -14,37 +15,42 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
+
     final bannerAsync = ref.watch(bannerProvider);
 
+    final bannerData = bannerAsync.value;
+    final isLoading = bannerAsync.isLoading;
+
     return Scaffold(
-      appBar: MyAppbar(),
-      body: bannerAsync.when(
-        data: (bannerData) {
-          return SingleChildScrollView(
-            child: Column(
-              children: [
-                MarqueeWidget(
-                  text: bannerData.content.isNotEmpty 
-                      ? bannerData.content 
-                      : "ကြိုဆိုပါသည်", 
-                  style: textTheme.labelMedium?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                  ),
+      appBar: const MyAppbar(),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            if (bannerData != null && bannerData.content.isNotEmpty)
+              MarqueeWidget(
+                text: bannerData.content,
+                style: textTheme.labelMedium?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
                 ),
-                const SizedBox(height: 12),
-                const Live2DWidget(),
-                const SizedBox(height: 12),
-                HomeCarousel(banners: bannerData.banners),
-                const HomeSessionsList(),
-                RecommendedGamesList(),
-              ],
+              ),
+            Padding(
+              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12, top: 12),
+              child: NoInternetBanner(),
             ),
-          );
-        },
-        // Loading နဲ့ Error state များအတွက် handling
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text("Error: $err")),
+            const Live2DWidget(),
+            const SizedBox(height: 16),
+            if(bannerData?.banners.isNotEmpty ?? false)
+            HomeCarousel(
+              banners: bannerData?.banners ?? [],
+              isLoading: isLoading,
+            ),
+            const SizedBox(height: 12),
+
+            const HomeSessionsList(),
+            RecommendedGamesList(),
+          ],
+        ),
       ),
     );
   }

@@ -3,10 +3,18 @@ import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/models/banner_model.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/render_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeCarousel extends StatefulWidget {
   final List<BannerItem> banners;
-  const HomeCarousel({super.key, required this.banners});
+  final bool isLoading;
+
+  const HomeCarousel({
+    super.key,
+    required this.banners,
+    required this.isLoading,
+  });
 
   @override
   State<HomeCarousel> createState() => _HomeCarouselState();
@@ -21,17 +29,24 @@ class _HomeCarouselState extends State<HomeCarousel> {
   @override
   void initState() {
     super.initState();
-    _currentPage = _infiniteAdjustment;
+    _currentPage = widget.banners.length > 1 ? _infiniteAdjustment : 0;
+
     _pageController = PageController(
       initialPage: _currentPage,
       viewportFraction: 1.0,
     );
-    _startTimer();
+
+    if (widget.banners.length > 1) {
+      _startTimer();
+    }
   }
 
   void _startTimer() {
+    _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 8), (Timer timer) {
-      if (_pageController.hasClients) {
+      if (_pageController.hasClients &&
+          !widget.isLoading &&
+          widget.banners.length > 1) {
         _currentPage++;
         _pageController.animateToPage(
           _currentPage,
@@ -51,76 +66,85 @@ class _HomeCarouselState extends State<HomeCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    final int bannerCount = widget.banners.length;
-    final int totalItems = bannerCount + 1;
+    if (!widget.isLoading && widget.banners.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
-    return Column(
-      children: [
-        SizedBox(
-          height: 170,
-          child: PageView.builder(
-            controller: _pageController,
-            onPageChanged: (int index) {
-              setState(() {
-                _currentPage = index;
-              });
-            },
-            itemBuilder: (context, index) {
-              final int realIndex = index % totalItems;
+    final int bannerCount = widget.isLoading ? 1 : widget.banners.length;
+    final bool canScroll = !widget.isLoading && bannerCount > 1;
 
-              // ပထမဆုံး slide ကို Abstract အနေနဲ့ပြမယ်
-              if (realIndex == 0) return _buildAbstractSlide();
+    return Skeletonizer(
+      enabled: widget.isLoading,
+      child: Column(
+        children: [
+          SizedBox(
+            height: 170,
+            child: PageView.builder(
+              physics: canScroll
+                  ? const BouncingScrollPhysics()
+                  : const NeverScrollableScrollPhysics(),
+              controller: _pageController,
+              onPageChanged: (int index) {
+                setState(() {
+                  _currentPage = index;
+                });
+              },
+              itemCount: bannerCount > 1 ? null : 1,
+              itemBuilder: (context, index) {
+                final int realIndex = index % bannerCount;
 
-              // ကျန်တာတွေကို API banner list ထဲက imageUrl နဲ့ပြမယ်
-              final carouselItem = widget.banners[realIndex - 1];
+                if (widget.isLoading) {
+                  return Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 16.0),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[300],
+                      borderRadius: BorderRadius.circular(12.0),
+                    ),
+                  );
+                }
 
-              return Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12.0),
-                  child: RenderImage(imageUrl: carouselItem.imgUrl),
-                ),
-              );
-            },
+                final carouselItem = widget.banners[realIndex];
+
+                return GestureDetector(
+                  onTap: () {
+                    if (carouselItem.link.isNotEmpty) {
+                      final encodedUrl = Uri.encodeComponent(carouselItem.link);
+                      context.push('/webview?url=$encodedUrl');
+                    }
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12.0),
+                      child: RenderImage(imageUrl: carouselItem.imgUrl),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
-        ),
-        const SizedBox(height: 12),
-        // Indicator Dots
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(totalItems, (index) {
-            final int activeIndex = _currentPage % totalItems;
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              margin: const EdgeInsets.symmetric(horizontal: 4.0),
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: activeIndex == index
-                    ? AppColors.primary
-                    : Colors.grey.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(4.0),
-              ),
-            );
-          }),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildAbstractSlide() {
-    final textTheme = Theme.of(context).textTheme;
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16.0),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.0),
-        color: AppColors.primary,
-      ),
-      child: Center(
-        child: Text(
-          "တူးဒီ မှကြိုဆိုပါတယ်",
-          style: textTheme.headlineSmall?.copyWith(color: Colors.white),
-        ),
+          if (bannerCount > 1) ...[
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(bannerCount, (index) {
+                final int activeIndex = _currentPage % bannerCount;
+                return AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  margin: const EdgeInsets.symmetric(horizontal: 4.0),
+                  width: activeIndex == index ? 20 : 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: activeIndex == index
+                        ? AppColors.primary
+                        : Colors.black.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(4.0),
+                  ),
+                );
+              }),
+            ),
+          ],
+        ],
       ),
     );
   }

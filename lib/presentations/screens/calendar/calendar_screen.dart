@@ -2,6 +2,7 @@ import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/screens/calendar/widgets/calendar_2d_view.dart';
 import 'package:base_2d3d_kit/presentations/screens/calendar/widgets/calendar_3d_view.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/no_internet_banner.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -35,6 +36,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
         appBar: MyAppbar(title: "calendar".tr()),
         body: Column(
           children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
+              child: NoInternetBanner(),
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(

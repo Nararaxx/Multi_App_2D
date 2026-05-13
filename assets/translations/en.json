@@ -123,5 +123,9 @@
   "play_2d": "Play 2D",
   "play_3d": "Play 3D",
   "for_next_session_warning_title": "Current Session Closed",
-  "for_next_session_warning_des": "The current session has ended. Would you like to place your bet for the next session?"
+  "for_next_session_warning_des": "The current session has ended. Would you like to place your bet for the next session?",
+  "no_internet_title": "No Internet Connection",
+  "no_internet_des": "Please check your network settings and try again.",
+  "connection_restored": "Connection Restored",
+  "back_online_des": "Your internet connection has been restored. You can continue using the app now."
 }

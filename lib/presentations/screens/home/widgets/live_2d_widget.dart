@@ -12,33 +12,59 @@ class Live2DWidget extends ConsumerWidget {
 
     return liveStream.when(
       data: (data) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Row(
-            children: [
-              _buildInfoCard(
-                "12:01 PM",
-                data.betTime == "TWELVE_ZERO_ONE" ? data.twod : "--",
-                data.betTime == "TWELVE_ZERO_ONE" ? data.set : "--",
-                data.betTime == "TWELVE_ZERO_ONE" ? data.value : "--",
-                context,
-                isActive: data.betTime == "TWELVE_ZERO_ONE",
-              ),
-              const SizedBox(width: 10),
-              _buildInfoCard(
-                "04:30 PM",
-                data.betTime != "TWELVE_ZERO_ONE" ? data.twod : "--",
-                data.betTime != "TWELVE_ZERO_ONE" ? data.set : "--",
-                data.betTime != "TWELVE_ZERO_ONE" ? data.value : "--",
-                context,
-                isActive: data.betTime != "TWELVE_ZERO_ONE",
-              ),
-            ],
-          ),
-        );
+        return _buildContent(context, data: data, isLoading: false);
       },
-      error: (err, stack) => Text("Error: $err"),
-      loading: () => const CircularProgressIndicator(),
+      error: (err, stack) {
+        return _buildContent(context, isLoading: false, data: null);
+      },
+      loading: () {
+        return _buildContent(context, isLoading: true);
+      },
+    );
+  }
+
+  Widget _buildContent(
+    BuildContext context, {
+    dynamic data,
+    required bool isLoading,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Row(
+        children: [
+          _buildInfoCard(
+            "12:01 PM",
+            isLoading
+                ? "--"
+                : (data?.betTime == "TWELVE_ZERO_ONE" ? (data?.twod ?? "--") : "--"),
+            isLoading
+                ? "000.00"
+                : (data?.betTime == "TWELVE_ZERO_ONE" ? (data?.set ?? "000.00") : "--"),
+            isLoading
+                ? "00000"
+                : (data?.betTime == "TWELVE_ZERO_ONE" ? (data?.value ?? "00000") : "--"),
+            context,
+            isActive: isLoading ? false : data?.betTime == "TWELVE_ZERO_ONE",
+            isMorning: true,
+          ),
+          const SizedBox(width: 10),
+          _buildInfoCard(
+            "04:30 PM",
+            isLoading
+                ? "--"
+                : (data?.betTime != "TWELVE_ZERO_ONE" ? (data?.twod ?? "--") : "--"),
+            isLoading
+                ? "000.00"
+                : (data?.betTime != "TWELVE_ZERO_ONE" ? (data?.set ?? "000.00") : "--"),
+            isLoading
+                ? "00000"
+                : (data?.betTime != "TWELVE_ZERO_ONE" ? (data?.value ?? "00000") : "--"),
+            context,
+            isActive: isLoading ? false : data?.betTime != "TWELVE_ZERO_ONE",
+            isMorning: false,
+          ),
+        ],
+      ),
     );
   }
 
@@ -49,9 +75,9 @@ class Live2DWidget extends ConsumerWidget {
     String value,
     BuildContext context, {
     required bool isActive,
+    required bool isMorning,
   }) {
     final appTextTheme = Theme.of(context).textTheme;
-    bool isMorning = time.contains("12:01");
 
     return Expanded(
       child: Container(
@@ -68,17 +94,6 @@ class Live2DWidget extends ConsumerWidget {
                   ],
           ),
           borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color:
-                  (isMorning
-                          ? const Color(0xFF2575FC)
-                          : const Color(0xFFFF5F6D))
-                      .withValues(alpha: 0.4),
-              blurRadius: 15,
-              offset: const Offset(0, 8),
-            ),
-          ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -86,7 +101,7 @@ class Live2DWidget extends ConsumerWidget {
             Text(
               time,
               style: appTextTheme.labelSmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.8),
+                color: Colors.white.withAlpha(200),
               ),
             ),
             const SizedBox(height: 12),
@@ -96,35 +111,26 @@ class Live2DWidget extends ConsumerWidget {
                 Container(
                   height: 20,
                   width: 1,
-                  color: Colors.white.withValues(alpha: 0.3),
+                  color: Colors.white.withAlpha(75),
                 ),
                 Expanded(child: _buildSmallData("VALUE", value, context)),
               ],
             ),
-
             const SizedBox(height: 12),
-
             Text(
               twod,
               style: GoogleFonts.bebasNeue(
                 color: Colors.white,
                 fontSize: 56,
                 letterSpacing: 4,
-                shadows: [
-                  const Shadow(
-                    color: Colors.black26,
-                    offset: Offset(2, 4),
-                    blurRadius: 6,
-                  ),
-                ],
               ),
             ),
             const SizedBox(height: 12),
-
+            // "LIVE 2D" label badge
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
+                color: Colors.white.withAlpha(50),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Row(
@@ -136,7 +142,6 @@ class Live2DWidget extends ConsumerWidget {
                     style: appTextTheme.labelSmall?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
                     ),
                   ),
                 ],
@@ -156,7 +161,7 @@ Widget _buildSmallData(String label, String value, BuildContext context) {
       Text(
         label,
         style: textTheme.labelSmall?.copyWith(
-          color: Colors.white.withValues(alpha: 0.7),
+          color: Colors.white.withAlpha(180),
           fontWeight: FontWeight.w600,
           fontSize: 10,
         ),

@@ -1,5 +1,5 @@
-import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/models/recommended_game_model.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/render_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -12,16 +12,14 @@ class RecommendedGamesList extends StatelessWidget {
     RecommendedGameModel(
       id: 2,
       name: "Game 2",
-      imageUrl:
-          "https://images.unsplash.com/photo-1595429035839-c99c298ffdde?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      imageUrl: "assets/images/logo.png",
     ),
     RecommendedGameModel(id: 3, name: "Game 3", imageUrl: null),
     RecommendedGameModel(id: 4, name: "Game 4", imageUrl: null),
     RecommendedGameModel(
       id: 5,
       name: "Game 5",
-      imageUrl:
-          "https://images.unsplash.com/photo-1595429035839-c99c298ffdde?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      imageUrl: "assets/images/logo.png",
     ),
     RecommendedGameModel(id: 6, name: "Game 6", imageUrl: null),
   ];
@@ -53,24 +51,7 @@ class RecommendedGamesList extends StatelessWidget {
                 padding: const EdgeInsets.only(right: 16),
                 child: Column(
                   children: [
-                    Container(
-                      width: 60,
-                      height: 60,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: AppColors.primary.withValues(alpha: .2),
-                        ),
-                        shape: BoxShape.circle,
-                        color: Colors.grey[200],
-                        image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: game.imageUrl != null
-                              ? NetworkImage(game.imageUrl!)
-                              : const AssetImage('assets/images/logo.png')
-                                    as ImageProvider,
-                        ),
-                      ),
-                    ),
+                    RenderImage(imageUrl: game.imageUrl ?? "", height: 50, width: 50, borderRadius: 25,),
                     const SizedBox(height: 8),
                     Text(game.name, style: GoogleFonts.poppins(fontSize: 12)),
                   ],

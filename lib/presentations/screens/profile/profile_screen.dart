@@ -4,6 +4,7 @@ import 'package:base_2d3d_kit/presentations/screens/profile/widgets/language_sel
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_switch.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/no_internet_banner.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -93,6 +94,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 4, right: 4, bottom: 12),
+                  child: NoInternetBanner(),
+                ),
                 // Statistics Section
                 Card(
                   shape: RoundedRectangleBorder(

@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/no_internet_banner.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -78,6 +79,10 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: NoInternetBanner(),
+              ),
               _buildBalanceCard(textTheme),
               const SizedBox(height: 14),
               Row(

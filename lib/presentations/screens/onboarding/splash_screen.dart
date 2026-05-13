@@ -1,23 +1,27 @@
 import 'dart:async';
-import 'package:base_2d3d_kit/presentations/widgets/common/brand_logo_circle.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/brand_logo_circle.dart';
+import '../../../../providers/auth_provider.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
   String _version = "";
+
+  bool _isAnimationDone = false;
 
   @override
   void initState() {
@@ -41,9 +45,30 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    Timer(const Duration(seconds: 3), () {
-      if (mounted) context.go('/check-status');
+    // အနည်းဆုံး ၃ စက္ကန့်ပြည့်အောင်စောင့်မယ်
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) {
+        setState(() => _isAnimationDone = true);
+        _handleNavigation(); // Timer ပြည့်ရင် စစ်မယ်
+      }
     });
+  }
+
+  void _handleNavigation() {
+    if (!_isAnimationDone) return;
+
+    final authState = ref.read(authProvider);
+
+    authState.whenOrNull(
+      data: (state) {
+        if (state.status == AuthStatus.authenticated) {
+          context.go('/home');
+        } else {
+          context.go('/login');
+        }
+      },
+      error: (error, stack) => context.go('/login'),
+    );
   }
 
   Future<void> _initPackageInfo() async {
@@ -59,6 +84,12 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(authProvider, (previous, next) {
+      if (_isAnimationDone) {
+        _handleNavigation();
+      }
+    });
+
     final theme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -70,7 +101,7 @@ class _SplashScreenState extends State<SplashScreen>
           child: Column(
             children: [
               const Spacer(),
-              BrandLogoCircle(),
+              const BrandLogoCircle(),
               const SizedBox(height: 32),
               Text(
                 'BASE 2D3D KIT',
@@ -82,9 +113,7 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               const SizedBox(height: 8),
-
               Text('Lorem ipsum is placeholder text', style: theme.bodyMedium),
-
               const SizedBox(height: 60),
 
               // Loading Indicator
@@ -102,7 +131,6 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               const Spacer(),
-
               Text(
                 'Version $_version',
                 style: theme.labelSmall?.copyWith(

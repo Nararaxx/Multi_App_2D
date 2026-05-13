@@ -3,6 +3,7 @@ import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.d
 import 'package:base_2d3d_kit/presentations/screens/history/widgets/history_list_2d.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/widgets/history_list_3d.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/no_internet_banner.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -49,6 +50,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         appBar: MyAppbar(title: "place_bet_history".tr()),
         body: Column(
           children: [
+            Padding(
+              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
+              child: NoInternetBanner(),
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
