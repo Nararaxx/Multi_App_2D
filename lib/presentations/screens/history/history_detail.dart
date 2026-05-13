@@ -32,7 +32,10 @@ class HistoryDetail extends StatelessWidget {
                   ["4", "76", "6,000 ကျပ်"],
                   ["5", "23", "6,000 ကျပ်"],
                 ],
-                footer: const ["total_amount", "30,000 ကျပ်"],
+                footer: [
+                  FooterCell(text: "total_amount", flex: 2),
+                  FooterCell(text: "30,000 ကျပ်", flex: 1),
+                ],
               ),
             ],
           ),

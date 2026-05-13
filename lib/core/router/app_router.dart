@@ -1,7 +1,9 @@
 import 'package:base_2d3d_kit/presentations/screens/auth/login_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/register_screen.dart';
-import 'package:base_2d3d_kit/presentations/screens/betting/threed_betting_screen.dart';
-import 'package:base_2d3d_kit/presentations/screens/betting/twod_betting_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/threedScreens/threed_bet_list_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/threedScreens/threed_bet_update.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/threedScreens/threed_betting_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/twodScreens/twod_betting_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/calendar/calendar_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/general/web_view_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/history_screen.dart';
@@ -69,6 +71,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/play-3d',
         builder: (context, state) => const ThreedBettingScreen(),
+      ),
+      GoRoute(
+        path: '/3d-bet-list',
+        builder: (context, state) => const ThreedBetListScreen(),
+      ),
+      GoRoute(
+        path: '/3d-bet-list-edit',
+        builder: (context, state) => const ThreedBetUpdate(),
       ),
       GoRoute(
         path: '/webview',

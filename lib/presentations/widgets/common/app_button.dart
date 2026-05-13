@@ -94,6 +94,7 @@ class AppButton extends StatelessWidget {
         button = ElevatedButton(
           onPressed: handlePress,
           style: ElevatedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             backgroundColor: backgroundColor ?? AppColors.primary,
             foregroundColor: effectiveForegroundColor,
             disabledBackgroundColor: (backgroundColor ?? AppColors.primary)
@@ -111,6 +112,7 @@ class AppButton extends StatelessWidget {
         button = OutlinedButton(
           onPressed: handlePress,
           style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             backgroundColor: backgroundColor ?? Colors.white,
             foregroundColor: effectiveForegroundColor,
             side: BorderSide(
@@ -129,6 +131,7 @@ class AppButton extends StatelessWidget {
         button = TextButton(
           onPressed: handlePress,
           style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             foregroundColor: effectiveForegroundColor,
             splashFactory: NoSplash.splashFactory,
             overlayColor: Colors.transparent,

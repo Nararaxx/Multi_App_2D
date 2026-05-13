@@ -25,22 +25,25 @@ class SessionRepository {
   }
 
   Future<void> _syncLocalDatabase(List<SessionModel> sessions) async {
-    await _db.batch((batch) {
-      for (var model in sessions) {
-        batch.insertAllOnConflictUpdate(_db.session, [
-          SessionCompanion.insert(
-            betTime: model.betTime,
-            betTimeStr: model.betTimeStr,
-            betDate: model.betDate,
-            closTime: model.closTime,
-            nextSessionDate: model.nextSessionDate,
-            status: model.status == SessionStatus.open ? "OPEN" : "CLOSED",
-            luckyNumber: Value(model.luckyNumber),
-            set: Value(model.set),
-            value: Value(model.value),
-          ),
-        ]);
-      }
+    await _db.transaction(() async {
+      await _db.delete(_db.session).go();
+      await _db.batch((batch) {
+        for (var model in sessions) {
+          batch.insertAllOnConflictUpdate(_db.session, [
+            SessionCompanion.insert(
+              betTime: model.betTime,
+              betTimeStr: model.betTimeStr,
+              betDate: model.betDate,
+              closTime: model.closTime,
+              nextSessionDate: model.nextSessionDate,
+              status: model.status == SessionStatus.open ? "OPEN" : "CLOSED",
+              luckyNumber: Value(model.luckyNumber),
+              set: Value(model.set),
+              value: Value(model.value),
+            ),
+          ]);
+        }
+      });
     });
   }
 

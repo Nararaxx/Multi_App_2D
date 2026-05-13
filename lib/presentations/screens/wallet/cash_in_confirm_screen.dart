@@ -8,6 +8,7 @@ import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class CashInConfirmScreen extends StatefulWidget {
   const CashInConfirmScreen({super.key});
@@ -52,9 +53,10 @@ class _CashInConfirmScreenState extends State<CashInConfirmScreen> {
           key: _formKey,
           child: Column(
             children: [
-              const AnnouncementBar(
+              AnnouncementBar(
                 message:
                     "ငွေသွင်းငွေထုတ် ဝန်ဆောင်မှုများကို ၂၄ နာရီ ဝန်ဆောင်မှု ပေးနေပါသည်။",
+                icon: PhosphorIcons.megaphone(),
               ),
               const SizedBox(height: 12),
               Container(

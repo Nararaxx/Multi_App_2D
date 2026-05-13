@@ -39,10 +39,7 @@ class MyAppbar extends ConsumerWidget implements PreferredSizeWidget {
       title: hasTitle
           ? _buildTitleView(context, canPop, theme)
           : _buildDynamicLeading(authState, theme),
-      actions: !hasTitle
-          ? (actions ??
-                _buildDefaultActions(context, authState.value?.user != null))
-          : null,
+      actions: actions ?? _buildDefaultActions(context, authState.value?.user != null)
     );
   }
 

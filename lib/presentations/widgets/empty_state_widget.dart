@@ -40,7 +40,7 @@ class EmptyStateWidget extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: textTheme.titleLarge?.copyWith(
+            style: textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.bold,
               color: AppColors.textPrimary,
             ),
@@ -50,8 +50,7 @@ class EmptyStateWidget extends StatelessWidget {
           Text(
             description,
             textAlign: TextAlign.center,
-            style: textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
+            style: textTheme.bodySmall?.copyWith(
               height: 1.5,
             ),
           ),

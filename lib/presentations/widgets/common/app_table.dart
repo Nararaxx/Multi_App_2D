@@ -3,16 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+class FooterCell {
+  final String text;
+  final int flex;
+
+  FooterCell({required this.text, this.flex = 1});}
+
 class AppTable extends StatelessWidget {
   final List<String> headers;
-  final List<List<String>> rows;
-  final List<String> footer;
-
+  final List<List<dynamic>> rows;
+  final List<FooterCell>? footer;
   const AppTable({
     super.key,
     required this.headers,
     required this.rows,
-    required this.footer,
+    this.footer,
   });
 
   @override
@@ -30,20 +35,27 @@ class AppTable extends StatelessWidget {
           // Header
           _buildRow(context, headers, isHeader: true, borderColor: borderColor),
 
+          // Rows
           ...rows.asMap().entries.map((entry) {
             int index = entry.key;
+            bool isLastRow =
+                (index == rows.length - 1) &&
+                (footer == null || footer!.isEmpty);
+
             return _buildRow(
               context,
               entry.value,
               borderColor: borderColor,
+              hasBottomBorder: !isLastRow,
               backgroundColor: index.isEven
-                  ? AppColors.primary.withValues(alpha: 0.2)
+                  ? AppColors.primary.withValues(alpha: 0.1)
                   : Colors.transparent,
             );
           }),
 
-          // Footer
-          _buildFooterRow(context, footer, borderColor: borderColor),
+          // Footer (ရှိမှသာ ပြမည်)
+          if (footer != null && footer!.isNotEmpty)
+            _buildFooterRow(context, footer!, borderColor: borderColor),
         ],
       ),
     );
@@ -51,38 +63,51 @@ class AppTable extends StatelessWidget {
 
   Widget _buildRow(
     BuildContext context,
-    List<String> rowData, {
+    List<dynamic> rowData, {
     bool isHeader = false,
     Color? backgroundColor,
     required Color borderColor,
+    bool hasBottomBorder = true,
   }) {
     final textTheme = Theme.of(context).textTheme;
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: rowData.asMap().entries.map((entry) {
+          int flexValue = 1;
+
           return Expanded(
-            flex: entry.key == 0 ? 1 : 2,
+            flex: flexValue,
             child: Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
               decoration: BoxDecoration(
                 color: backgroundColor,
                 border: Border(
                   left: entry.key > 0
                       ? BorderSide(color: borderColor)
                       : BorderSide.none,
-                  bottom: BorderSide(color: borderColor),
+                  bottom: hasBottomBorder
+                      ? BorderSide(color: borderColor)
+                      : BorderSide.none,
                 ),
               ),
               alignment: Alignment.center,
-              child: Text(
-                isHeader ? entry.value.tr() : entry.value,
-                textAlign: TextAlign.center,
-                style: textTheme.bodySmall?.copyWith(
-                  fontFamily: isHeader ? "" : GoogleFonts.poppins().fontFamily,
-                  fontWeight: isHeader ? FontWeight.bold : FontWeight.normal,
-                ),
-              ),
+              child: entry.value is Widget
+                  ? entry.value
+                  : Text(
+                      isHeader
+                          ? entry.value.toString().tr()
+                          : entry.value.toString(),
+                      textAlign: TextAlign.center,
+                      style: textTheme.bodySmall?.copyWith(
+                        fontFamily: isHeader
+                            ? ""
+                            : GoogleFonts.poppins().fontFamily,
+                        fontWeight: isHeader
+                            ? FontWeight.bold
+                            : FontWeight.normal,
+                      ),
+                    ),
             ),
           );
         }).toList(),
@@ -92,47 +117,40 @@ class AppTable extends StatelessWidget {
 
   Widget _buildFooterRow(
     BuildContext context,
-    List<String> footerData, {
+    List<FooterCell> footerData, {
     required Color borderColor,
   }) {
     final textTheme = Theme.of(context).textTheme;
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            flex: 3,
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              alignment: Alignment.center,
-              child: Text(
-                footerData[0].tr(),
-                textAlign: TextAlign.center,
-                style: textTheme.bodySmall?.copyWith(
-                  fontFamily: GoogleFonts.poppins().fontFamily,
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            flex: 2,
+        children: footerData.asMap().entries.map((entry) {
+          final cell = entry.value;
+          return Expanded(
+            flex: cell.flex, // Dynamic Flex ပေးလိုက်ပါပြီ
             child: Container(
               padding: const EdgeInsets.all(12),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                border: Border(left: BorderSide(color: borderColor)),
+                border: Border(
+                  left: entry.key > 0
+                      ? BorderSide(color: borderColor)
+                      : BorderSide.none,
+                ),
               ),
               child: Text(
-                footerData[1],
+                cell.text.tr(),
                 textAlign: TextAlign.center,
                 style: textTheme.bodySmall?.copyWith(
                   fontFamily: GoogleFonts.poppins().fontFamily,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: entry.key == footerData.length - 1 
+                      ? FontWeight.bold 
+                      : FontWeight.normal,
                 ),
               ),
             ),
-          ),
-        ],
+          );
+        }).toList(),
       ),
     );
   }

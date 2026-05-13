@@ -97,9 +97,10 @@ class _CashOutScreenState extends State<CashOutScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AnnouncementBar(
+              AnnouncementBar(
                 message:
                     "ငွေသွင်းငွေထုတ် ဝန်ဆောင်မှုများကို ၂၄ နာရီ ဝန်ဆောင်မှု ပေးနေပါသည်။",
+                icon: PhosphorIcons.megaphone(),
               ),
               const SizedBox(height: 12),
               Container(

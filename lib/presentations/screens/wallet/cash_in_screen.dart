@@ -7,6 +7,7 @@ import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 final List<Map<String, dynamic>> paymentMethods = [
   {
@@ -64,9 +65,10 @@ class _CashInScreenState extends State<CashInScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const AnnouncementBar(
+            AnnouncementBar(
               message:
                   "ငွေသွင်းငွေထုတ် ဝန်ဆောင်မှုများကို ၂၄ နာရီ ဝန်ဆောင်မှု ပေးနေပါသည်။",
+              icon: PhosphorIcons.megaphone(),
             ),
             const SizedBox(height: 12),
             Container(
@@ -156,7 +158,9 @@ class _CashInScreenState extends State<CashInScreen> {
                         context.push(
                           '/cash-in-confirm',
                           extra: {
-                            "paymentMethod": paymentMethods.firstWhere((method) => method['id'] == selectedBank),
+                            "paymentMethod": paymentMethods.firstWhere(
+                              (method) => method['id'] == selectedBank,
+                            ),
                             "amount": finalAmount,
                           },
                         );
@@ -164,9 +168,12 @@ class _CashInScreenState extends State<CashInScreen> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             backgroundColor: AppColors.error,
-                            content: Text("Please select bank and amount", style: textTheme.bodySmall?.copyWith(
-                              color: Colors.white
-                            ),),
+                            content: Text(
+                              "Please select bank and amount",
+                              style: textTheme.bodySmall?.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         );
                       }

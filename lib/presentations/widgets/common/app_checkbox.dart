@@ -17,25 +17,33 @@ class AppCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        Transform.scale(
-          scale: 0.8,
-          child: Checkbox(
-            visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
-            side: const BorderSide(color: AppColors.primary, width: 2),
-            value: value,
-            onChanged: onChanged,
-            activeColor: AppColors.primary,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(4),
+    return GestureDetector(
+      onTap: () => onChanged(!value),
+      behavior: HitTestBehavior.opaque,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Transform.scale(
+            scale: 0.8,
+            child: Checkbox(
+              visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+              side: const BorderSide(color: AppColors.primary, width: 2),
+              value: value,
+              onChanged: onChanged,
+              activeColor: AppColors.primary,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(4),
+              ),
             ),
           ),
-        ),
-        Text(label, style: textStyle ?? Theme.of(context).textTheme.labelSmall),
-      ],
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: textStyle ?? Theme.of(context).textTheme.labelSmall,
+          ),
+        ],
+      ),
     );
   }
 }

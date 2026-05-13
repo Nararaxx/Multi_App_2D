@@ -56,7 +56,7 @@ class ConfirmDialog extends StatelessWidget {
             ],
             Text(
               title,
-              style: textTheme.bodySmall,
+              style: textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
@@ -74,7 +74,6 @@ class ConfirmDialog extends StatelessWidget {
                   variant: AppButtonVariant.filled,
                   backgroundColor: confirmColor ?? AppColors.primary,
                   onPressed: () {
-                    Navigator.pop(context);
                     onConfirm!();
                   },
                 ),
