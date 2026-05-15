@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:base_2d3d_kit/data/local/tables/app_config.dart';
 import 'package:base_2d3d_kit/data/local/tables/banner.dart';
 import 'package:base_2d3d_kit/data/local/tables/session.dart';
 import 'package:base_2d3d_kit/data/local/tables/threed_number.dart';
@@ -10,7 +11,7 @@ import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [User, Session, Banner, ThreedNumber])
+@DriftDatabase(tables: [User, Session, Banner, ThreedNumber, AppConfig])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 

@@ -1,11 +1,13 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/widgets/language_selector.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/config_item.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_switch.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/no_internet_banner.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/app_config_provider.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -284,15 +286,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Widget _buildSettingsList(BuildContext context, TextTheme textTheme) {
+    final configAsync = ref.watch(configProvider);
+
+    // AsyncValue ထဲက အမှန်တကယ် ရှိနေတဲ့ ConfigState data ကို ဆွဲထုတ်ပါတယ်
+    final configState = configAsync.value;
+    final config = configState?.config;
     return Column(
       children: [
         _buildSettingsTile(
           context,
           textTheme,
-          PhosphorIcons.bell(),
-          "notis".tr(),
+          PhosphorIcons.globe(),
+          "language".tr(),
           trailing: Icon(PhosphorIcons.caretRight(), size: 20),
-          onTap: () => context.push("/notifications"),
+          isExpanded: true,
+          expandedChild: const LanguageSelector(),
         ),
         _buildSettingsTile(
           context,
@@ -309,25 +317,25 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         _buildSettingsTile(
           context,
           textTheme,
-          PhosphorIcons.globe(),
-          "language".tr(),
+          PhosphorIcons.bell(),
+          "notis".tr(),
           trailing: Icon(PhosphorIcons.caretRight(), size: 20),
-          isExpanded: true,
-          expandedChild: const LanguageSelector(),
+          onTap: () => context.push("/notifications"),
         ),
-        _buildSettingsTile(
-          context,
-          textTheme,
-          PhosphorIcons.shieldCheck(),
-          "privacy".tr(),
-          trailing: Icon(PhosphorIcons.caretRight(), size: 20),
+        SizedBox(height: 4,),
+        ConfigItem(
+          icon: PhosphorIcons.shieldCheck(),
+          label: "privacy".tr(),
+          type: ConfigItemType.webView,
+          value: config?.privacyPolicy,
         ),
-        _buildSettingsTile(
-          context,
-          textTheme,
-          PhosphorIcons.fileText(),
-          "terms".tr(),
-          trailing: Icon(PhosphorIcons.caretRight(), size: 20),
+        SizedBox(height: 8,),
+
+        ConfigItem(
+          icon: PhosphorIcons.fileText(),
+          label: "terms".tr(),
+          type: ConfigItemType.webView,
+          value: config?.termsAndCondition,
         ),
       ],
     );

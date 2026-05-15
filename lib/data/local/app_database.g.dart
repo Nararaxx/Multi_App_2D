@@ -2343,6 +2343,1189 @@ class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
   }
 }
 
+class $AppConfigTable extends AppConfig
+    with TableInfo<$AppConfigTable, AppConfigData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AppConfigTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _viberMeta = const VerificationMeta('viber');
+  @override
+  late final GeneratedColumn<String> viber = GeneratedColumn<String>(
+    'viber',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _telegramMeta = const VerificationMeta(
+    'telegram',
+  );
+  @override
+  late final GeneratedColumn<String> telegram = GeneratedColumn<String>(
+    'telegram',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _howToVideoMeta = const VerificationMeta(
+    'howToVideo',
+  );
+  @override
+  late final GeneratedColumn<String> howToVideo = GeneratedColumn<String>(
+    'how_to_video',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _howToPlayMeta = const VerificationMeta(
+    'howToPlay',
+  );
+  @override
+  late final GeneratedColumn<String> howToPlay = GeneratedColumn<String>(
+    'how_to_play',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cashInVideoMeta = const VerificationMeta(
+    'cashInVideo',
+  );
+  @override
+  late final GeneratedColumn<String> cashInVideo = GeneratedColumn<String>(
+    'cash_in_video',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cashOutVideoMeta = const VerificationMeta(
+    'cashOutVideo',
+  );
+  @override
+  late final GeneratedColumn<String> cashOutVideo = GeneratedColumn<String>(
+    'cash_out_video',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _serviceTimeMeta = const VerificationMeta(
+    'serviceTime',
+  );
+  @override
+  late final GeneratedColumn<String> serviceTime = GeneratedColumn<String>(
+    'service_time',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cashInSuccessMessageMeta =
+      const VerificationMeta('cashInSuccessMessage');
+  @override
+  late final GeneratedColumn<String> cashInSuccessMessage =
+      GeneratedColumn<String>(
+        'cash_in_success_message',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _cashOutSuccessMessageMeta =
+      const VerificationMeta('cashOutSuccessMessage');
+  @override
+  late final GeneratedColumn<String> cashOutSuccessMessage =
+      GeneratedColumn<String>(
+        'cash_out_success_message',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _termsAndConditionMeta = const VerificationMeta(
+    'termsAndCondition',
+  );
+  @override
+  late final GeneratedColumn<String> termsAndCondition =
+      GeneratedColumn<String>(
+        'terms_and_condition',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _privacyPolicyMeta = const VerificationMeta(
+    'privacyPolicy',
+  );
+  @override
+  late final GeneratedColumn<String> privacyPolicy = GeneratedColumn<String>(
+    'privacy_policy',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _accountDeletionMeta = const VerificationMeta(
+    'accountDeletion',
+  );
+  @override
+  late final GeneratedColumn<String> accountDeletion = GeneratedColumn<String>(
+    'account_deletion',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _appUrlMeta = const VerificationMeta('appUrl');
+  @override
+  late final GeneratedColumn<String> appUrl = GeneratedColumn<String>(
+    'app_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _playStoreUrlMeta = const VerificationMeta(
+    'playStoreUrl',
+  );
+  @override
+  late final GeneratedColumn<String> playStoreUrl = GeneratedColumn<String>(
+    'play_store_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _displayWinnerMeta = const VerificationMeta(
+    'displayWinner',
+  );
+  @override
+  late final GeneratedColumn<bool> displayWinner = GeneratedColumn<bool>(
+    'display_winner',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("display_winner" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _depositMinAmountMeta = const VerificationMeta(
+    'depositMinAmount',
+  );
+  @override
+  late final GeneratedColumn<int> depositMinAmount = GeneratedColumn<int>(
+    'deposit_min_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _depositMaxAmountMeta = const VerificationMeta(
+    'depositMaxAmount',
+  );
+  @override
+  late final GeneratedColumn<int> depositMaxAmount = GeneratedColumn<int>(
+    'deposit_max_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _withdrawMinAmountMeta = const VerificationMeta(
+    'withdrawMinAmount',
+  );
+  @override
+  late final GeneratedColumn<int> withdrawMinAmount = GeneratedColumn<int>(
+    'withdraw_min_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _withdrawMaxAmountMeta = const VerificationMeta(
+    'withdrawMaxAmount',
+  );
+  @override
+  late final GeneratedColumn<int> withdrawMaxAmount = GeneratedColumn<int>(
+    'withdraw_max_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    viber,
+    telegram,
+    howToVideo,
+    howToPlay,
+    cashInVideo,
+    cashOutVideo,
+    serviceTime,
+    cashInSuccessMessage,
+    cashOutSuccessMessage,
+    termsAndCondition,
+    privacyPolicy,
+    accountDeletion,
+    appUrl,
+    playStoreUrl,
+    displayWinner,
+    depositMinAmount,
+    depositMaxAmount,
+    withdrawMinAmount,
+    withdrawMaxAmount,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'app_config';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AppConfigData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('viber')) {
+      context.handle(
+        _viberMeta,
+        viber.isAcceptableOrUnknown(data['viber']!, _viberMeta),
+      );
+    }
+    if (data.containsKey('telegram')) {
+      context.handle(
+        _telegramMeta,
+        telegram.isAcceptableOrUnknown(data['telegram']!, _telegramMeta),
+      );
+    }
+    if (data.containsKey('how_to_video')) {
+      context.handle(
+        _howToVideoMeta,
+        howToVideo.isAcceptableOrUnknown(
+          data['how_to_video']!,
+          _howToVideoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('how_to_play')) {
+      context.handle(
+        _howToPlayMeta,
+        howToPlay.isAcceptableOrUnknown(data['how_to_play']!, _howToPlayMeta),
+      );
+    }
+    if (data.containsKey('cash_in_video')) {
+      context.handle(
+        _cashInVideoMeta,
+        cashInVideo.isAcceptableOrUnknown(
+          data['cash_in_video']!,
+          _cashInVideoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('cash_out_video')) {
+      context.handle(
+        _cashOutVideoMeta,
+        cashOutVideo.isAcceptableOrUnknown(
+          data['cash_out_video']!,
+          _cashOutVideoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('service_time')) {
+      context.handle(
+        _serviceTimeMeta,
+        serviceTime.isAcceptableOrUnknown(
+          data['service_time']!,
+          _serviceTimeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('cash_in_success_message')) {
+      context.handle(
+        _cashInSuccessMessageMeta,
+        cashInSuccessMessage.isAcceptableOrUnknown(
+          data['cash_in_success_message']!,
+          _cashInSuccessMessageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('cash_out_success_message')) {
+      context.handle(
+        _cashOutSuccessMessageMeta,
+        cashOutSuccessMessage.isAcceptableOrUnknown(
+          data['cash_out_success_message']!,
+          _cashOutSuccessMessageMeta,
+        ),
+      );
+    }
+    if (data.containsKey('terms_and_condition')) {
+      context.handle(
+        _termsAndConditionMeta,
+        termsAndCondition.isAcceptableOrUnknown(
+          data['terms_and_condition']!,
+          _termsAndConditionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('privacy_policy')) {
+      context.handle(
+        _privacyPolicyMeta,
+        privacyPolicy.isAcceptableOrUnknown(
+          data['privacy_policy']!,
+          _privacyPolicyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('account_deletion')) {
+      context.handle(
+        _accountDeletionMeta,
+        accountDeletion.isAcceptableOrUnknown(
+          data['account_deletion']!,
+          _accountDeletionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('app_url')) {
+      context.handle(
+        _appUrlMeta,
+        appUrl.isAcceptableOrUnknown(data['app_url']!, _appUrlMeta),
+      );
+    }
+    if (data.containsKey('play_store_url')) {
+      context.handle(
+        _playStoreUrlMeta,
+        playStoreUrl.isAcceptableOrUnknown(
+          data['play_store_url']!,
+          _playStoreUrlMeta,
+        ),
+      );
+    }
+    if (data.containsKey('display_winner')) {
+      context.handle(
+        _displayWinnerMeta,
+        displayWinner.isAcceptableOrUnknown(
+          data['display_winner']!,
+          _displayWinnerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deposit_min_amount')) {
+      context.handle(
+        _depositMinAmountMeta,
+        depositMinAmount.isAcceptableOrUnknown(
+          data['deposit_min_amount']!,
+          _depositMinAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deposit_max_amount')) {
+      context.handle(
+        _depositMaxAmountMeta,
+        depositMaxAmount.isAcceptableOrUnknown(
+          data['deposit_max_amount']!,
+          _depositMaxAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('withdraw_min_amount')) {
+      context.handle(
+        _withdrawMinAmountMeta,
+        withdrawMinAmount.isAcceptableOrUnknown(
+          data['withdraw_min_amount']!,
+          _withdrawMinAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('withdraw_max_amount')) {
+      context.handle(
+        _withdrawMaxAmountMeta,
+        withdrawMaxAmount.isAcceptableOrUnknown(
+          data['withdraw_max_amount']!,
+          _withdrawMaxAmountMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AppConfigData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppConfigData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      viber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}viber'],
+      ),
+      telegram: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}telegram'],
+      ),
+      howToVideo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}how_to_video'],
+      ),
+      howToPlay: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}how_to_play'],
+      ),
+      cashInVideo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cash_in_video'],
+      ),
+      cashOutVideo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cash_out_video'],
+      ),
+      serviceTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}service_time'],
+      ),
+      cashInSuccessMessage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cash_in_success_message'],
+      ),
+      cashOutSuccessMessage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cash_out_success_message'],
+      ),
+      termsAndCondition: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}terms_and_condition'],
+      ),
+      privacyPolicy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}privacy_policy'],
+      ),
+      accountDeletion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_deletion'],
+      ),
+      appUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}app_url'],
+      ),
+      playStoreUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}play_store_url'],
+      ),
+      displayWinner: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}display_winner'],
+      )!,
+      depositMinAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deposit_min_amount'],
+      )!,
+      depositMaxAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}deposit_max_amount'],
+      )!,
+      withdrawMinAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}withdraw_min_amount'],
+      )!,
+      withdrawMaxAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}withdraw_max_amount'],
+      )!,
+    );
+  }
+
+  @override
+  $AppConfigTable createAlias(String alias) {
+    return $AppConfigTable(attachedDatabase, alias);
+  }
+}
+
+class AppConfigData extends DataClass implements Insertable<AppConfigData> {
+  final int id;
+  final String? viber;
+  final String? telegram;
+  final String? howToVideo;
+  final String? howToPlay;
+  final String? cashInVideo;
+  final String? cashOutVideo;
+  final String? serviceTime;
+  final String? cashInSuccessMessage;
+  final String? cashOutSuccessMessage;
+  final String? termsAndCondition;
+  final String? privacyPolicy;
+  final String? accountDeletion;
+  final String? appUrl;
+  final String? playStoreUrl;
+  final bool displayWinner;
+  final int depositMinAmount;
+  final int depositMaxAmount;
+  final int withdrawMinAmount;
+  final int withdrawMaxAmount;
+  const AppConfigData({
+    required this.id,
+    this.viber,
+    this.telegram,
+    this.howToVideo,
+    this.howToPlay,
+    this.cashInVideo,
+    this.cashOutVideo,
+    this.serviceTime,
+    this.cashInSuccessMessage,
+    this.cashOutSuccessMessage,
+    this.termsAndCondition,
+    this.privacyPolicy,
+    this.accountDeletion,
+    this.appUrl,
+    this.playStoreUrl,
+    required this.displayWinner,
+    required this.depositMinAmount,
+    required this.depositMaxAmount,
+    required this.withdrawMinAmount,
+    required this.withdrawMaxAmount,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || viber != null) {
+      map['viber'] = Variable<String>(viber);
+    }
+    if (!nullToAbsent || telegram != null) {
+      map['telegram'] = Variable<String>(telegram);
+    }
+    if (!nullToAbsent || howToVideo != null) {
+      map['how_to_video'] = Variable<String>(howToVideo);
+    }
+    if (!nullToAbsent || howToPlay != null) {
+      map['how_to_play'] = Variable<String>(howToPlay);
+    }
+    if (!nullToAbsent || cashInVideo != null) {
+      map['cash_in_video'] = Variable<String>(cashInVideo);
+    }
+    if (!nullToAbsent || cashOutVideo != null) {
+      map['cash_out_video'] = Variable<String>(cashOutVideo);
+    }
+    if (!nullToAbsent || serviceTime != null) {
+      map['service_time'] = Variable<String>(serviceTime);
+    }
+    if (!nullToAbsent || cashInSuccessMessage != null) {
+      map['cash_in_success_message'] = Variable<String>(cashInSuccessMessage);
+    }
+    if (!nullToAbsent || cashOutSuccessMessage != null) {
+      map['cash_out_success_message'] = Variable<String>(cashOutSuccessMessage);
+    }
+    if (!nullToAbsent || termsAndCondition != null) {
+      map['terms_and_condition'] = Variable<String>(termsAndCondition);
+    }
+    if (!nullToAbsent || privacyPolicy != null) {
+      map['privacy_policy'] = Variable<String>(privacyPolicy);
+    }
+    if (!nullToAbsent || accountDeletion != null) {
+      map['account_deletion'] = Variable<String>(accountDeletion);
+    }
+    if (!nullToAbsent || appUrl != null) {
+      map['app_url'] = Variable<String>(appUrl);
+    }
+    if (!nullToAbsent || playStoreUrl != null) {
+      map['play_store_url'] = Variable<String>(playStoreUrl);
+    }
+    map['display_winner'] = Variable<bool>(displayWinner);
+    map['deposit_min_amount'] = Variable<int>(depositMinAmount);
+    map['deposit_max_amount'] = Variable<int>(depositMaxAmount);
+    map['withdraw_min_amount'] = Variable<int>(withdrawMinAmount);
+    map['withdraw_max_amount'] = Variable<int>(withdrawMaxAmount);
+    return map;
+  }
+
+  AppConfigCompanion toCompanion(bool nullToAbsent) {
+    return AppConfigCompanion(
+      id: Value(id),
+      viber: viber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(viber),
+      telegram: telegram == null && nullToAbsent
+          ? const Value.absent()
+          : Value(telegram),
+      howToVideo: howToVideo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(howToVideo),
+      howToPlay: howToPlay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(howToPlay),
+      cashInVideo: cashInVideo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cashInVideo),
+      cashOutVideo: cashOutVideo == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cashOutVideo),
+      serviceTime: serviceTime == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serviceTime),
+      cashInSuccessMessage: cashInSuccessMessage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cashInSuccessMessage),
+      cashOutSuccessMessage: cashOutSuccessMessage == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cashOutSuccessMessage),
+      termsAndCondition: termsAndCondition == null && nullToAbsent
+          ? const Value.absent()
+          : Value(termsAndCondition),
+      privacyPolicy: privacyPolicy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(privacyPolicy),
+      accountDeletion: accountDeletion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(accountDeletion),
+      appUrl: appUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(appUrl),
+      playStoreUrl: playStoreUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(playStoreUrl),
+      displayWinner: Value(displayWinner),
+      depositMinAmount: Value(depositMinAmount),
+      depositMaxAmount: Value(depositMaxAmount),
+      withdrawMinAmount: Value(withdrawMinAmount),
+      withdrawMaxAmount: Value(withdrawMaxAmount),
+    );
+  }
+
+  factory AppConfigData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppConfigData(
+      id: serializer.fromJson<int>(json['id']),
+      viber: serializer.fromJson<String?>(json['viber']),
+      telegram: serializer.fromJson<String?>(json['telegram']),
+      howToVideo: serializer.fromJson<String?>(json['howToVideo']),
+      howToPlay: serializer.fromJson<String?>(json['howToPlay']),
+      cashInVideo: serializer.fromJson<String?>(json['cashInVideo']),
+      cashOutVideo: serializer.fromJson<String?>(json['cashOutVideo']),
+      serviceTime: serializer.fromJson<String?>(json['serviceTime']),
+      cashInSuccessMessage: serializer.fromJson<String?>(
+        json['cashInSuccessMessage'],
+      ),
+      cashOutSuccessMessage: serializer.fromJson<String?>(
+        json['cashOutSuccessMessage'],
+      ),
+      termsAndCondition: serializer.fromJson<String?>(
+        json['termsAndCondition'],
+      ),
+      privacyPolicy: serializer.fromJson<String?>(json['privacyPolicy']),
+      accountDeletion: serializer.fromJson<String?>(json['accountDeletion']),
+      appUrl: serializer.fromJson<String?>(json['appUrl']),
+      playStoreUrl: serializer.fromJson<String?>(json['playStoreUrl']),
+      displayWinner: serializer.fromJson<bool>(json['displayWinner']),
+      depositMinAmount: serializer.fromJson<int>(json['depositMinAmount']),
+      depositMaxAmount: serializer.fromJson<int>(json['depositMaxAmount']),
+      withdrawMinAmount: serializer.fromJson<int>(json['withdrawMinAmount']),
+      withdrawMaxAmount: serializer.fromJson<int>(json['withdrawMaxAmount']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'viber': serializer.toJson<String?>(viber),
+      'telegram': serializer.toJson<String?>(telegram),
+      'howToVideo': serializer.toJson<String?>(howToVideo),
+      'howToPlay': serializer.toJson<String?>(howToPlay),
+      'cashInVideo': serializer.toJson<String?>(cashInVideo),
+      'cashOutVideo': serializer.toJson<String?>(cashOutVideo),
+      'serviceTime': serializer.toJson<String?>(serviceTime),
+      'cashInSuccessMessage': serializer.toJson<String?>(cashInSuccessMessage),
+      'cashOutSuccessMessage': serializer.toJson<String?>(
+        cashOutSuccessMessage,
+      ),
+      'termsAndCondition': serializer.toJson<String?>(termsAndCondition),
+      'privacyPolicy': serializer.toJson<String?>(privacyPolicy),
+      'accountDeletion': serializer.toJson<String?>(accountDeletion),
+      'appUrl': serializer.toJson<String?>(appUrl),
+      'playStoreUrl': serializer.toJson<String?>(playStoreUrl),
+      'displayWinner': serializer.toJson<bool>(displayWinner),
+      'depositMinAmount': serializer.toJson<int>(depositMinAmount),
+      'depositMaxAmount': serializer.toJson<int>(depositMaxAmount),
+      'withdrawMinAmount': serializer.toJson<int>(withdrawMinAmount),
+      'withdrawMaxAmount': serializer.toJson<int>(withdrawMaxAmount),
+    };
+  }
+
+  AppConfigData copyWith({
+    int? id,
+    Value<String?> viber = const Value.absent(),
+    Value<String?> telegram = const Value.absent(),
+    Value<String?> howToVideo = const Value.absent(),
+    Value<String?> howToPlay = const Value.absent(),
+    Value<String?> cashInVideo = const Value.absent(),
+    Value<String?> cashOutVideo = const Value.absent(),
+    Value<String?> serviceTime = const Value.absent(),
+    Value<String?> cashInSuccessMessage = const Value.absent(),
+    Value<String?> cashOutSuccessMessage = const Value.absent(),
+    Value<String?> termsAndCondition = const Value.absent(),
+    Value<String?> privacyPolicy = const Value.absent(),
+    Value<String?> accountDeletion = const Value.absent(),
+    Value<String?> appUrl = const Value.absent(),
+    Value<String?> playStoreUrl = const Value.absent(),
+    bool? displayWinner,
+    int? depositMinAmount,
+    int? depositMaxAmount,
+    int? withdrawMinAmount,
+    int? withdrawMaxAmount,
+  }) => AppConfigData(
+    id: id ?? this.id,
+    viber: viber.present ? viber.value : this.viber,
+    telegram: telegram.present ? telegram.value : this.telegram,
+    howToVideo: howToVideo.present ? howToVideo.value : this.howToVideo,
+    howToPlay: howToPlay.present ? howToPlay.value : this.howToPlay,
+    cashInVideo: cashInVideo.present ? cashInVideo.value : this.cashInVideo,
+    cashOutVideo: cashOutVideo.present ? cashOutVideo.value : this.cashOutVideo,
+    serviceTime: serviceTime.present ? serviceTime.value : this.serviceTime,
+    cashInSuccessMessage: cashInSuccessMessage.present
+        ? cashInSuccessMessage.value
+        : this.cashInSuccessMessage,
+    cashOutSuccessMessage: cashOutSuccessMessage.present
+        ? cashOutSuccessMessage.value
+        : this.cashOutSuccessMessage,
+    termsAndCondition: termsAndCondition.present
+        ? termsAndCondition.value
+        : this.termsAndCondition,
+    privacyPolicy: privacyPolicy.present
+        ? privacyPolicy.value
+        : this.privacyPolicy,
+    accountDeletion: accountDeletion.present
+        ? accountDeletion.value
+        : this.accountDeletion,
+    appUrl: appUrl.present ? appUrl.value : this.appUrl,
+    playStoreUrl: playStoreUrl.present ? playStoreUrl.value : this.playStoreUrl,
+    displayWinner: displayWinner ?? this.displayWinner,
+    depositMinAmount: depositMinAmount ?? this.depositMinAmount,
+    depositMaxAmount: depositMaxAmount ?? this.depositMaxAmount,
+    withdrawMinAmount: withdrawMinAmount ?? this.withdrawMinAmount,
+    withdrawMaxAmount: withdrawMaxAmount ?? this.withdrawMaxAmount,
+  );
+  AppConfigData copyWithCompanion(AppConfigCompanion data) {
+    return AppConfigData(
+      id: data.id.present ? data.id.value : this.id,
+      viber: data.viber.present ? data.viber.value : this.viber,
+      telegram: data.telegram.present ? data.telegram.value : this.telegram,
+      howToVideo: data.howToVideo.present
+          ? data.howToVideo.value
+          : this.howToVideo,
+      howToPlay: data.howToPlay.present ? data.howToPlay.value : this.howToPlay,
+      cashInVideo: data.cashInVideo.present
+          ? data.cashInVideo.value
+          : this.cashInVideo,
+      cashOutVideo: data.cashOutVideo.present
+          ? data.cashOutVideo.value
+          : this.cashOutVideo,
+      serviceTime: data.serviceTime.present
+          ? data.serviceTime.value
+          : this.serviceTime,
+      cashInSuccessMessage: data.cashInSuccessMessage.present
+          ? data.cashInSuccessMessage.value
+          : this.cashInSuccessMessage,
+      cashOutSuccessMessage: data.cashOutSuccessMessage.present
+          ? data.cashOutSuccessMessage.value
+          : this.cashOutSuccessMessage,
+      termsAndCondition: data.termsAndCondition.present
+          ? data.termsAndCondition.value
+          : this.termsAndCondition,
+      privacyPolicy: data.privacyPolicy.present
+          ? data.privacyPolicy.value
+          : this.privacyPolicy,
+      accountDeletion: data.accountDeletion.present
+          ? data.accountDeletion.value
+          : this.accountDeletion,
+      appUrl: data.appUrl.present ? data.appUrl.value : this.appUrl,
+      playStoreUrl: data.playStoreUrl.present
+          ? data.playStoreUrl.value
+          : this.playStoreUrl,
+      displayWinner: data.displayWinner.present
+          ? data.displayWinner.value
+          : this.displayWinner,
+      depositMinAmount: data.depositMinAmount.present
+          ? data.depositMinAmount.value
+          : this.depositMinAmount,
+      depositMaxAmount: data.depositMaxAmount.present
+          ? data.depositMaxAmount.value
+          : this.depositMaxAmount,
+      withdrawMinAmount: data.withdrawMinAmount.present
+          ? data.withdrawMinAmount.value
+          : this.withdrawMinAmount,
+      withdrawMaxAmount: data.withdrawMaxAmount.present
+          ? data.withdrawMaxAmount.value
+          : this.withdrawMaxAmount,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppConfigData(')
+          ..write('id: $id, ')
+          ..write('viber: $viber, ')
+          ..write('telegram: $telegram, ')
+          ..write('howToVideo: $howToVideo, ')
+          ..write('howToPlay: $howToPlay, ')
+          ..write('cashInVideo: $cashInVideo, ')
+          ..write('cashOutVideo: $cashOutVideo, ')
+          ..write('serviceTime: $serviceTime, ')
+          ..write('cashInSuccessMessage: $cashInSuccessMessage, ')
+          ..write('cashOutSuccessMessage: $cashOutSuccessMessage, ')
+          ..write('termsAndCondition: $termsAndCondition, ')
+          ..write('privacyPolicy: $privacyPolicy, ')
+          ..write('accountDeletion: $accountDeletion, ')
+          ..write('appUrl: $appUrl, ')
+          ..write('playStoreUrl: $playStoreUrl, ')
+          ..write('displayWinner: $displayWinner, ')
+          ..write('depositMinAmount: $depositMinAmount, ')
+          ..write('depositMaxAmount: $depositMaxAmount, ')
+          ..write('withdrawMinAmount: $withdrawMinAmount, ')
+          ..write('withdrawMaxAmount: $withdrawMaxAmount')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    viber,
+    telegram,
+    howToVideo,
+    howToPlay,
+    cashInVideo,
+    cashOutVideo,
+    serviceTime,
+    cashInSuccessMessage,
+    cashOutSuccessMessage,
+    termsAndCondition,
+    privacyPolicy,
+    accountDeletion,
+    appUrl,
+    playStoreUrl,
+    displayWinner,
+    depositMinAmount,
+    depositMaxAmount,
+    withdrawMinAmount,
+    withdrawMaxAmount,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppConfigData &&
+          other.id == this.id &&
+          other.viber == this.viber &&
+          other.telegram == this.telegram &&
+          other.howToVideo == this.howToVideo &&
+          other.howToPlay == this.howToPlay &&
+          other.cashInVideo == this.cashInVideo &&
+          other.cashOutVideo == this.cashOutVideo &&
+          other.serviceTime == this.serviceTime &&
+          other.cashInSuccessMessage == this.cashInSuccessMessage &&
+          other.cashOutSuccessMessage == this.cashOutSuccessMessage &&
+          other.termsAndCondition == this.termsAndCondition &&
+          other.privacyPolicy == this.privacyPolicy &&
+          other.accountDeletion == this.accountDeletion &&
+          other.appUrl == this.appUrl &&
+          other.playStoreUrl == this.playStoreUrl &&
+          other.displayWinner == this.displayWinner &&
+          other.depositMinAmount == this.depositMinAmount &&
+          other.depositMaxAmount == this.depositMaxAmount &&
+          other.withdrawMinAmount == this.withdrawMinAmount &&
+          other.withdrawMaxAmount == this.withdrawMaxAmount);
+}
+
+class AppConfigCompanion extends UpdateCompanion<AppConfigData> {
+  final Value<int> id;
+  final Value<String?> viber;
+  final Value<String?> telegram;
+  final Value<String?> howToVideo;
+  final Value<String?> howToPlay;
+  final Value<String?> cashInVideo;
+  final Value<String?> cashOutVideo;
+  final Value<String?> serviceTime;
+  final Value<String?> cashInSuccessMessage;
+  final Value<String?> cashOutSuccessMessage;
+  final Value<String?> termsAndCondition;
+  final Value<String?> privacyPolicy;
+  final Value<String?> accountDeletion;
+  final Value<String?> appUrl;
+  final Value<String?> playStoreUrl;
+  final Value<bool> displayWinner;
+  final Value<int> depositMinAmount;
+  final Value<int> depositMaxAmount;
+  final Value<int> withdrawMinAmount;
+  final Value<int> withdrawMaxAmount;
+  const AppConfigCompanion({
+    this.id = const Value.absent(),
+    this.viber = const Value.absent(),
+    this.telegram = const Value.absent(),
+    this.howToVideo = const Value.absent(),
+    this.howToPlay = const Value.absent(),
+    this.cashInVideo = const Value.absent(),
+    this.cashOutVideo = const Value.absent(),
+    this.serviceTime = const Value.absent(),
+    this.cashInSuccessMessage = const Value.absent(),
+    this.cashOutSuccessMessage = const Value.absent(),
+    this.termsAndCondition = const Value.absent(),
+    this.privacyPolicy = const Value.absent(),
+    this.accountDeletion = const Value.absent(),
+    this.appUrl = const Value.absent(),
+    this.playStoreUrl = const Value.absent(),
+    this.displayWinner = const Value.absent(),
+    this.depositMinAmount = const Value.absent(),
+    this.depositMaxAmount = const Value.absent(),
+    this.withdrawMinAmount = const Value.absent(),
+    this.withdrawMaxAmount = const Value.absent(),
+  });
+  AppConfigCompanion.insert({
+    this.id = const Value.absent(),
+    this.viber = const Value.absent(),
+    this.telegram = const Value.absent(),
+    this.howToVideo = const Value.absent(),
+    this.howToPlay = const Value.absent(),
+    this.cashInVideo = const Value.absent(),
+    this.cashOutVideo = const Value.absent(),
+    this.serviceTime = const Value.absent(),
+    this.cashInSuccessMessage = const Value.absent(),
+    this.cashOutSuccessMessage = const Value.absent(),
+    this.termsAndCondition = const Value.absent(),
+    this.privacyPolicy = const Value.absent(),
+    this.accountDeletion = const Value.absent(),
+    this.appUrl = const Value.absent(),
+    this.playStoreUrl = const Value.absent(),
+    this.displayWinner = const Value.absent(),
+    this.depositMinAmount = const Value.absent(),
+    this.depositMaxAmount = const Value.absent(),
+    this.withdrawMinAmount = const Value.absent(),
+    this.withdrawMaxAmount = const Value.absent(),
+  });
+  static Insertable<AppConfigData> custom({
+    Expression<int>? id,
+    Expression<String>? viber,
+    Expression<String>? telegram,
+    Expression<String>? howToVideo,
+    Expression<String>? howToPlay,
+    Expression<String>? cashInVideo,
+    Expression<String>? cashOutVideo,
+    Expression<String>? serviceTime,
+    Expression<String>? cashInSuccessMessage,
+    Expression<String>? cashOutSuccessMessage,
+    Expression<String>? termsAndCondition,
+    Expression<String>? privacyPolicy,
+    Expression<String>? accountDeletion,
+    Expression<String>? appUrl,
+    Expression<String>? playStoreUrl,
+    Expression<bool>? displayWinner,
+    Expression<int>? depositMinAmount,
+    Expression<int>? depositMaxAmount,
+    Expression<int>? withdrawMinAmount,
+    Expression<int>? withdrawMaxAmount,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (viber != null) 'viber': viber,
+      if (telegram != null) 'telegram': telegram,
+      if (howToVideo != null) 'how_to_video': howToVideo,
+      if (howToPlay != null) 'how_to_play': howToPlay,
+      if (cashInVideo != null) 'cash_in_video': cashInVideo,
+      if (cashOutVideo != null) 'cash_out_video': cashOutVideo,
+      if (serviceTime != null) 'service_time': serviceTime,
+      if (cashInSuccessMessage != null)
+        'cash_in_success_message': cashInSuccessMessage,
+      if (cashOutSuccessMessage != null)
+        'cash_out_success_message': cashOutSuccessMessage,
+      if (termsAndCondition != null) 'terms_and_condition': termsAndCondition,
+      if (privacyPolicy != null) 'privacy_policy': privacyPolicy,
+      if (accountDeletion != null) 'account_deletion': accountDeletion,
+      if (appUrl != null) 'app_url': appUrl,
+      if (playStoreUrl != null) 'play_store_url': playStoreUrl,
+      if (displayWinner != null) 'display_winner': displayWinner,
+      if (depositMinAmount != null) 'deposit_min_amount': depositMinAmount,
+      if (depositMaxAmount != null) 'deposit_max_amount': depositMaxAmount,
+      if (withdrawMinAmount != null) 'withdraw_min_amount': withdrawMinAmount,
+      if (withdrawMaxAmount != null) 'withdraw_max_amount': withdrawMaxAmount,
+    });
+  }
+
+  AppConfigCompanion copyWith({
+    Value<int>? id,
+    Value<String?>? viber,
+    Value<String?>? telegram,
+    Value<String?>? howToVideo,
+    Value<String?>? howToPlay,
+    Value<String?>? cashInVideo,
+    Value<String?>? cashOutVideo,
+    Value<String?>? serviceTime,
+    Value<String?>? cashInSuccessMessage,
+    Value<String?>? cashOutSuccessMessage,
+    Value<String?>? termsAndCondition,
+    Value<String?>? privacyPolicy,
+    Value<String?>? accountDeletion,
+    Value<String?>? appUrl,
+    Value<String?>? playStoreUrl,
+    Value<bool>? displayWinner,
+    Value<int>? depositMinAmount,
+    Value<int>? depositMaxAmount,
+    Value<int>? withdrawMinAmount,
+    Value<int>? withdrawMaxAmount,
+  }) {
+    return AppConfigCompanion(
+      id: id ?? this.id,
+      viber: viber ?? this.viber,
+      telegram: telegram ?? this.telegram,
+      howToVideo: howToVideo ?? this.howToVideo,
+      howToPlay: howToPlay ?? this.howToPlay,
+      cashInVideo: cashInVideo ?? this.cashInVideo,
+      cashOutVideo: cashOutVideo ?? this.cashOutVideo,
+      serviceTime: serviceTime ?? this.serviceTime,
+      cashInSuccessMessage: cashInSuccessMessage ?? this.cashInSuccessMessage,
+      cashOutSuccessMessage:
+          cashOutSuccessMessage ?? this.cashOutSuccessMessage,
+      termsAndCondition: termsAndCondition ?? this.termsAndCondition,
+      privacyPolicy: privacyPolicy ?? this.privacyPolicy,
+      accountDeletion: accountDeletion ?? this.accountDeletion,
+      appUrl: appUrl ?? this.appUrl,
+      playStoreUrl: playStoreUrl ?? this.playStoreUrl,
+      displayWinner: displayWinner ?? this.displayWinner,
+      depositMinAmount: depositMinAmount ?? this.depositMinAmount,
+      depositMaxAmount: depositMaxAmount ?? this.depositMaxAmount,
+      withdrawMinAmount: withdrawMinAmount ?? this.withdrawMinAmount,
+      withdrawMaxAmount: withdrawMaxAmount ?? this.withdrawMaxAmount,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (viber.present) {
+      map['viber'] = Variable<String>(viber.value);
+    }
+    if (telegram.present) {
+      map['telegram'] = Variable<String>(telegram.value);
+    }
+    if (howToVideo.present) {
+      map['how_to_video'] = Variable<String>(howToVideo.value);
+    }
+    if (howToPlay.present) {
+      map['how_to_play'] = Variable<String>(howToPlay.value);
+    }
+    if (cashInVideo.present) {
+      map['cash_in_video'] = Variable<String>(cashInVideo.value);
+    }
+    if (cashOutVideo.present) {
+      map['cash_out_video'] = Variable<String>(cashOutVideo.value);
+    }
+    if (serviceTime.present) {
+      map['service_time'] = Variable<String>(serviceTime.value);
+    }
+    if (cashInSuccessMessage.present) {
+      map['cash_in_success_message'] = Variable<String>(
+        cashInSuccessMessage.value,
+      );
+    }
+    if (cashOutSuccessMessage.present) {
+      map['cash_out_success_message'] = Variable<String>(
+        cashOutSuccessMessage.value,
+      );
+    }
+    if (termsAndCondition.present) {
+      map['terms_and_condition'] = Variable<String>(termsAndCondition.value);
+    }
+    if (privacyPolicy.present) {
+      map['privacy_policy'] = Variable<String>(privacyPolicy.value);
+    }
+    if (accountDeletion.present) {
+      map['account_deletion'] = Variable<String>(accountDeletion.value);
+    }
+    if (appUrl.present) {
+      map['app_url'] = Variable<String>(appUrl.value);
+    }
+    if (playStoreUrl.present) {
+      map['play_store_url'] = Variable<String>(playStoreUrl.value);
+    }
+    if (displayWinner.present) {
+      map['display_winner'] = Variable<bool>(displayWinner.value);
+    }
+    if (depositMinAmount.present) {
+      map['deposit_min_amount'] = Variable<int>(depositMinAmount.value);
+    }
+    if (depositMaxAmount.present) {
+      map['deposit_max_amount'] = Variable<int>(depositMaxAmount.value);
+    }
+    if (withdrawMinAmount.present) {
+      map['withdraw_min_amount'] = Variable<int>(withdrawMinAmount.value);
+    }
+    if (withdrawMaxAmount.present) {
+      map['withdraw_max_amount'] = Variable<int>(withdrawMaxAmount.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppConfigCompanion(')
+          ..write('id: $id, ')
+          ..write('viber: $viber, ')
+          ..write('telegram: $telegram, ')
+          ..write('howToVideo: $howToVideo, ')
+          ..write('howToPlay: $howToPlay, ')
+          ..write('cashInVideo: $cashInVideo, ')
+          ..write('cashOutVideo: $cashOutVideo, ')
+          ..write('serviceTime: $serviceTime, ')
+          ..write('cashInSuccessMessage: $cashInSuccessMessage, ')
+          ..write('cashOutSuccessMessage: $cashOutSuccessMessage, ')
+          ..write('termsAndCondition: $termsAndCondition, ')
+          ..write('privacyPolicy: $privacyPolicy, ')
+          ..write('accountDeletion: $accountDeletion, ')
+          ..write('appUrl: $appUrl, ')
+          ..write('playStoreUrl: $playStoreUrl, ')
+          ..write('displayWinner: $displayWinner, ')
+          ..write('depositMinAmount: $depositMinAmount, ')
+          ..write('depositMaxAmount: $depositMaxAmount, ')
+          ..write('withdrawMinAmount: $withdrawMinAmount, ')
+          ..write('withdrawMaxAmount: $withdrawMaxAmount')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2350,6 +3533,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SessionTable session = $SessionTable(this);
   late final $BannerTable banner = $BannerTable(this);
   late final $ThreedNumberTable threedNumber = $ThreedNumberTable(this);
+  late final $AppConfigTable appConfig = $AppConfigTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2359,6 +3543,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     session,
     banner,
     threedNumber,
+    appConfig,
   ];
 }
 
@@ -3490,6 +4675,515 @@ typedef $$ThreedNumberTableProcessedTableManager =
       ThreedNumberData,
       PrefetchHooks Function()
     >;
+typedef $$AppConfigTableCreateCompanionBuilder =
+    AppConfigCompanion Function({
+      Value<int> id,
+      Value<String?> viber,
+      Value<String?> telegram,
+      Value<String?> howToVideo,
+      Value<String?> howToPlay,
+      Value<String?> cashInVideo,
+      Value<String?> cashOutVideo,
+      Value<String?> serviceTime,
+      Value<String?> cashInSuccessMessage,
+      Value<String?> cashOutSuccessMessage,
+      Value<String?> termsAndCondition,
+      Value<String?> privacyPolicy,
+      Value<String?> accountDeletion,
+      Value<String?> appUrl,
+      Value<String?> playStoreUrl,
+      Value<bool> displayWinner,
+      Value<int> depositMinAmount,
+      Value<int> depositMaxAmount,
+      Value<int> withdrawMinAmount,
+      Value<int> withdrawMaxAmount,
+    });
+typedef $$AppConfigTableUpdateCompanionBuilder =
+    AppConfigCompanion Function({
+      Value<int> id,
+      Value<String?> viber,
+      Value<String?> telegram,
+      Value<String?> howToVideo,
+      Value<String?> howToPlay,
+      Value<String?> cashInVideo,
+      Value<String?> cashOutVideo,
+      Value<String?> serviceTime,
+      Value<String?> cashInSuccessMessage,
+      Value<String?> cashOutSuccessMessage,
+      Value<String?> termsAndCondition,
+      Value<String?> privacyPolicy,
+      Value<String?> accountDeletion,
+      Value<String?> appUrl,
+      Value<String?> playStoreUrl,
+      Value<bool> displayWinner,
+      Value<int> depositMinAmount,
+      Value<int> depositMaxAmount,
+      Value<int> withdrawMinAmount,
+      Value<int> withdrawMaxAmount,
+    });
+
+class $$AppConfigTableFilterComposer
+    extends Composer<_$AppDatabase, $AppConfigTable> {
+  $$AppConfigTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get viber => $composableBuilder(
+    column: $table.viber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get telegram => $composableBuilder(
+    column: $table.telegram,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get howToVideo => $composableBuilder(
+    column: $table.howToVideo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get howToPlay => $composableBuilder(
+    column: $table.howToPlay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cashInVideo => $composableBuilder(
+    column: $table.cashInVideo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cashOutVideo => $composableBuilder(
+    column: $table.cashOutVideo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serviceTime => $composableBuilder(
+    column: $table.serviceTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cashInSuccessMessage => $composableBuilder(
+    column: $table.cashInSuccessMessage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cashOutSuccessMessage => $composableBuilder(
+    column: $table.cashOutSuccessMessage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get termsAndCondition => $composableBuilder(
+    column: $table.termsAndCondition,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get privacyPolicy => $composableBuilder(
+    column: $table.privacyPolicy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountDeletion => $composableBuilder(
+    column: $table.accountDeletion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get appUrl => $composableBuilder(
+    column: $table.appUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get playStoreUrl => $composableBuilder(
+    column: $table.playStoreUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get displayWinner => $composableBuilder(
+    column: $table.displayWinner,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get depositMinAmount => $composableBuilder(
+    column: $table.depositMinAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get depositMaxAmount => $composableBuilder(
+    column: $table.depositMaxAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get withdrawMinAmount => $composableBuilder(
+    column: $table.withdrawMinAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get withdrawMaxAmount => $composableBuilder(
+    column: $table.withdrawMaxAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AppConfigTableOrderingComposer
+    extends Composer<_$AppDatabase, $AppConfigTable> {
+  $$AppConfigTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get viber => $composableBuilder(
+    column: $table.viber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get telegram => $composableBuilder(
+    column: $table.telegram,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get howToVideo => $composableBuilder(
+    column: $table.howToVideo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get howToPlay => $composableBuilder(
+    column: $table.howToPlay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cashInVideo => $composableBuilder(
+    column: $table.cashInVideo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cashOutVideo => $composableBuilder(
+    column: $table.cashOutVideo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serviceTime => $composableBuilder(
+    column: $table.serviceTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cashInSuccessMessage => $composableBuilder(
+    column: $table.cashInSuccessMessage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cashOutSuccessMessage => $composableBuilder(
+    column: $table.cashOutSuccessMessage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get termsAndCondition => $composableBuilder(
+    column: $table.termsAndCondition,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get privacyPolicy => $composableBuilder(
+    column: $table.privacyPolicy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountDeletion => $composableBuilder(
+    column: $table.accountDeletion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get appUrl => $composableBuilder(
+    column: $table.appUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get playStoreUrl => $composableBuilder(
+    column: $table.playStoreUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get displayWinner => $composableBuilder(
+    column: $table.displayWinner,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get depositMinAmount => $composableBuilder(
+    column: $table.depositMinAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get depositMaxAmount => $composableBuilder(
+    column: $table.depositMaxAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get withdrawMinAmount => $composableBuilder(
+    column: $table.withdrawMinAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get withdrawMaxAmount => $composableBuilder(
+    column: $table.withdrawMaxAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AppConfigTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AppConfigTable> {
+  $$AppConfigTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get viber =>
+      $composableBuilder(column: $table.viber, builder: (column) => column);
+
+  GeneratedColumn<String> get telegram =>
+      $composableBuilder(column: $table.telegram, builder: (column) => column);
+
+  GeneratedColumn<String> get howToVideo => $composableBuilder(
+    column: $table.howToVideo,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get howToPlay =>
+      $composableBuilder(column: $table.howToPlay, builder: (column) => column);
+
+  GeneratedColumn<String> get cashInVideo => $composableBuilder(
+    column: $table.cashInVideo,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cashOutVideo => $composableBuilder(
+    column: $table.cashOutVideo,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get serviceTime => $composableBuilder(
+    column: $table.serviceTime,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cashInSuccessMessage => $composableBuilder(
+    column: $table.cashInSuccessMessage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cashOutSuccessMessage => $composableBuilder(
+    column: $table.cashOutSuccessMessage,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get termsAndCondition => $composableBuilder(
+    column: $table.termsAndCondition,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get privacyPolicy => $composableBuilder(
+    column: $table.privacyPolicy,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get accountDeletion => $composableBuilder(
+    column: $table.accountDeletion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get appUrl =>
+      $composableBuilder(column: $table.appUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get playStoreUrl => $composableBuilder(
+    column: $table.playStoreUrl,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get displayWinner => $composableBuilder(
+    column: $table.displayWinner,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get depositMinAmount => $composableBuilder(
+    column: $table.depositMinAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get depositMaxAmount => $composableBuilder(
+    column: $table.depositMaxAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get withdrawMinAmount => $composableBuilder(
+    column: $table.withdrawMinAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get withdrawMaxAmount => $composableBuilder(
+    column: $table.withdrawMaxAmount,
+    builder: (column) => column,
+  );
+}
+
+class $$AppConfigTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AppConfigTable,
+          AppConfigData,
+          $$AppConfigTableFilterComposer,
+          $$AppConfigTableOrderingComposer,
+          $$AppConfigTableAnnotationComposer,
+          $$AppConfigTableCreateCompanionBuilder,
+          $$AppConfigTableUpdateCompanionBuilder,
+          (
+            AppConfigData,
+            BaseReferences<_$AppDatabase, $AppConfigTable, AppConfigData>,
+          ),
+          AppConfigData,
+          PrefetchHooks Function()
+        > {
+  $$AppConfigTableTableManager(_$AppDatabase db, $AppConfigTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AppConfigTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AppConfigTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AppConfigTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> viber = const Value.absent(),
+                Value<String?> telegram = const Value.absent(),
+                Value<String?> howToVideo = const Value.absent(),
+                Value<String?> howToPlay = const Value.absent(),
+                Value<String?> cashInVideo = const Value.absent(),
+                Value<String?> cashOutVideo = const Value.absent(),
+                Value<String?> serviceTime = const Value.absent(),
+                Value<String?> cashInSuccessMessage = const Value.absent(),
+                Value<String?> cashOutSuccessMessage = const Value.absent(),
+                Value<String?> termsAndCondition = const Value.absent(),
+                Value<String?> privacyPolicy = const Value.absent(),
+                Value<String?> accountDeletion = const Value.absent(),
+                Value<String?> appUrl = const Value.absent(),
+                Value<String?> playStoreUrl = const Value.absent(),
+                Value<bool> displayWinner = const Value.absent(),
+                Value<int> depositMinAmount = const Value.absent(),
+                Value<int> depositMaxAmount = const Value.absent(),
+                Value<int> withdrawMinAmount = const Value.absent(),
+                Value<int> withdrawMaxAmount = const Value.absent(),
+              }) => AppConfigCompanion(
+                id: id,
+                viber: viber,
+                telegram: telegram,
+                howToVideo: howToVideo,
+                howToPlay: howToPlay,
+                cashInVideo: cashInVideo,
+                cashOutVideo: cashOutVideo,
+                serviceTime: serviceTime,
+                cashInSuccessMessage: cashInSuccessMessage,
+                cashOutSuccessMessage: cashOutSuccessMessage,
+                termsAndCondition: termsAndCondition,
+                privacyPolicy: privacyPolicy,
+                accountDeletion: accountDeletion,
+                appUrl: appUrl,
+                playStoreUrl: playStoreUrl,
+                displayWinner: displayWinner,
+                depositMinAmount: depositMinAmount,
+                depositMaxAmount: depositMaxAmount,
+                withdrawMinAmount: withdrawMinAmount,
+                withdrawMaxAmount: withdrawMaxAmount,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> viber = const Value.absent(),
+                Value<String?> telegram = const Value.absent(),
+                Value<String?> howToVideo = const Value.absent(),
+                Value<String?> howToPlay = const Value.absent(),
+                Value<String?> cashInVideo = const Value.absent(),
+                Value<String?> cashOutVideo = const Value.absent(),
+                Value<String?> serviceTime = const Value.absent(),
+                Value<String?> cashInSuccessMessage = const Value.absent(),
+                Value<String?> cashOutSuccessMessage = const Value.absent(),
+                Value<String?> termsAndCondition = const Value.absent(),
+                Value<String?> privacyPolicy = const Value.absent(),
+                Value<String?> accountDeletion = const Value.absent(),
+                Value<String?> appUrl = const Value.absent(),
+                Value<String?> playStoreUrl = const Value.absent(),
+                Value<bool> displayWinner = const Value.absent(),
+                Value<int> depositMinAmount = const Value.absent(),
+                Value<int> depositMaxAmount = const Value.absent(),
+                Value<int> withdrawMinAmount = const Value.absent(),
+                Value<int> withdrawMaxAmount = const Value.absent(),
+              }) => AppConfigCompanion.insert(
+                id: id,
+                viber: viber,
+                telegram: telegram,
+                howToVideo: howToVideo,
+                howToPlay: howToPlay,
+                cashInVideo: cashInVideo,
+                cashOutVideo: cashOutVideo,
+                serviceTime: serviceTime,
+                cashInSuccessMessage: cashInSuccessMessage,
+                cashOutSuccessMessage: cashOutSuccessMessage,
+                termsAndCondition: termsAndCondition,
+                privacyPolicy: privacyPolicy,
+                accountDeletion: accountDeletion,
+                appUrl: appUrl,
+                playStoreUrl: playStoreUrl,
+                displayWinner: displayWinner,
+                depositMinAmount: depositMinAmount,
+                depositMaxAmount: depositMaxAmount,
+                withdrawMinAmount: withdrawMinAmount,
+                withdrawMaxAmount: withdrawMaxAmount,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AppConfigTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AppConfigTable,
+      AppConfigData,
+      $$AppConfigTableFilterComposer,
+      $$AppConfigTableOrderingComposer,
+      $$AppConfigTableAnnotationComposer,
+      $$AppConfigTableCreateCompanionBuilder,
+      $$AppConfigTableUpdateCompanionBuilder,
+      (
+        AppConfigData,
+        BaseReferences<_$AppDatabase, $AppConfigTable, AppConfigData>,
+      ),
+      AppConfigData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3501,4 +5195,6 @@ class $AppDatabaseManager {
       $$BannerTableTableManager(_db, _db.banner);
   $$ThreedNumberTableTableManager get threedNumber =>
       $$ThreedNumberTableTableManager(_db, _db.threedNumber);
+  $$AppConfigTableTableManager get appConfig =>
+      $$AppConfigTableTableManager(_db, _db.appConfig);
 }

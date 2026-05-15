@@ -4,7 +4,7 @@ import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_table.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
-import 'package:base_2d3d_kit/providers/threed_bet_provider.dart';
+import 'package:base_2d3d_kit/providers/threed/threed_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

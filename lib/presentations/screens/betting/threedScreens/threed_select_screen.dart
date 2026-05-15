@@ -5,8 +5,8 @@ import 'package:base_2d3d_kit/presentations/screens/betting/widgets/number_item.
 import 'package:base_2d3d_kit/presentations/screens/betting/widgets/number_select_action_section.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
-import 'package:base_2d3d_kit/providers/threed_bet_provider.dart';
-import 'package:base_2d3d_kit/providers/threed_number_provider.dart';
+import 'package:base_2d3d_kit/providers/threed/threed_bet_provider.dart';
+import 'package:base_2d3d_kit/providers/threed/threed_number_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
