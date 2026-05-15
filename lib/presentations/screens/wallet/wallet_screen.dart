@@ -83,7 +83,10 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: NoInternetBanner(),
               ),
-              _buildBalanceCard(textTheme),
+              _buildBalanceCard(
+                textTheme,
+                authState.value?.user?.balance.toString() ?? "0",
+              ),
               const SizedBox(height: 14),
               Row(
                 children: [
@@ -134,7 +137,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     );
   }
 
-  Widget _buildBalanceCard(TextTheme textTheme) {
+  Widget _buildBalanceCard(TextTheme textTheme, String balance) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -171,7 +174,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                _isBalanceVisible ? "0" : "••••••",
+                _isBalanceVisible ? balance : "••••••",
                 style: textTheme.bodyLarge?.copyWith(color: Colors.white),
               ),
               SizedBox(width: 8),

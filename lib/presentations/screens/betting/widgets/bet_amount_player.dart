@@ -28,41 +28,52 @@ class BetAmountPlayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Row(
+    return Column(
       children: [
-        AppIconButton(
-          size: 24,
-          onTap: () => _updateAmount(false),
-          child: const Icon(Icons.remove, color: AppColors.primary, size: 20),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Container(
-            height: 45,
-            decoration: BoxDecoration(
-              color: AppColors.cardBg,
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+        Row(
+          children: [
+            SizedBox(height: 52,),
+            AppIconButton(
+              size: 24,
+              onTap: () => _updateAmount(false),
+              child: const Icon(Icons.remove, color: AppColors.primary, size: 18),
             ),
-            child: TextField(
-              style: textTheme.bodySmall,
-              controller: controller,
-              keyboardType: TextInputType.number,
-              textAlign: TextAlign.center,
-              onChanged: (_) => onChanged(),
-              readOnly: true,
-              decoration: const InputDecoration(
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
+            const SizedBox(width: 8),
+            Expanded(
+              child: Container(
+                height: 35,
+                decoration: BoxDecoration(
+                  color: AppColors.cardBg,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: Center(
+                  child: TextField(
+                    style: textTheme.labelSmall,
+                    controller: controller,
+                    keyboardType: TextInputType.number,
+                    textAlign: TextAlign.center,
+                    onChanged: (_) => onChanged(),
+                    readOnly: true,
+                    decoration: const InputDecoration(
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding:
+                          EdgeInsets.zero,
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        AppIconButton(
-          size: 24,
-          onTap: () => _updateAmount(true),
-          child: const Icon(Icons.add, color: AppColors.primary, size: 20),
+            const SizedBox(width: 8),
+            AppIconButton(
+              size: 24,
+              onTap: () => _updateAmount(true),
+              child: const Icon(Icons.add, color: AppColors.primary, size: 18),
+            ),
+          ],
         ),
       ],
     );

@@ -1871,17 +1871,495 @@ class BannerCompanion extends UpdateCompanion<BannerData> {
   }
 }
 
+class $ThreedNumberTable extends ThreedNumber
+    with TableInfo<$ThreedNumberTable, ThreedNumberData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ThreedNumberTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _betDateMeta = const VerificationMeta(
+    'betDate',
+  );
+  @override
+  late final GeneratedColumn<String> betDate = GeneratedColumn<String>(
+    'bet_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<String> number = GeneratedColumn<String>(
+    'number',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 3,
+      maxTextLength: 3,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalBetAmountMeta = const VerificationMeta(
+    'totalBetAmount',
+  );
+  @override
+  late final GeneratedColumn<double> totalBetAmount = GeneratedColumn<double>(
+    'total_bet_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _permittedAmountMeta = const VerificationMeta(
+    'permittedAmount',
+  );
+  @override
+  late final GeneratedColumn<double> permittedAmount = GeneratedColumn<double>(
+    'permitted_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<BetNumberStatus, int> status =
+      GeneratedColumn<int>(
+        'status',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<BetNumberStatus>($ThreedNumberTable.$converterstatus);
+  static const VerificationMeta _betTimeMeta = const VerificationMeta(
+    'betTime',
+  );
+  @override
+  late final GeneratedColumn<String> betTime = GeneratedColumn<String>(
+    'bet_time',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    betDate,
+    number,
+    totalBetAmount,
+    permittedAmount,
+    status,
+    betTime,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'threed_number';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ThreedNumberData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bet_date')) {
+      context.handle(
+        _betDateMeta,
+        betDate.isAcceptableOrUnknown(data['bet_date']!, _betDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_betDateMeta);
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_numberMeta);
+    }
+    if (data.containsKey('total_bet_amount')) {
+      context.handle(
+        _totalBetAmountMeta,
+        totalBetAmount.isAcceptableOrUnknown(
+          data['total_bet_amount']!,
+          _totalBetAmountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalBetAmountMeta);
+    }
+    if (data.containsKey('permitted_amount')) {
+      context.handle(
+        _permittedAmountMeta,
+        permittedAmount.isAcceptableOrUnknown(
+          data['permitted_amount']!,
+          _permittedAmountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_permittedAmountMeta);
+    }
+    if (data.containsKey('bet_time')) {
+      context.handle(
+        _betTimeMeta,
+        betTime.isAcceptableOrUnknown(data['bet_time']!, _betTimeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_betTimeMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ThreedNumberData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ThreedNumberData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      betDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_date'],
+      )!,
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}number'],
+      )!,
+      totalBetAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}total_bet_amount'],
+      )!,
+      permittedAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}permitted_amount'],
+      )!,
+      status: $ThreedNumberTable.$converterstatus.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}status'],
+        )!,
+      ),
+      betTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_time'],
+      )!,
+    );
+  }
+
+  @override
+  $ThreedNumberTable createAlias(String alias) {
+    return $ThreedNumberTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<BetNumberStatus, int, int> $converterstatus =
+      const EnumIndexConverter<BetNumberStatus>(BetNumberStatus.values);
+}
+
+class ThreedNumberData extends DataClass
+    implements Insertable<ThreedNumberData> {
+  final int id;
+  final String betDate;
+  final String number;
+  final double totalBetAmount;
+  final double permittedAmount;
+  final BetNumberStatus status;
+  final String betTime;
+  const ThreedNumberData({
+    required this.id,
+    required this.betDate,
+    required this.number,
+    required this.totalBetAmount,
+    required this.permittedAmount,
+    required this.status,
+    required this.betTime,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['bet_date'] = Variable<String>(betDate);
+    map['number'] = Variable<String>(number);
+    map['total_bet_amount'] = Variable<double>(totalBetAmount);
+    map['permitted_amount'] = Variable<double>(permittedAmount);
+    {
+      map['status'] = Variable<int>(
+        $ThreedNumberTable.$converterstatus.toSql(status),
+      );
+    }
+    map['bet_time'] = Variable<String>(betTime);
+    return map;
+  }
+
+  ThreedNumberCompanion toCompanion(bool nullToAbsent) {
+    return ThreedNumberCompanion(
+      id: Value(id),
+      betDate: Value(betDate),
+      number: Value(number),
+      totalBetAmount: Value(totalBetAmount),
+      permittedAmount: Value(permittedAmount),
+      status: Value(status),
+      betTime: Value(betTime),
+    );
+  }
+
+  factory ThreedNumberData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ThreedNumberData(
+      id: serializer.fromJson<int>(json['id']),
+      betDate: serializer.fromJson<String>(json['betDate']),
+      number: serializer.fromJson<String>(json['number']),
+      totalBetAmount: serializer.fromJson<double>(json['totalBetAmount']),
+      permittedAmount: serializer.fromJson<double>(json['permittedAmount']),
+      status: $ThreedNumberTable.$converterstatus.fromJson(
+        serializer.fromJson<int>(json['status']),
+      ),
+      betTime: serializer.fromJson<String>(json['betTime']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'betDate': serializer.toJson<String>(betDate),
+      'number': serializer.toJson<String>(number),
+      'totalBetAmount': serializer.toJson<double>(totalBetAmount),
+      'permittedAmount': serializer.toJson<double>(permittedAmount),
+      'status': serializer.toJson<int>(
+        $ThreedNumberTable.$converterstatus.toJson(status),
+      ),
+      'betTime': serializer.toJson<String>(betTime),
+    };
+  }
+
+  ThreedNumberData copyWith({
+    int? id,
+    String? betDate,
+    String? number,
+    double? totalBetAmount,
+    double? permittedAmount,
+    BetNumberStatus? status,
+    String? betTime,
+  }) => ThreedNumberData(
+    id: id ?? this.id,
+    betDate: betDate ?? this.betDate,
+    number: number ?? this.number,
+    totalBetAmount: totalBetAmount ?? this.totalBetAmount,
+    permittedAmount: permittedAmount ?? this.permittedAmount,
+    status: status ?? this.status,
+    betTime: betTime ?? this.betTime,
+  );
+  ThreedNumberData copyWithCompanion(ThreedNumberCompanion data) {
+    return ThreedNumberData(
+      id: data.id.present ? data.id.value : this.id,
+      betDate: data.betDate.present ? data.betDate.value : this.betDate,
+      number: data.number.present ? data.number.value : this.number,
+      totalBetAmount: data.totalBetAmount.present
+          ? data.totalBetAmount.value
+          : this.totalBetAmount,
+      permittedAmount: data.permittedAmount.present
+          ? data.permittedAmount.value
+          : this.permittedAmount,
+      status: data.status.present ? data.status.value : this.status,
+      betTime: data.betTime.present ? data.betTime.value : this.betTime,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ThreedNumberData(')
+          ..write('id: $id, ')
+          ..write('betDate: $betDate, ')
+          ..write('number: $number, ')
+          ..write('totalBetAmount: $totalBetAmount, ')
+          ..write('permittedAmount: $permittedAmount, ')
+          ..write('status: $status, ')
+          ..write('betTime: $betTime')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    betDate,
+    number,
+    totalBetAmount,
+    permittedAmount,
+    status,
+    betTime,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ThreedNumberData &&
+          other.id == this.id &&
+          other.betDate == this.betDate &&
+          other.number == this.number &&
+          other.totalBetAmount == this.totalBetAmount &&
+          other.permittedAmount == this.permittedAmount &&
+          other.status == this.status &&
+          other.betTime == this.betTime);
+}
+
+class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
+  final Value<int> id;
+  final Value<String> betDate;
+  final Value<String> number;
+  final Value<double> totalBetAmount;
+  final Value<double> permittedAmount;
+  final Value<BetNumberStatus> status;
+  final Value<String> betTime;
+  const ThreedNumberCompanion({
+    this.id = const Value.absent(),
+    this.betDate = const Value.absent(),
+    this.number = const Value.absent(),
+    this.totalBetAmount = const Value.absent(),
+    this.permittedAmount = const Value.absent(),
+    this.status = const Value.absent(),
+    this.betTime = const Value.absent(),
+  });
+  ThreedNumberCompanion.insert({
+    this.id = const Value.absent(),
+    required String betDate,
+    required String number,
+    required double totalBetAmount,
+    required double permittedAmount,
+    required BetNumberStatus status,
+    required String betTime,
+  }) : betDate = Value(betDate),
+       number = Value(number),
+       totalBetAmount = Value(totalBetAmount),
+       permittedAmount = Value(permittedAmount),
+       status = Value(status),
+       betTime = Value(betTime);
+  static Insertable<ThreedNumberData> custom({
+    Expression<int>? id,
+    Expression<String>? betDate,
+    Expression<String>? number,
+    Expression<double>? totalBetAmount,
+    Expression<double>? permittedAmount,
+    Expression<int>? status,
+    Expression<String>? betTime,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (betDate != null) 'bet_date': betDate,
+      if (number != null) 'number': number,
+      if (totalBetAmount != null) 'total_bet_amount': totalBetAmount,
+      if (permittedAmount != null) 'permitted_amount': permittedAmount,
+      if (status != null) 'status': status,
+      if (betTime != null) 'bet_time': betTime,
+    });
+  }
+
+  ThreedNumberCompanion copyWith({
+    Value<int>? id,
+    Value<String>? betDate,
+    Value<String>? number,
+    Value<double>? totalBetAmount,
+    Value<double>? permittedAmount,
+    Value<BetNumberStatus>? status,
+    Value<String>? betTime,
+  }) {
+    return ThreedNumberCompanion(
+      id: id ?? this.id,
+      betDate: betDate ?? this.betDate,
+      number: number ?? this.number,
+      totalBetAmount: totalBetAmount ?? this.totalBetAmount,
+      permittedAmount: permittedAmount ?? this.permittedAmount,
+      status: status ?? this.status,
+      betTime: betTime ?? this.betTime,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (betDate.present) {
+      map['bet_date'] = Variable<String>(betDate.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<String>(number.value);
+    }
+    if (totalBetAmount.present) {
+      map['total_bet_amount'] = Variable<double>(totalBetAmount.value);
+    }
+    if (permittedAmount.present) {
+      map['permitted_amount'] = Variable<double>(permittedAmount.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<int>(
+        $ThreedNumberTable.$converterstatus.toSql(status.value),
+      );
+    }
+    if (betTime.present) {
+      map['bet_time'] = Variable<String>(betTime.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ThreedNumberCompanion(')
+          ..write('id: $id, ')
+          ..write('betDate: $betDate, ')
+          ..write('number: $number, ')
+          ..write('totalBetAmount: $totalBetAmount, ')
+          ..write('permittedAmount: $permittedAmount, ')
+          ..write('status: $status, ')
+          ..write('betTime: $betTime')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $UserTable user = $UserTable(this);
   late final $SessionTable session = $SessionTable(this);
   late final $BannerTable banner = $BannerTable(this);
+  late final $ThreedNumberTable threedNumber = $ThreedNumberTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [user, session, banner];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    user,
+    session,
+    banner,
+    threedNumber,
+  ];
 }
 
 typedef $$UserTableCreateCompanionBuilder =
@@ -2775,6 +3253,243 @@ typedef $$BannerTableProcessedTableManager =
       BannerData,
       PrefetchHooks Function()
     >;
+typedef $$ThreedNumberTableCreateCompanionBuilder =
+    ThreedNumberCompanion Function({
+      Value<int> id,
+      required String betDate,
+      required String number,
+      required double totalBetAmount,
+      required double permittedAmount,
+      required BetNumberStatus status,
+      required String betTime,
+    });
+typedef $$ThreedNumberTableUpdateCompanionBuilder =
+    ThreedNumberCompanion Function({
+      Value<int> id,
+      Value<String> betDate,
+      Value<String> number,
+      Value<double> totalBetAmount,
+      Value<double> permittedAmount,
+      Value<BetNumberStatus> status,
+      Value<String> betTime,
+    });
+
+class $$ThreedNumberTableFilterComposer
+    extends Composer<_$AppDatabase, $ThreedNumberTable> {
+  $$ThreedNumberTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get betDate => $composableBuilder(
+    column: $table.betDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get totalBetAmount => $composableBuilder(
+    column: $table.totalBetAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get permittedAmount => $composableBuilder(
+    column: $table.permittedAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<BetNumberStatus, BetNumberStatus, int>
+  get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get betTime => $composableBuilder(
+    column: $table.betTime,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ThreedNumberTableOrderingComposer
+    extends Composer<_$AppDatabase, $ThreedNumberTable> {
+  $$ThreedNumberTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betDate => $composableBuilder(
+    column: $table.betDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get totalBetAmount => $composableBuilder(
+    column: $table.totalBetAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get permittedAmount => $composableBuilder(
+    column: $table.permittedAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betTime => $composableBuilder(
+    column: $table.betTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ThreedNumberTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ThreedNumberTable> {
+  $$ThreedNumberTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get betDate =>
+      $composableBuilder(column: $table.betDate, builder: (column) => column);
+
+  GeneratedColumn<String> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  GeneratedColumn<double> get totalBetAmount => $composableBuilder(
+    column: $table.totalBetAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get permittedAmount => $composableBuilder(
+    column: $table.permittedAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<BetNumberStatus, int> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get betTime =>
+      $composableBuilder(column: $table.betTime, builder: (column) => column);
+}
+
+class $$ThreedNumberTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ThreedNumberTable,
+          ThreedNumberData,
+          $$ThreedNumberTableFilterComposer,
+          $$ThreedNumberTableOrderingComposer,
+          $$ThreedNumberTableAnnotationComposer,
+          $$ThreedNumberTableCreateCompanionBuilder,
+          $$ThreedNumberTableUpdateCompanionBuilder,
+          (
+            ThreedNumberData,
+            BaseReferences<_$AppDatabase, $ThreedNumberTable, ThreedNumberData>,
+          ),
+          ThreedNumberData,
+          PrefetchHooks Function()
+        > {
+  $$ThreedNumberTableTableManager(_$AppDatabase db, $ThreedNumberTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ThreedNumberTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ThreedNumberTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ThreedNumberTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> betDate = const Value.absent(),
+                Value<String> number = const Value.absent(),
+                Value<double> totalBetAmount = const Value.absent(),
+                Value<double> permittedAmount = const Value.absent(),
+                Value<BetNumberStatus> status = const Value.absent(),
+                Value<String> betTime = const Value.absent(),
+              }) => ThreedNumberCompanion(
+                id: id,
+                betDate: betDate,
+                number: number,
+                totalBetAmount: totalBetAmount,
+                permittedAmount: permittedAmount,
+                status: status,
+                betTime: betTime,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String betDate,
+                required String number,
+                required double totalBetAmount,
+                required double permittedAmount,
+                required BetNumberStatus status,
+                required String betTime,
+              }) => ThreedNumberCompanion.insert(
+                id: id,
+                betDate: betDate,
+                number: number,
+                totalBetAmount: totalBetAmount,
+                permittedAmount: permittedAmount,
+                status: status,
+                betTime: betTime,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ThreedNumberTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ThreedNumberTable,
+      ThreedNumberData,
+      $$ThreedNumberTableFilterComposer,
+      $$ThreedNumberTableOrderingComposer,
+      $$ThreedNumberTableAnnotationComposer,
+      $$ThreedNumberTableCreateCompanionBuilder,
+      $$ThreedNumberTableUpdateCompanionBuilder,
+      (
+        ThreedNumberData,
+        BaseReferences<_$AppDatabase, $ThreedNumberTable, ThreedNumberData>,
+      ),
+      ThreedNumberData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2784,4 +3499,6 @@ class $AppDatabaseManager {
       $$SessionTableTableManager(_db, _db.session);
   $$BannerTableTableManager get banner =>
       $$BannerTableTableManager(_db, _db.banner);
+  $$ThreedNumberTableTableManager get threedNumber =>
+      $$ThreedNumberTableTableManager(_db, _db.threedNumber);
 }

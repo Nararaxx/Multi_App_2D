@@ -10,7 +10,7 @@ final threedBetProvider =
 class ThreedBetNotifier extends Notifier<List<BetItemModel>> {
   @override
   List<BetItemModel> build() => [];
-
+  
   void addBet({
     required String number,
     required int amount,
@@ -23,6 +23,38 @@ class ThreedBetNotifier extends Notifier<List<BetItemModel>> {
     final currentList = [...state];
 
     for (var num in numbersToAdd) {
+      bool isExists = currentList.any((item) => item.betNumber == num);
+
+      if (!isExists) {
+        currentList.add(BetItemModel(betNumber: num, betAmount: amount));
+      }
+    }
+
+    state = currentList;
+  }
+
+  void addMultipleBets({
+    required List<String> numbers,
+    required int amount,
+    required bool isR,
+  }) {
+    final currentList = [...state];
+
+    // 1. ပေးလိုက်တဲ့ နံပါတ်အားလုံးထဲက permutation (R) တွေကို စုစည်းမယ်
+    final List<String> allNumbersToAdd = [];
+    for (var num in numbers) {
+      if (isR) {
+        allNumbersToAdd.addAll(BetttingLogic.generatePermutations(num));
+      } else {
+        allNumbersToAdd.add(num);
+      }
+    }
+
+    // 2. Duplicate ဖြစ်နေတာတွေကို ဖယ်ထုတ်မယ် (ဥပမာ '112' ရဲ့ R နဲ့ '121' ရဲ့ R က အတူတူပဲ ထွက်မှာမို့လို့)
+    final uniqueNumbersToAdd = allNumbersToAdd.toSet().toList();
+
+    // 3. လက်ရှိ list ထဲမှာ ရှိပြီးသားလား စစ်ပြီး မရှိတာတွေကိုပဲ ထည့်မယ်
+    for (var num in uniqueNumbersToAdd) {
       bool isExists = currentList.any((item) => item.betNumber == num);
 
       if (!isExists) {

@@ -63,7 +63,7 @@ class _AppTextFieldState extends State<AppTextField> {
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
               borderSide: BorderSide(
-                color: Colors.black.withValues(alpha: 0.05),
+                color: AppColors.primary.withValues(alpha: .2),
               ),
             ),
             focusedBorder: OutlineInputBorder(

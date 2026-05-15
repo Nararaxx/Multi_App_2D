@@ -2,6 +2,7 @@ import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/models/session_model.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
+import 'package:base_2d3d_kit/providers/active_session_provider.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -16,46 +17,6 @@ class SessionCard extends ConsumerWidget {
 
   const SessionCard({super.key, required this.data});
 
-  void _navigateToPlay(BuildContext context) {
-    final String route = (data.betTime != "THREE_D") ? '/play-2d' : '/play-3d';
-    context.push(route);
-  }
-
-  void _handleTap(BuildContext context, WidgetRef ref, bool isOpen) {
-    final authState = ref.read(authProvider);
-
-    if (authState.value?.status != AuthStatus.authenticated) {
-      showDialog(
-        context: context,
-        builder: (context) => ConfirmDialog(
-          title: "req_login_place_bet_title".tr(),
-          message: "req_login_place_bet_des".tr(),
-          confirmText: "con_btn".tr(),
-          cancelText: "can_btn".tr(),
-          confirmColor: AppColors.primary,
-          onConfirm: () => context.go('/login'),
-        ),
-      );
-      return;
-    }
-
-    if (!isOpen) {
-      showDialog(
-        context: context,
-        builder: (context) => ConfirmDialog(
-          title: "for_next_session_warning_title".tr(),
-          message: "for_next_session_warning_des".tr(),
-          confirmText: "con_btn".tr(),
-          cancelText: "can_btn".tr(),
-          confirmColor: AppColors.primary,
-          onConfirm: () => _navigateToPlay(context),
-        ),
-      );
-    } else {
-      _navigateToPlay(context);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = context.locale;
@@ -64,6 +25,58 @@ class SessionCard extends ConsumerWidget {
     final poppins = GoogleFonts.poppins().fontFamily;
 
     final isSkeleton = Skeletonizer.maybeOf(context)?.enabled ?? false;
+
+    void navigateToPlay(BuildContext context) {
+      ref
+          .read(activeSessionProvider.notifier)
+          .updateActiveSession(
+            betDate: data.betDate,
+            nextSessionDate: data.nextSessionDate,
+            status: data.status,
+          );
+      final String route = (data.betTime != "THREE_D")
+          ? '/play-2d'
+          : '/play-3d';
+      context.push(route);
+    }
+
+    void handleTap(BuildContext context, WidgetRef ref, bool isOpen) {
+      final authState = ref.read(authProvider);
+
+      if (authState.value?.status != AuthStatus.authenticated) {
+        showDialog(
+          context: context,
+          builder: (context) => ConfirmDialog(
+            title: "req_login_place_bet_title".tr(),
+            message: "req_login_place_bet_des".tr(),
+            confirmText: "con_btn".tr(),
+            cancelText: "can_btn".tr(),
+            confirmColor: AppColors.primary,
+            onConfirm: () => context.go('/login'),
+          ),
+        );
+        return;
+      }
+
+      if (!isOpen) {
+        showDialog(
+          context: context,
+          builder: (context) => ConfirmDialog(
+            title: "for_next_session_warning_title".tr(),
+            message: "for_next_session_warning_des".tr(),
+            confirmText: "con_btn".tr(),
+            cancelText: "can_btn".tr(),
+            confirmColor: AppColors.primary,
+            onConfirm: () {
+              context.pop();
+              navigateToPlay(context);
+            },
+          ),
+        );
+      } else {
+        navigateToPlay(context);
+      }
+    }
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
@@ -151,7 +164,7 @@ class SessionCard extends ConsumerWidget {
                   width: locale.languageCode == "en" ? 110 : 95,
                   child: AppButton(
                     text: "place_bet".tr(),
-                    onPressed: () => _handleTap(context, ref, isOpen),
+                    onPressed: () => handleTap(context, ref, isOpen),
                   ),
                 ),
               ],

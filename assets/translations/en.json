@@ -150,5 +150,8 @@
   "no_bet_number_title": "No numbers selected",
   "no_bet_number_des": "Please select at least one number to place a bet.",
   "delete_all_bet_title": "Clear all bets?",
-  "delete_all_bet_des": "Are you sure you want to remove all bets from your slip? This action cannot be undone."
+  "delete_all_bet_des": "Are you sure you want to remove all bets from your slip? This action cannot be undone.",
+  "enter_bet_amount": "Please enter your bet amount",
+  "numbers_added": "The numbers have been added to the list.",
+  "lottery_purchase_success": "Lottery ticket purchased successfully."
 }

@@ -106,7 +106,7 @@ class _ProfileUpdateScreenState extends ConsumerState<ProfileUpdateScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(error.toString()),
-              backgroundColor: Colors.redAccent,
+              backgroundColor: AppColors.error,
             ),
           );
         },

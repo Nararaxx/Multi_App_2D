@@ -187,7 +187,7 @@ class _ThreedBettingScreenState extends ConsumerState<ThreedBettingScreen> {
                   width: double.infinity,
                   text: "select_from_list".tr(),
                   variant: AppButtonVariant.outlined,
-                  onPressed: () {},
+                  onPressed: () => context.push("/3d-bet-select-list"),
                 ),
               ],
             ),

@@ -1,5 +1,7 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/widgets/bet_amount_player.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_table.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:base_2d3d_kit/providers/threed_bet_provider.dart';
@@ -7,6 +9,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class ThreedBetUpdate extends ConsumerWidget {
   const ThreedBetUpdate({super.key});
@@ -16,7 +19,38 @@ class ThreedBetUpdate extends ConsumerWidget {
     final betList = ref.watch(threedBetProvider);
     final notifier = ref.read(threedBetProvider.notifier);
 
-    void handleDelete() {
+    // Table rows data ပြင်ဆင်ခြင်း
+    final rows = betList.map((item) {
+      // Amount အတွက် controller သတ်မှတ်ခြင်း
+      final controller = TextEditingController(text: item.betAmount.toString());
+
+      return [
+        item.betNumber,
+        "600",
+        Center(
+          child: InkWell(
+            onTap: () => notifier.removeBet(item.betNumber),
+            child: Icon(
+              PhosphorIcons.trash(),
+              size: 20,
+              color: AppColors.error,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+          child: BetAmountPlayer(
+            controller: controller,
+            onChanged: () {
+              final newAmount = int.tryParse(controller.text) ?? 0;
+              notifier.updateBetAmount(item.betNumber, newAmount);
+            },
+          ),
+        ),
+      ];
+    }).toList();
+
+    void handleDeleteAll() {
       showDialog(
         context: context,
         builder: (context) => ConfirmDialog(
@@ -35,6 +69,7 @@ class ThreedBetUpdate extends ConsumerWidget {
     }
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: MyAppbar(
         title: "edit".tr(),
         actions: [
@@ -46,10 +81,34 @@ class ThreedBetUpdate extends ConsumerWidget {
               foregroundColor: betList.isNotEmpty
                   ? AppColors.error
                   : Colors.black.withValues(alpha: .5),
-              onPressed: betList.isNotEmpty ? handleDelete : null,
+              onPressed: betList.isNotEmpty ? handleDeleteAll : null,
             ),
           ),
-          SizedBox(width: 16),
+          const SizedBox(width: 16),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: betList.isNotEmpty
+                ? SingleChildScrollView(
+                    padding: const EdgeInsets.all(12),
+                    child: AppTable(
+                      // Table headers
+                      headers: ["number", "multiplier", "", "bet_amount"],
+                      rows: rows,
+                      columnFlex: [2, 2, 1, 4],
+                    ),
+                  )
+                : const Center(child: Text("No Data")),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: AppButton(
+              text: "con_btn".tr(),
+              onPressed: () => context.pop(),
+            ),
+          ),
         ],
       ),
     );

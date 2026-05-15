@@ -1,11 +1,14 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/models/session_model.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/announcement_bar.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_table.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/empty_state_widget.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/active_session_provider.dart';
 import 'package:base_2d3d_kit/providers/threed_bet_provider.dart';
+import 'package:base_2d3d_kit/providers/threed_place_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +20,9 @@ class ThreedBetListScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final activeSession = ref.watch(activeSessionProvider);
+    final textTheme = Theme.of(context).textTheme;
+    final placeBetState = ref.watch(placeBetProvider);
     final betList = ref.watch(threedBetProvider);
     final notifier = ref.read(threedBetProvider.notifier);
 
@@ -29,7 +35,7 @@ class ThreedBetListScreen extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             InkWell(
-              onTap: () {},
+              onTap: () => context.push("/3d-bet-list-edit"),
               child: Icon(
                 PhosphorIcons.pen(),
                 size: 18,
@@ -68,6 +74,43 @@ class ThreedBetListScreen extends ConsumerWidget {
       );
     }
 
+    ref.listen<AsyncValue<PlaceBetState>>(placeBetProvider, (previous, next) {
+      next.whenOrNull(
+        data: (data) {
+          if (data.status == PlaceBetStatus.success) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  "lottery_purchase_success".tr(),
+                  style: textTheme.labelSmall?.copyWith(color: Colors.white),
+                ),
+                backgroundColor: AppColors.success,
+              ),
+            );
+            ref.read(placeBetProvider.notifier).resetState();
+            context.pop();
+          }
+        },
+        error: (error, stackTrace) {
+          String errorMessage = error.toString();
+          if (errorMessage.contains('Exception:')) {
+            errorMessage = errorMessage.replaceAll('Exception:', '').trim();
+          }
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                errorMessage,
+                style: textTheme.labelSmall?.copyWith(color: Colors.white),
+              ),
+              backgroundColor: AppColors.error,
+            ),
+          );
+          ref.read(placeBetProvider.notifier).resetState();
+        },
+      );
+    });
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: MyAppbar(
@@ -82,7 +125,9 @@ class ThreedBetListScreen extends ConsumerWidget {
                 AppButton(
                   text: "edit".tr(),
                   width: 80,
-                  onPressed: betList.isNotEmpty ? () => context.push("/3d-bet-list-edit") : null,
+                  onPressed: betList.isNotEmpty
+                      ? () => context.push("/3d-bet-list-edit")
+                      : null,
                 ),
                 SizedBox(width: 8),
                 AppButton(
@@ -125,7 +170,24 @@ class ThreedBetListScreen extends ConsumerWidget {
             ),
 
             const SizedBox(height: 16),
-            AppButton(text: "place_bet".tr(), onPressed: () {}),
+            AppButton(
+              text: "place_bet".tr(),
+              isLoading: placeBetState.isLoading,
+              onPressed: placeBetState.isLoading
+                  ? null
+                  : () {
+                      ref
+                          .read(placeBetProvider.notifier)
+                          .executePlaceBet(
+                            betDate:
+                                (activeSession.status == SessionStatus.open
+                                    ? activeSession.betDate
+                                    : activeSession.nextSessionDate) ??
+                                "",
+                            numberRequests: betList,
+                          );
+                    },
+            ),
             const SizedBox(height: 12),
             AppButton(
               text: "add_more_entries".tr(),

@@ -14,6 +14,13 @@ class BetItemModel {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'betNumber': betNumber,
+      'betAmount': betAmount,
+    };
+  }
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
