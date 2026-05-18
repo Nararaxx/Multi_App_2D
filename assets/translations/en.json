@@ -137,7 +137,7 @@
   "input_number": "Enter number",
   "three_digits_required": "Must be 3 digits",
   "tap_to_rumble": "Tap to Rumble",
-  "fill_slots": "Fill slots",
+  "fill_slots": "Fill Bet",
   "select_from_list": "Select from list",
   "select_list": "Select list",
   "selected_numbers": "Selected Numbers",
@@ -156,5 +156,7 @@
   "numbers_added": "The numbers have been added to the list.",
   "lottery_purchase_success": "Lottery ticket purchased successfully.",
   "go_back_home": "Go back home",
-  "quick_select": "Quick Select"
+  "quick_select": "Quick Select",
+  "please_select_numbers_first": "Please select numbers first",
+  "invalid_bet_amount": "The bet amount is incorrect. Please check and try again."
 }

@@ -1,4 +1,4 @@
-import 'package:base_2d3d_kit/core/constants.dart';
+import 'package:base_2d3d_kit/core/constants/constants.dart';
 import 'package:base_2d3d_kit/core/storage/local_storage.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:dio/dio.dart';

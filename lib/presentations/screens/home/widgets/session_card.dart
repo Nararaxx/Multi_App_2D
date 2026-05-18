@@ -31,6 +31,7 @@ class SessionCard extends ConsumerWidget {
           .read(activeSessionProvider.notifier)
           .updateActiveSession(
             betDate: data.betDate,
+            betTime: data.betTime,
             nextSessionDate: data.nextSessionDate,
             status: data.status,
           );

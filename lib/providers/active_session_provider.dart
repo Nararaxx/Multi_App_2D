@@ -3,6 +3,7 @@ import 'package:base_2d3d_kit/models/session_model.dart';
 
 class ActiveSessionState {
   final String? betDate;
+  final String? betTime;
   final String? nextSessionDate;
   final SessionStatus? status;
 
@@ -10,12 +11,14 @@ class ActiveSessionState {
     this.betDate,
     this.nextSessionDate,
     this.status,
+    this.betTime,
   });
 
   ActiveSessionState.initial()
-      : betDate = null,
-        nextSessionDate = null,
-        status = null;
+    : betDate = null,
+      nextSessionDate = null,
+      status = null,
+      betTime = null;
 }
 
 class ActiveSessionNotifier extends Notifier<ActiveSessionState> {
@@ -26,11 +29,13 @@ class ActiveSessionNotifier extends Notifier<ActiveSessionState> {
 
   void updateActiveSession({
     required String? betDate,
+    required String? betTime,
     required String? nextSessionDate,
     required SessionStatus? status,
   }) {
     state = ActiveSessionState(
       betDate: betDate,
+      betTime: betTime,
       nextSessionDate: nextSessionDate,
       status: status,
     );
@@ -45,5 +50,5 @@ class ActiveSessionNotifier extends Notifier<ActiveSessionState> {
 // Global Provider
 final activeSessionProvider =
     NotifierProvider<ActiveSessionNotifier, ActiveSessionState>(() {
-  return ActiveSessionNotifier();
-});
+      return ActiveSessionNotifier();
+    });

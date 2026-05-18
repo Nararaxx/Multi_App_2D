@@ -1,32 +1,62 @@
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/utils/twod_quick_data_helper.dart';
 import 'package:base_2d3d_kit/presentations/screens/betting/widgets/twod_quick_section_card.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_text_field.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/twod/twod_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class TwodQuickSelectScreen extends StatefulWidget {
+class TwodQuickSelectScreen extends ConsumerStatefulWidget {
   const TwodQuickSelectScreen({super.key});
 
   @override
-  State<TwodQuickSelectScreen> createState() => _TwodQuickSelectScreenState();
+  ConsumerState<TwodQuickSelectScreen> createState() =>
+      _TwodQuickSelectScreenState();
 }
 
-class _TwodQuickSelectScreenState extends State<TwodQuickSelectScreen> {
-  String? selectedBrake;
-  String? selectedSpecial;
-  String? selectedPatThee;
-  String? selectedHteik;
-  String? selectedNaut;
-  
+class _TwodQuickSelectScreenState extends ConsumerState<TwodQuickSelectScreen> {
+  List<String> selectedBrakes = [];
+  List<String> selectedSpecials = [];
+  List<String> selectedPatThees = [];
+  List<String> selectedHteiks = [];
+  List<String> selectedNauts = [];
+
   final TextEditingController _amountController = TextEditingController();
 
-  final List<String> brakes = ['၀ ဘရိတ်', '၁ ဘရိတ်', '၂ ဘရိတ်', '၃ ဘရိတ်', '၄ ဘရိတ်', '၅ ဘရိတ်', '၆ ဘရိတ်', '၇ ဘရိတ်', '၈ ဘရိတ်', '၉ ဘရိတ်'];
-  final List<String> specials = ['ပါဝါ', 'နက္ခတ်', 'ညီအစ်ကို', 'အပူး', 'မူးး', 'စုံစုံ', 'စုံမ', 'မစုံ', 'စုံစုံ', 'မမ'];
-  final List<String> patThees = ['၀ ပတ်', '၁ ပတ်', '၂ ပတ်', '၃ ပတ်', '၄ ပတ်', '၅ ပတ်', '၆ ပတ်', '၇ ပတ်', '၈ ပတ်', '၉ ပတ်'];
-  final List<String> hteiks = ['၀ ထိပ်', '၁ ထိပ်', '၂ ထိပ်', '၃ ထိပ်', '၄ ထိပ်', '၅ ထိပ်', '၆ ထိပ်', '၇ ထိပ်', '၈ ထိပ်', '၉ ထိပ်'];
-  final List<String> nauts = ['၀ နောက်', '၁ နောက်', '၂ နောက်', '၃ နောက်', '၄ နောက်', '၅ နောက်', '၆ နောက်', '၇ နောက်', '၈ နောက်', '၉ နောက်'];
+  final List<String> brakes = TwodQuickDataHelper.brakes;
+  final List<String> specials = TwodQuickDataHelper.specials;
+  final List<String> patThees = TwodQuickDataHelper.patThees;
+  final List<String> hteiks = TwodQuickDataHelper.hteiks;
+  final List<String> nauts = TwodQuickDataHelper.nauts;
 
-  final List<String> selectedNumbers = ['02', '12', '32', '52', '62', '72', '82', '92', '30', '31', '33', '34', '35', '36', '37', '38', '39'];
+  List<String> selectedNumbers = [];
+
+  void _updateSelectedNumbers() {
+    setState(() {
+      selectedNumbers = TwodQuickDataHelper.generateNumbers(
+        selectedBrakes: selectedBrakes,
+        selectedSpecials: selectedSpecials,
+        selectedPatThees: selectedPatThees,
+        selectedHteiks: selectedHteiks,
+        selectedNauts: selectedNauts,
+      );
+    });
+  }
+
+  void _toggleSelection(List<String> list, String value) {
+    setState(() {
+      if (list.contains(value)) {
+        list.remove(value);
+      } else {
+        list.add(value);
+      }
+    });
+    _updateSelectedNumbers();
+  }
 
   @override
   void dispose() {
@@ -36,23 +66,78 @@ class _TwodQuickSelectScreenState extends State<TwodQuickSelectScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const Color primaryBlue = Color(0xFF19548E);
-    const Color buttonBlue = Color(0xFF0F2C9B);
+    final textTheme = Theme.of(context).textTheme;
+
+    void submitBets() {
+      final amountText = _amountController.text.trim();
+
+      // ၁။ ဂဏန်း ရွေးထားခြင်း ရှိမရှိ စစ်ဆေးခြင်း
+      if (selectedNumbers.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: AppColors.error,
+            content: Text(
+              'please_select_numbers_first'.tr(),
+              style: textTheme.bodySmall?.copyWith(color: Colors.white),
+            ),
+          ),
+        );
+        return;
+      }
+
+      // ၂။ Bet Amount ထည့်ထားခြင်း ရှိမရှိ စစ်ဆေးခြင်း
+      if (amountText.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: AppColors.error,
+            content: Text(
+              'enter_bet_amount'.tr(),
+              style: textTheme.bodySmall?.copyWith(color: Colors.white),
+            ),
+          ),
+        );
+        return;
+      }
+
+      final amount = int.tryParse(amountText);
+      if (amount == null || amount <= 0) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: AppColors.error,
+            content: Text(
+              'invalid_bet_amount'.tr(),
+              style: textTheme.bodySmall?.copyWith(color: Colors.white),
+            ),
+          ),
+        );
+        return;
+      }
+
+      ref
+          .read(twodBetProvider.notifier)
+          .addMultipleBets(
+            numbers: selectedNumbers,
+            amount: amount,
+            isR: false,
+          );
+
+      context.pop();
+    }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F7FA),
+      backgroundColor: AppColors.background,
       appBar: MyAppbar(
         title: "2D ${"quick_select".tr()}",
         onBackPress: () => context.pop(),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(12),
         child: Container(
-          padding: const EdgeInsets.all(12.0),
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.cardBg,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.blue.shade100, width: 1.5),
+            border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -61,134 +146,123 @@ class _TwodQuickSelectScreenState extends State<TwodQuickSelectScreen> {
               TwodQuickSectionCard(
                 title: "ဘရိတ်",
                 items: brakes,
-                selectedItem: selectedBrake,
-                onSelected: (val) => setState(() => selectedBrake = (selectedBrake == val) ? null : val),
+                selectedItems: selectedBrakes,
+                onSelected: (val) => _toggleSelection(selectedBrakes, val),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
               // ၂။ အထူး Section
               TwodQuickSectionCard(
                 title: "အထူး",
                 items: specials,
-                selectedItem: selectedSpecial,
-                onSelected: (val) => setState(() => selectedSpecial = (selectedSpecial == val) ? null : val),
+                selectedItems: selectedSpecials,
+                onSelected: (val) => _toggleSelection(selectedSpecials, val),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
               // ၃။ ပတ်သီး Section
               TwodQuickSectionCard(
                 title: "ပတ်သီး",
                 items: patThees,
-                selectedItem: selectedPatThee,
-                onSelected: (val) => setState(() => selectedPatThee = (selectedPatThee == val) ? null : val),
+                selectedItems: selectedPatThees,
+                onSelected: (val) => _toggleSelection(selectedPatThees, val),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
               // ၄။ ထိပ် Section
               TwodQuickSectionCard(
                 title: "ထိပ်",
                 items: hteiks,
-                selectedItem: selectedHteik,
-                onSelected: (val) => setState(() => selectedHteik = (selectedHteik == val) ? null : val),
+                selectedItems: selectedHteiks,
+                onSelected: (val) => _toggleSelection(selectedHteiks, val),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
               // ၅။ နောက် Section
               TwodQuickSectionCard(
                 title: "နောက်",
                 items: nauts,
-                selectedItem: selectedNaut,
-                onSelected: (val) => setState(() => selectedNaut = (selectedNaut == val) ? null : val),
+                selectedItems: selectedNauts,
+                onSelected: (val) => _toggleSelection(selectedNauts, val),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
 
               // ၆။ ရွေးချယ်ထားသော ဂဏန်းများ ပြသရန်နေရာ
               if (selectedNumbers.isNotEmpty) ...[
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-                  decoration: const BoxDecoration(
-                    color: primaryBlue,
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
-                  ),
-                  child: Text(
-                    "ရွေးချယ်ထားသော ဂဏန်းများ (${selectedNumbers.length})",
-                    style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    border: Border.all(color: primaryBlue),
-                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8)),
+                    color: AppColors.cardBg,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: AppColors.primary.withValues(alpha: 0.2),
+                    ),
                   ),
-                  child: Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: selectedNumbers.map((num) {
-                      return Container(
-                        width: 42,
-                        height: 32,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.blue.shade200),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          num,
-                          style: TextStyle(color: Colors.blue.shade900, fontSize: 13, fontWeight: FontWeight.w500),
-                        ),
-                      );
-                    }).toList(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppButton(
+                        text:
+                            "ရွေးချယ်ထားသော ဂဏန်းများ (${selectedNumbers.length})",
+                        borderRadius: 8,
+                        backgroundColor: AppColors.hightlight,
+                        onPressed: () {},
+                      ),
+                      const SizedBox(height: 8),
+
+                      GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 6,
+                              crossAxisSpacing: 6,
+                              mainAxisSpacing: 6,
+                              childAspectRatio: 45 / 25,
+                            ),
+                        itemCount: selectedNumbers.length,
+                        itemBuilder: (context, index) {
+                          final number = selectedNumbers[index];
+                          return Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AppColors.primary.withValues(alpha: .2),
+                              ),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                            child: Text(number, style: textTheme.bodySmall),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 12),
               ],
 
-              // ၇။ ထိုးမည့်ပမာဏ ရိုက်ထည့်ရန် နေရာ
-              const Text(
-                "ထိုးမည့်ပမာဏ",
-                style: TextStyle(color: primaryBlue, fontWeight: FontWeight.bold, fontSize: 14),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _amountController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  hintText: "ထိုးမည့် ပမာဏ",
-                  hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 13),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: primaryBlue),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.cardBg,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.2),
                   ),
                 ),
-              ),
-              const SizedBox(height: 20),
-
-              // ၈။ ရွေးကွက်ထည့်မည် ခလုတ်
-              ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: buttonBlue,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(25),
-                  ),
-                ),
-                child: const Text(
-                  "ရွေးကွက်ထည့်မည်",
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                child: Column(
+                  children: [
+                    AppTextField(
+                      label: "bet_amount".tr(),
+                      hint: "1000",
+                      controller: _amountController,
+                    ),
+                    const SizedBox(height: 12),
+                    AppButton(
+                      text: "fill_slots".tr(),
+                      onPressed: selectedNumbers.isEmpty ? null : submitBets,
+                    ),
+                  ],
                 ),
               ),
             ],

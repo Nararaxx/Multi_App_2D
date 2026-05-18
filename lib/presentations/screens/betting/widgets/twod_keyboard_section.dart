@@ -1,6 +1,9 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/models/session_model.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/providers/active_session_provider.dart';
 import 'package:base_2d3d_kit/providers/twod/twod_bet_provider.dart';
+import 'package:base_2d3d_kit/providers/twod/twod_place_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,7 +15,8 @@ class TwodKeyboardSection extends ConsumerStatefulWidget {
   const TwodKeyboardSection({super.key});
 
   @override
-  ConsumerState<TwodKeyboardSection> createState() => _TwodKeyboardSectionState();
+  ConsumerState<TwodKeyboardSection> createState() =>
+      _TwodKeyboardSectionState();
 }
 
 class _TwodKeyboardSectionState extends ConsumerState<TwodKeyboardSection> {
@@ -54,7 +58,7 @@ class _TwodKeyboardSectionState extends ConsumerState<TwodKeyboardSection> {
     final controller = _currentFocus == _numberFocus
         ? _numberController
         : _amountController;
-    
+
     final currentText = controller.text;
 
     if (_currentFocus == _amountFocus) {
@@ -107,9 +111,15 @@ class _TwodKeyboardSectionState extends ConsumerState<TwodKeyboardSection> {
     if (controller.text.isNotEmpty) {
       setState(() {
         if (controller.text.endsWith('//')) {
-          controller.text = controller.text.substring(0, controller.text.length - 2);
+          controller.text = controller.text.substring(
+            0,
+            controller.text.length - 2,
+          );
         } else {
-          controller.text = controller.text.substring(0, controller.text.length - 1);
+          controller.text = controller.text.substring(
+            0,
+            controller.text.length - 1,
+          );
         }
       });
     }
@@ -130,22 +140,20 @@ class _TwodKeyboardSectionState extends ConsumerState<TwodKeyboardSection> {
       final rawNumbers = numberText.substring(0, numberText.length - 2);
       final generated = BetttingLogic.generateKhwayNumbers(rawNumbers);
       notifier.addMultipleBets(numbers: generated, amount: amount, isR: false);
-      
     } else if (numberText.endsWith('/')) {
       final rawNumbers = numberText.substring(0, numberText.length - 1);
-      final generated = BetttingLogic.generateKhwayNumbersWithoutPairs(rawNumbers);
+      final generated = BetttingLogic.generateKhwayNumbersWithoutPairs(
+        rawNumbers,
+      );
       notifier.addMultipleBets(numbers: generated, amount: amount, isR: false);
-
     } else if (numberText.endsWith('*')) {
       final rawNumbers = numberText.substring(0, numberText.length - 1);
       final generated = BetttingLogic.generateHteikNumbers(rawNumbers);
       notifier.addMultipleBets(numbers: generated, amount: amount, isR: false);
-
     } else if (numberText.endsWith('R')) {
       final rawNumbers = numberText.substring(0, numberText.length - 1);
       final generated = BetttingLogic.generate2DPermutations(rawNumbers);
       notifier.addMultipleBets(numbers: generated, amount: amount, isR: true);
-
     } else {
       if (numberText.length != 2) return;
       notifier.addBet(number: numberText, amount: amount, isR: false);
@@ -161,6 +169,8 @@ class _TwodKeyboardSectionState extends ConsumerState<TwodKeyboardSection> {
 
   @override
   Widget build(BuildContext context) {
+    final activeSession = ref.watch(activeSessionProvider);
+    final placeBetState = ref.watch(twodPlaceBetProvider);
     final betList = ref.watch(twodBetProvider);
     final textTheme = Theme.of(context).textTheme;
 
@@ -323,10 +333,24 @@ class _TwodKeyboardSectionState extends ConsumerState<TwodKeyboardSection> {
                 child: AppButton(
                   text: "ထိုးမည်",
                   borderRadius: 30,
-                  onPressed: betList.isEmpty ? null : () {},
+                  onPressed: (placeBetState.isLoading || betList.isEmpty)
+                      ? null
+                      : () {
+                          ref
+                              .read(twodPlaceBetProvider.notifier)
+                              .executePlaceBet(
+                                betDate:
+                                    (activeSession.status == SessionStatus.open
+                                        ? activeSession.betDate
+                                        : activeSession.nextSessionDate) ??
+                                    "",
+                                betTime: activeSession.betTime ?? "",
+                                numberRequests: betList,
+                              );
+                        },
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               InkWell(
                 onTap: () {
                   setState(() {

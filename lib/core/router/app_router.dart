@@ -8,6 +8,7 @@ import 'package:base_2d3d_kit/presentations/screens/betting/threedScreens/threed
 import 'package:base_2d3d_kit/presentations/screens/betting/twodScreens/twod_bet_update.dart';
 import 'package:base_2d3d_kit/presentations/screens/betting/twodScreens/twod_betting_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/betting/twodScreens/twod_quick_select_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/twodScreens/twod_success_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/calendar/calendar_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/general/web_view_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/history_screen.dart';
@@ -84,6 +85,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/2d-bet-list-edit',
         builder: (context, state) => const TwodBetUpdate(),
+      ),
+      GoRoute(
+        path: '/2d-success',
+        builder: (context, state) => const TwodSuccessScreen(),
       ),
       GoRoute(
         path: '/play-3d',

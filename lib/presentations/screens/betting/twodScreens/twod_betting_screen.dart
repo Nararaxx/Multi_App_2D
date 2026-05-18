@@ -6,12 +6,12 @@ import 'package:base_2d3d_kit/presentations/widgets/common/app_table.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/empty_state_widget.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/twod/twod_place_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:base_2d3d_kit/providers/twod/twod_bet_provider.dart';
-import 'package:base_2d3d_kit/providers/threed/threed_place_bet_provider.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class TwodBettingScreen extends ConsumerStatefulWidget {
@@ -33,7 +33,7 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
         confirmColor: AppColors.primary,
         onConfirm: () {
           ref.read(twodBetProvider.notifier).clearAll();
-          ref.read(placeBetProvider.notifier).resetState();
+          ref.read(twodPlaceBetProvider.notifier).resetState();
           context.pop();
           context.pop();
         },
@@ -41,28 +41,58 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
     );
   }
 
-   void handleDelete() {
-      showDialog(
-        context: context,
-        builder: (context) => ConfirmDialog(
-          title: "delete_all_bet_title".tr(),
-          message: "delete_all_bet_des".tr(),
-          confirmText: "con_btn".tr(),
-          cancelText: "can_btn".tr(),
-          confirmColor: AppColors.error,
-          onConfirm: () {
-            ref.read(twodBetProvider.notifier).clearAll();
-            context.pop();
-          },
-        ),
-      );
-    }
+  void handleDelete() {
+    showDialog(
+      context: context,
+      builder: (context) => ConfirmDialog(
+        title: "delete_all_bet_title".tr(),
+        message: "delete_all_bet_des".tr(),
+        confirmText: "con_btn".tr(),
+        cancelText: "can_btn".tr(),
+        confirmColor: AppColors.error,
+        onConfirm: () {
+          ref.read(twodBetProvider.notifier).clearAll();
+          context.pop();
+        },
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final betList = ref.watch(twodBetProvider);
     final totalAmount = ref.watch(twodBetProvider.notifier).totalAmount;
+
+    ref.listen<AsyncValue<TwodPlaceBetState>>(twodPlaceBetProvider, (
+      previous,
+      next,
+    ) {
+      next.whenOrNull(
+        data: (data) {
+          if (data.status == TwodPlaceBetStatus.success) {
+            context.go("/2d-success");
+          }
+        },
+        error: (error, stackTrace) {
+          String errorMessage = error.toString();
+          if (errorMessage.contains('Exception:')) {
+            errorMessage = errorMessage.replaceAll('Exception:', '').trim();
+          }
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                errorMessage,
+                style: textTheme.labelSmall?.copyWith(color: Colors.white),
+              ),
+              backgroundColor: AppColors.error,
+            ),
+          );
+          ref.read(twodPlaceBetProvider.notifier).resetState();
+        },
+      );
+    });
 
     return PopScope(
       canPop: false,
@@ -83,7 +113,9 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
                   AppButton(
                     text: "edit".tr(),
                     width: 80,
-                    onPressed: betList.isEmpty ? null : ()=> context.push("/2d-bet-list-edit"),
+                    onPressed: betList.isEmpty
+                        ? null
+                        : () => context.push("/2d-bet-list-edit"),
                   ),
                   const SizedBox(width: 8),
                   AppButton(
@@ -157,7 +189,8 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   InkWell(
-                                    onTap: () => context.push("/2d-bet-list-edit"),
+                                    onTap: () =>
+                                        context.push("/2d-bet-list-edit"),
                                     child: Icon(
                                       PhosphorIcons.pen(),
                                       size: 18,
@@ -182,7 +215,7 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
                             ];
                           }).toList(),
                         ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
 
                   const TwodKeyboardSection(),
                 ],
