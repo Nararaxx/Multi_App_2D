@@ -15,6 +15,7 @@ class BettingActionSection extends ConsumerWidget {
   final VoidCallback onBetAmountChanged;
   final bool isRSelected;
   final VoidCallback onRToggled;
+  final String? multiplier;
 
   const BettingActionSection({
     super.key,
@@ -27,6 +28,7 @@ class BettingActionSection extends ConsumerWidget {
     required this.onBetAmountChanged,
     required this.isRSelected,
     required this.onRToggled,
+    this.multiplier = "600"
   });
 
   @override
@@ -44,20 +46,27 @@ class BettingActionSection extends ConsumerWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  const Icon(
-                    Icons.add_circle,
-                    color: AppColors.primary,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    "${"balance".tr()} : $balance ${"kyat".tr()}",
-                    style: textTheme.bodySmall,
-                  ),
-                ],
+              Expanded(
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.add_circle,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        "${"balance".tr()} : $balance ${"kyat".tr()}",
+                        style: textTheme.bodySmall,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(width: 12),
               GestureDetector(
                 onTap: onRToggled,
                 child: Row(
@@ -65,26 +74,35 @@ class BettingActionSection extends ConsumerWidget {
                   children: [
                     Container(
                       margin: const EdgeInsets.only(right: 4),
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
-                        color: isRSelected ? AppColors.primary : Colors.transparent,
+                        color: isRSelected
+                            ? AppColors.primary
+                            : Colors.transparent,
                         border: Border.all(
                           color: AppColors.primary.withValues(alpha: 0.2),
                         ),
-                        borderRadius: const BorderRadius.all(Radius.circular(4)),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(4),
+                        ),
                       ),
                       child: Center(
                         child: Text(
-                          "R", 
+                          "R",
                           style: textTheme.labelSmall?.copyWith(
-                            color: isRSelected ? Colors.white : AppColors.primary,
+                            color: isRSelected
+                                ? Colors.white
+                                : AppColors.primary,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                     ),
                     Text(
-                      "${"multiplier".tr()} * 600", 
+                      "${"multiplier".tr()} * $multiplier",
                       style: textTheme.labelSmall,
                     ),
                   ],
@@ -110,10 +128,13 @@ class BettingActionSection extends ConsumerWidget {
 
           Row(
             children: [
-              Text("${"number".tr()} : ", style: TextStyle(fontSize: 13)),
+              Text("${"number".tr()} : ", style: const TextStyle(fontSize: 13)),
               Expanded(child: _buildValueBox(totalCount)),
               const SizedBox(width: 12),
-              Text("${"total_amount".tr()} : ", style: TextStyle(fontSize: 13)),
+              Text(
+                "${"total_amount".tr()} : ",
+                style: const TextStyle(fontSize: 13),
+              ),
               Expanded(child: _buildValueBox(totalAmount)),
             ],
           ),
@@ -129,12 +150,12 @@ class BettingActionSection extends ConsumerWidget {
     return Container(
       height: 34,
       decoration: BoxDecoration(
-        color: Colors.grey.withValues(alpha: 0.05),
-        border: Border.all(color: Colors.grey.shade300),
+        color: AppColors.cardBg,
+        border: Border.all(color: AppColors.primary.withValues(alpha: .2)),
         borderRadius: BorderRadius.circular(8),
       ),
       alignment: Alignment.center,
-      child: Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
+      child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
   }
 }

@@ -139,6 +139,7 @@
   "tap_to_rumble": "Tap to Rumble",
   "fill_slots": "Fill slots",
   "select_from_list": "Select from list",
+  "select_list": "Select list",
   "selected_numbers": "Selected Numbers",
   "number": "Number",
   "multiplier": "Multiplier",
@@ -153,5 +154,7 @@
   "delete_all_bet_des": "Are you sure you want to remove all bets from your slip? This action cannot be undone.",
   "enter_bet_amount": "Please enter your bet amount",
   "numbers_added": "The numbers have been added to the list.",
-  "lottery_purchase_success": "Lottery ticket purchased successfully."
+  "lottery_purchase_success": "Lottery ticket purchased successfully.",
+  "go_back_home": "Go back home",
+  "quick_select": "Quick Select"
 }

@@ -1,13 +1,27 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/screens/betting/widgets/twod_keyboard_section.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/announcement_bar.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_table.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
+import 'package:base_2d3d_kit/presentations/widgets/empty_state_widget.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:base_2d3d_kit/providers/twod/twod_bet_provider.dart';
+import 'package:base_2d3d_kit/providers/threed/threed_place_bet_provider.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-class TwodBettingScreen extends StatelessWidget {
+class TwodBettingScreen extends ConsumerStatefulWidget {
   const TwodBettingScreen({super.key});
 
+  @override
+  ConsumerState<TwodBettingScreen> createState() => _TwodBettingScreenState();
+}
+
+class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
   void _showExitConfirmation(BuildContext context) {
     showDialog(
       context: context,
@@ -18,6 +32,8 @@ class TwodBettingScreen extends StatelessWidget {
         cancelText: "can_btn".tr(),
         confirmColor: AppColors.primary,
         onConfirm: () {
+          ref.read(twodBetProvider.notifier).clearAll();
+          ref.read(placeBetProvider.notifier).resetState();
           context.pop();
           context.pop();
         },
@@ -25,14 +41,156 @@ class TwodBettingScreen extends StatelessWidget {
     );
   }
 
+   void handleDelete() {
+      showDialog(
+        context: context,
+        builder: (context) => ConfirmDialog(
+          title: "delete_all_bet_title".tr(),
+          message: "delete_all_bet_des".tr(),
+          confirmText: "con_btn".tr(),
+          cancelText: "can_btn".tr(),
+          confirmColor: AppColors.error,
+          onConfirm: () {
+            ref.read(twodBetProvider.notifier).clearAll();
+            context.pop();
+          },
+        ),
+      );
+    }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: MyAppbar(
-        title: "play_2d".tr(),
-        onBackPress: () => _showExitConfirmation(context),
+    final textTheme = Theme.of(context).textTheme;
+    final betList = ref.watch(twodBetProvider);
+    final totalAmount = ref.watch(twodBetProvider.notifier).totalAmount;
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        _showExitConfirmation(context);
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: MyAppbar(
+          title: "play_2d".tr(),
+          onBackPress: () => _showExitConfirmation(context),
+          actions: [
+            SizedBox(
+              height: 32,
+              child: Row(
+                children: [
+                  AppButton(
+                    text: "edit".tr(),
+                    width: 80,
+                    onPressed: betList.isEmpty ? null : ()=> context.push("/2d-bet-list-edit"),
+                  ),
+                  const SizedBox(width: 8),
+                  AppButton(
+                    text: "delete".tr(),
+                    variant: AppButtonVariant.outlined,
+                    onPressed: betList.isNotEmpty ? handleDelete : null,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+          ],
+        ),
+        body: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.cardBg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: AppColors.primary.withValues(alpha: 0.2),
+              ),
+            ),
+            padding: const EdgeInsets.all(12),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "${"date".tr()}   : 1 May 2026",
+                        style: textTheme.bodySmall,
+                      ),
+                      Text(
+                        "${"close_time".tr()}   : 2:30 PM",
+                        style: textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+
+                  AnnouncementBar(
+                    message: "total_amount".tr(),
+                    trailingText: "$totalAmount ${"kyat".tr()}",
+                  ),
+                  const SizedBox(height: 12),
+                  betList.isEmpty
+                      ? EmptyStateWidget(
+                          icon: PhosphorIcons.warning(),
+                          title: "no_bet_number_title".tr(),
+                          description: "no_bet_number_des".tr(),
+                        )
+                      : AppTable(
+                          headers: const [
+                            "number",
+                            "multiplier",
+                            "bet_amount",
+                            "",
+                          ],
+                          columnFlex: const [2, 2, 2, 2],
+                          rows: betList.map((item) {
+                            return [
+                              item.betNumber,
+                              "85",
+                              item.betAmount.toString(),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  InkWell(
+                                    onTap: () => context.push("/2d-bet-list-edit"),
+                                    child: Icon(
+                                      PhosphorIcons.pen(),
+                                      size: 18,
+                                      color: Colors.black.withValues(alpha: .5),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  InkWell(
+                                    onTap: () {
+                                      ref
+                                          .read(twodBetProvider.notifier)
+                                          .removeBet(item.betNumber);
+                                    },
+                                    child: Icon(
+                                      PhosphorIcons.trash(),
+                                      size: 18,
+                                      color: AppColors.error,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ];
+                          }).toList(),
+                        ),
+                  const SizedBox(height: 16),
+
+                  const TwodKeyboardSection(),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
-      body: const Center(child: Text("2D Betting Content Here")),
     );
   }
 }

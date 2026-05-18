@@ -78,17 +78,7 @@ class ThreedBetListScreen extends ConsumerWidget {
       next.whenOrNull(
         data: (data) {
           if (data.status == PlaceBetStatus.success) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  "lottery_purchase_success".tr(),
-                  style: textTheme.labelSmall?.copyWith(color: Colors.white),
-                ),
-                backgroundColor: AppColors.success,
-              ),
-            );
-            ref.read(placeBetProvider.notifier).resetState();
-            context.pop();
+            context.go("/3d-success");
           }
         },
         error: (error, stackTrace) {
