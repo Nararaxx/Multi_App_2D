@@ -1,8 +1,10 @@
 import 'dart:io';
 import 'package:base_2d3d_kit/data/local/tables/app_config.dart';
-import 'package:base_2d3d_kit/data/local/tables/banner.dart';
+import 'package:base_2d3d_kit/data/local/tables/banners.dart';
 import 'package:base_2d3d_kit/data/local/tables/session.dart';
 import 'package:base_2d3d_kit/data/local/tables/threed_number.dart';
+import 'package:base_2d3d_kit/data/local/tables/threed_orders.dart';
+import 'package:base_2d3d_kit/data/local/tables/twod_orders.dart';
 import 'package:base_2d3d_kit/data/local/tables/user.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -11,7 +13,19 @@ import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [User, Session, Banner, ThreedNumber, AppConfig])
+@DriftDatabase(
+  tables: [
+    User,
+    Session,
+    Banners,
+    ThreedNumbers,
+    AppConfig,
+    ThreedOrders,
+    ThreedOrderedBetItems,
+    TwodOrders,
+    TwodOrderedBetItems,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
@@ -23,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
     return MigrationStrategy(
       onCreate: (Migrator m) async {
         await m.createAll();
-      }
+      },
     );
   }
 }

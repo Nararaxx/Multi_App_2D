@@ -60,14 +60,14 @@ class ThreedNumberRepository {
   }) async {
     await _db.transaction(() async {
       if (page == 0) {
-        await _db.delete(_db.threedNumber).go();
+        await _db.delete(_db.threedNumbers).go();
       }
 
       await _db.batch((batch) {
         for (var model in items) {
           batch.insert(
-            _db.threedNumber,
-            ThreedNumberCompanion.insert(
+            _db.threedNumbers,
+            ThreedNumbersCompanion.insert(
               id: Value(model.id),
               betDate: model.betDate,
               number: model.number,
@@ -87,7 +87,7 @@ class ThreedNumberRepository {
     required int page,
     required int size,
   }) async {
-    final query = _db.select(_db.threedNumber)
+    final query = _db.select(_db.threedNumbers)
       ..limit(size, offset: page * size);
 
     final localData = await query.get();

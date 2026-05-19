@@ -26,14 +26,14 @@ class BannerRepository {
 
   Future<void> _syncLocalDatabase(BannerModel model) async {
     await _db.transaction(() async {
-      await _db.delete(_db.banner).go();
+      await _db.delete(_db.banners).go();
 
       // ၂။ Batch အသုံးပြုပြီး အသစ်တွေကို တစ်ပြိုင်တည်း ထည့်မယ်
       await _db.batch((batch) {
         for (var item in model.banners) {
           batch.insert(
-            _db.banner,
-            BannerCompanion.insert(
+            _db.banners,
+            BannersCompanion.insert(
               imgUrl: item.imgUrl,
               link: item.link,
               // common content ကို row တိုင်းမှာ သိမ်းထားလိုက်ပါတယ်
@@ -46,7 +46,7 @@ class BannerRepository {
   }
 
   Future<BannerModel> _fetchFromLocal() async {
-    final localData = await _db.select(_db.banner).get();
+    final localData = await _db.select(_db.banners).get();
 
     if (localData.isEmpty) {
       return BannerModel(content: "", banners: []);

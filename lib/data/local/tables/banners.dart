@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 
-class Banner extends Table {
+class Banners extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get imgUrl => text()();
   TextColumn get link => text()();

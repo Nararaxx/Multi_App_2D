@@ -1,4 +1,6 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/utils/datetime_utils.dart';
+import 'package:base_2d3d_kit/models/session_model.dart';
 import 'package:base_2d3d_kit/presentations/screens/betting/widgets/bet_amount_player.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/announcement_bar.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
@@ -6,6 +8,7 @@ import 'package:base_2d3d_kit/presentations/widgets/common/app_checkbox.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_text_field.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/active_session_provider.dart';
 import 'package:base_2d3d_kit/providers/threed/threed_bet_provider.dart';
 import 'package:base_2d3d_kit/providers/threed/threed_place_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -50,6 +53,8 @@ class _ThreedBettingScreenState extends ConsumerState<ThreedBettingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final activeSession = ref.watch(activeSessionProvider);
+    final status = activeSession.status;
     final textTheme = Theme.of(context).textTheme;
 
     return PopScope(
@@ -96,11 +101,11 @@ class _ThreedBettingScreenState extends ConsumerState<ThreedBettingScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "${"date".tr()}   : 1 May 2026",
+                        "${"date".tr()} : ${status == SessionStatus.open ? activeSession.betDate : activeSession.nextSessionDate}",
                         style: textTheme.bodySmall,
                       ),
                       Text(
-                        "${"close_time".tr()}   : 2:30 PM",
+                        "${"close_time".tr()} : ${DateTimeUtils.formatTo12Hour(activeSession.closTime ?? "")}",
                         style: textTheme.bodySmall,
                       ),
                     ],

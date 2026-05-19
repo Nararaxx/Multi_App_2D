@@ -34,6 +34,7 @@ class SessionCard extends ConsumerWidget {
             betTime: data.betTime,
             nextSessionDate: data.nextSessionDate,
             status: data.status,
+            closTime: data.closTime
           );
       final String route = (data.betTime != "THREE_D")
           ? '/play-2d'

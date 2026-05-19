@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/utils/datetime_utils.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/widgets/history_list_2d.dart';
 import 'package:base_2d3d_kit/presentations/screens/history/widgets/history_list_3d.dart';
@@ -23,11 +24,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final dateRange = DateTimeUtils.getCurrentMonthRange();
+    final startDate = dateRange['fromDate'];
+    final endDate = dateRange['toDate'];
     final authState = ref.watch(authProvider);
     final textTheme = Theme.of(context).textTheme;
     final locale = context.locale.languageCode;
 
-     if (authState.value?.status != AuthStatus.authenticated) {
+    if (authState.value?.status != AuthStatus.authenticated) {
       return const UnauthenticatedScreen(
         title: "auth_req_bet_history_page",
         message: "auth_req_bet_history_page_des",
@@ -91,7 +95,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  "${locale == "en" ? "from".tr() : ""} 23 Sep 2025 ${locale == "en" ? "to".tr() : "from".tr()} 26 Sep 2025 ${locale == "my" ? "to".tr() : ""}",
+                  "${locale == "en" ? "from".tr() : ""} $startDate ${locale == "en" ? "to".tr() : "from".tr()} $endDate ${locale == "my" ? "to".tr() : ""}",
                   textAlign: TextAlign.center,
                   style: textTheme.bodyMedium?.copyWith(color: Colors.white),
                 ),
@@ -103,6 +107,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   ? const HistoryList2D()
                   : const HistoryList3D(),
             ),
+            SizedBox(height: 24),
           ],
         ),
       ),

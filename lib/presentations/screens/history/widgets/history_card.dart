@@ -4,9 +4,22 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class HistoryCard extends StatelessWidget {
-  final Map<String, dynamic> data;
+  final String orderNumber;
+  final String betNumbers;
+  final String amount;
+  final String date;
+  final String time;
   final VoidCallback? onTap;
-  const HistoryCard({super.key, required this.data, this.onTap});
+
+  const HistoryCard({
+    super.key,
+    required this.orderNumber,
+    required this.betNumbers,
+    required this.amount,
+    required this.date,
+    required this.time,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +41,7 @@ class HistoryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    data['bet'],
+                    betNumbers,
                     style: textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
@@ -37,7 +50,7 @@ class HistoryCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    data['date'],
+                    date,
                     style: textTheme.bodySmall?.copyWith(
                       color: Colors.black.withValues(alpha: .5),
                       fontFamily: GoogleFonts.poppins().fontFamily,
@@ -49,7 +62,7 @@ class HistoryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    "${data['amount']} ${"kyat".tr()}",
+                    "$amount ${"kyat".tr()}",
                     style: textTheme.bodyMedium?.copyWith(
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
@@ -58,7 +71,7 @@ class HistoryCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    data['time'],
+                    time,
                     style: textTheme.bodySmall?.copyWith(
                       color: Colors.black.withValues(alpha: .5),
                       fontFamily: GoogleFonts.poppins().fontFamily,

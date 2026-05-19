@@ -5,7 +5,7 @@ enum BetNumberStatus {
   deactivated,
 }
 
-class ThreedNumber extends Table {
+class ThreedNumbers extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get betDate => text()();
   TextColumn get number => text().withLength(min: 3, max: 3)();

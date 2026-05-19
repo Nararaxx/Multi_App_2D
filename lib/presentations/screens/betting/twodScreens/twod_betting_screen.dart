@@ -1,4 +1,6 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/utils/datetime_utils.dart';
+import 'package:base_2d3d_kit/models/session_model.dart';
 import 'package:base_2d3d_kit/presentations/screens/betting/widgets/twod_keyboard_section.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/announcement_bar.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
@@ -6,6 +8,7 @@ import 'package:base_2d3d_kit/presentations/widgets/common/app_table.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/empty_state_widget.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/active_session_provider.dart';
 import 'package:base_2d3d_kit/providers/twod/twod_place_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -60,6 +63,8 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final activeSession = ref.watch(activeSessionProvider);
+    final status = activeSession.status;
     final textTheme = Theme.of(context).textTheme;
     final betList = ref.watch(twodBetProvider);
     final totalAmount = ref.watch(twodBetProvider.notifier).totalAmount;
@@ -149,11 +154,11 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "${"date".tr()}   : 1 May 2026",
+                        "${"date".tr()} : ${status == SessionStatus.open ? activeSession.betDate : activeSession.nextSessionDate}",
                         style: textTheme.bodySmall,
                       ),
                       Text(
-                        "${"close_time".tr()}   : 2:30 PM",
+                        "${"close_time".tr()} : ${DateTimeUtils.formatTo12Hour(activeSession.closTime ?? "")}",
                         style: textTheme.bodySmall,
                       ),
                     ],

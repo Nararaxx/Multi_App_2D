@@ -1531,11 +1531,11 @@ class SessionCompanion extends UpdateCompanion<SessionData> {
   }
 }
 
-class $BannerTable extends Banner with TableInfo<$BannerTable, BannerData> {
+class $BannersTable extends Banners with TableInfo<$BannersTable, Banner> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $BannerTable(this.attachedDatabase, [this._alias]);
+  $BannersTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -1596,10 +1596,10 @@ class $BannerTable extends Banner with TableInfo<$BannerTable, BannerData> {
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'banner';
+  static const String $name = 'banners';
   @override
   VerificationContext validateIntegrity(
-    Insertable<BannerData> instance, {
+    Insertable<Banner> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -1641,9 +1641,9 @@ class $BannerTable extends Banner with TableInfo<$BannerTable, BannerData> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  BannerData map(Map<String, dynamic> data, {String? tablePrefix}) {
+  Banner map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return BannerData(
+    return Banner(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -1668,18 +1668,18 @@ class $BannerTable extends Banner with TableInfo<$BannerTable, BannerData> {
   }
 
   @override
-  $BannerTable createAlias(String alias) {
-    return $BannerTable(attachedDatabase, alias);
+  $BannersTable createAlias(String alias) {
+    return $BannersTable(attachedDatabase, alias);
   }
 }
 
-class BannerData extends DataClass implements Insertable<BannerData> {
+class Banner extends DataClass implements Insertable<Banner> {
   final int id;
   final String imgUrl;
   final String link;
   final String? content;
   final int priority;
-  const BannerData({
+  const Banner({
     required this.id,
     required this.imgUrl,
     required this.link,
@@ -1699,8 +1699,8 @@ class BannerData extends DataClass implements Insertable<BannerData> {
     return map;
   }
 
-  BannerCompanion toCompanion(bool nullToAbsent) {
-    return BannerCompanion(
+  BannersCompanion toCompanion(bool nullToAbsent) {
+    return BannersCompanion(
       id: Value(id),
       imgUrl: Value(imgUrl),
       link: Value(link),
@@ -1711,12 +1711,12 @@ class BannerData extends DataClass implements Insertable<BannerData> {
     );
   }
 
-  factory BannerData.fromJson(
+  factory Banner.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return BannerData(
+    return Banner(
       id: serializer.fromJson<int>(json['id']),
       imgUrl: serializer.fromJson<String>(json['imgUrl']),
       link: serializer.fromJson<String>(json['link']),
@@ -1736,21 +1736,21 @@ class BannerData extends DataClass implements Insertable<BannerData> {
     };
   }
 
-  BannerData copyWith({
+  Banner copyWith({
     int? id,
     String? imgUrl,
     String? link,
     Value<String?> content = const Value.absent(),
     int? priority,
-  }) => BannerData(
+  }) => Banner(
     id: id ?? this.id,
     imgUrl: imgUrl ?? this.imgUrl,
     link: link ?? this.link,
     content: content.present ? content.value : this.content,
     priority: priority ?? this.priority,
   );
-  BannerData copyWithCompanion(BannerCompanion data) {
-    return BannerData(
+  Banner copyWithCompanion(BannersCompanion data) {
+    return Banner(
       id: data.id.present ? data.id.value : this.id,
       imgUrl: data.imgUrl.present ? data.imgUrl.value : this.imgUrl,
       link: data.link.present ? data.link.value : this.link,
@@ -1761,7 +1761,7 @@ class BannerData extends DataClass implements Insertable<BannerData> {
 
   @override
   String toString() {
-    return (StringBuffer('BannerData(')
+    return (StringBuffer('Banner(')
           ..write('id: $id, ')
           ..write('imgUrl: $imgUrl, ')
           ..write('link: $link, ')
@@ -1776,7 +1776,7 @@ class BannerData extends DataClass implements Insertable<BannerData> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is BannerData &&
+      (other is Banner &&
           other.id == this.id &&
           other.imgUrl == this.imgUrl &&
           other.link == this.link &&
@@ -1784,20 +1784,20 @@ class BannerData extends DataClass implements Insertable<BannerData> {
           other.priority == this.priority);
 }
 
-class BannerCompanion extends UpdateCompanion<BannerData> {
+class BannersCompanion extends UpdateCompanion<Banner> {
   final Value<int> id;
   final Value<String> imgUrl;
   final Value<String> link;
   final Value<String?> content;
   final Value<int> priority;
-  const BannerCompanion({
+  const BannersCompanion({
     this.id = const Value.absent(),
     this.imgUrl = const Value.absent(),
     this.link = const Value.absent(),
     this.content = const Value.absent(),
     this.priority = const Value.absent(),
   });
-  BannerCompanion.insert({
+  BannersCompanion.insert({
     this.id = const Value.absent(),
     required String imgUrl,
     required String link,
@@ -1805,7 +1805,7 @@ class BannerCompanion extends UpdateCompanion<BannerData> {
     this.priority = const Value.absent(),
   }) : imgUrl = Value(imgUrl),
        link = Value(link);
-  static Insertable<BannerData> custom({
+  static Insertable<Banner> custom({
     Expression<int>? id,
     Expression<String>? imgUrl,
     Expression<String>? link,
@@ -1821,14 +1821,14 @@ class BannerCompanion extends UpdateCompanion<BannerData> {
     });
   }
 
-  BannerCompanion copyWith({
+  BannersCompanion copyWith({
     Value<int>? id,
     Value<String>? imgUrl,
     Value<String>? link,
     Value<String?>? content,
     Value<int>? priority,
   }) {
-    return BannerCompanion(
+    return BannersCompanion(
       id: id ?? this.id,
       imgUrl: imgUrl ?? this.imgUrl,
       link: link ?? this.link,
@@ -1860,7 +1860,7 @@ class BannerCompanion extends UpdateCompanion<BannerData> {
 
   @override
   String toString() {
-    return (StringBuffer('BannerCompanion(')
+    return (StringBuffer('BannersCompanion(')
           ..write('id: $id, ')
           ..write('imgUrl: $imgUrl, ')
           ..write('link: $link, ')
@@ -1871,12 +1871,12 @@ class BannerCompanion extends UpdateCompanion<BannerData> {
   }
 }
 
-class $ThreedNumberTable extends ThreedNumber
-    with TableInfo<$ThreedNumberTable, ThreedNumberData> {
+class $ThreedNumbersTable extends ThreedNumbers
+    with TableInfo<$ThreedNumbersTable, ThreedNumber> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  $ThreedNumberTable(this.attachedDatabase, [this._alias]);
+  $ThreedNumbersTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -1944,7 +1944,7 @@ class $ThreedNumberTable extends ThreedNumber
         false,
         type: DriftSqlType.int,
         requiredDuringInsert: true,
-      ).withConverter<BetNumberStatus>($ThreedNumberTable.$converterstatus);
+      ).withConverter<BetNumberStatus>($ThreedNumbersTable.$converterstatus);
   static const VerificationMeta _betTimeMeta = const VerificationMeta(
     'betTime',
   );
@@ -1970,10 +1970,10 @@ class $ThreedNumberTable extends ThreedNumber
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'threed_number';
+  static const String $name = 'threed_numbers';
   @override
   VerificationContext validateIntegrity(
-    Insertable<ThreedNumberData> instance, {
+    Insertable<ThreedNumber> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -2033,9 +2033,9 @@ class $ThreedNumberTable extends ThreedNumber
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  ThreedNumberData map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ThreedNumber map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return ThreedNumberData(
+    return ThreedNumber(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -2056,7 +2056,7 @@ class $ThreedNumberTable extends ThreedNumber
         DriftSqlType.double,
         data['${effectivePrefix}permitted_amount'],
       )!,
-      status: $ThreedNumberTable.$converterstatus.fromSql(
+      status: $ThreedNumbersTable.$converterstatus.fromSql(
         attachedDatabase.typeMapping.read(
           DriftSqlType.int,
           data['${effectivePrefix}status'],
@@ -2070,16 +2070,15 @@ class $ThreedNumberTable extends ThreedNumber
   }
 
   @override
-  $ThreedNumberTable createAlias(String alias) {
-    return $ThreedNumberTable(attachedDatabase, alias);
+  $ThreedNumbersTable createAlias(String alias) {
+    return $ThreedNumbersTable(attachedDatabase, alias);
   }
 
   static JsonTypeConverter2<BetNumberStatus, int, int> $converterstatus =
       const EnumIndexConverter<BetNumberStatus>(BetNumberStatus.values);
 }
 
-class ThreedNumberData extends DataClass
-    implements Insertable<ThreedNumberData> {
+class ThreedNumber extends DataClass implements Insertable<ThreedNumber> {
   final int id;
   final String betDate;
   final String number;
@@ -2087,7 +2086,7 @@ class ThreedNumberData extends DataClass
   final double permittedAmount;
   final BetNumberStatus status;
   final String betTime;
-  const ThreedNumberData({
+  const ThreedNumber({
     required this.id,
     required this.betDate,
     required this.number,
@@ -2106,15 +2105,15 @@ class ThreedNumberData extends DataClass
     map['permitted_amount'] = Variable<double>(permittedAmount);
     {
       map['status'] = Variable<int>(
-        $ThreedNumberTable.$converterstatus.toSql(status),
+        $ThreedNumbersTable.$converterstatus.toSql(status),
       );
     }
     map['bet_time'] = Variable<String>(betTime);
     return map;
   }
 
-  ThreedNumberCompanion toCompanion(bool nullToAbsent) {
-    return ThreedNumberCompanion(
+  ThreedNumbersCompanion toCompanion(bool nullToAbsent) {
+    return ThreedNumbersCompanion(
       id: Value(id),
       betDate: Value(betDate),
       number: Value(number),
@@ -2125,18 +2124,18 @@ class ThreedNumberData extends DataClass
     );
   }
 
-  factory ThreedNumberData.fromJson(
+  factory ThreedNumber.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return ThreedNumberData(
+    return ThreedNumber(
       id: serializer.fromJson<int>(json['id']),
       betDate: serializer.fromJson<String>(json['betDate']),
       number: serializer.fromJson<String>(json['number']),
       totalBetAmount: serializer.fromJson<double>(json['totalBetAmount']),
       permittedAmount: serializer.fromJson<double>(json['permittedAmount']),
-      status: $ThreedNumberTable.$converterstatus.fromJson(
+      status: $ThreedNumbersTable.$converterstatus.fromJson(
         serializer.fromJson<int>(json['status']),
       ),
       betTime: serializer.fromJson<String>(json['betTime']),
@@ -2152,13 +2151,13 @@ class ThreedNumberData extends DataClass
       'totalBetAmount': serializer.toJson<double>(totalBetAmount),
       'permittedAmount': serializer.toJson<double>(permittedAmount),
       'status': serializer.toJson<int>(
-        $ThreedNumberTable.$converterstatus.toJson(status),
+        $ThreedNumbersTable.$converterstatus.toJson(status),
       ),
       'betTime': serializer.toJson<String>(betTime),
     };
   }
 
-  ThreedNumberData copyWith({
+  ThreedNumber copyWith({
     int? id,
     String? betDate,
     String? number,
@@ -2166,7 +2165,7 @@ class ThreedNumberData extends DataClass
     double? permittedAmount,
     BetNumberStatus? status,
     String? betTime,
-  }) => ThreedNumberData(
+  }) => ThreedNumber(
     id: id ?? this.id,
     betDate: betDate ?? this.betDate,
     number: number ?? this.number,
@@ -2175,8 +2174,8 @@ class ThreedNumberData extends DataClass
     status: status ?? this.status,
     betTime: betTime ?? this.betTime,
   );
-  ThreedNumberData copyWithCompanion(ThreedNumberCompanion data) {
-    return ThreedNumberData(
+  ThreedNumber copyWithCompanion(ThreedNumbersCompanion data) {
+    return ThreedNumber(
       id: data.id.present ? data.id.value : this.id,
       betDate: data.betDate.present ? data.betDate.value : this.betDate,
       number: data.number.present ? data.number.value : this.number,
@@ -2193,7 +2192,7 @@ class ThreedNumberData extends DataClass
 
   @override
   String toString() {
-    return (StringBuffer('ThreedNumberData(')
+    return (StringBuffer('ThreedNumber(')
           ..write('id: $id, ')
           ..write('betDate: $betDate, ')
           ..write('number: $number, ')
@@ -2218,7 +2217,7 @@ class ThreedNumberData extends DataClass
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is ThreedNumberData &&
+      (other is ThreedNumber &&
           other.id == this.id &&
           other.betDate == this.betDate &&
           other.number == this.number &&
@@ -2228,7 +2227,7 @@ class ThreedNumberData extends DataClass
           other.betTime == this.betTime);
 }
 
-class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
+class ThreedNumbersCompanion extends UpdateCompanion<ThreedNumber> {
   final Value<int> id;
   final Value<String> betDate;
   final Value<String> number;
@@ -2236,7 +2235,7 @@ class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
   final Value<double> permittedAmount;
   final Value<BetNumberStatus> status;
   final Value<String> betTime;
-  const ThreedNumberCompanion({
+  const ThreedNumbersCompanion({
     this.id = const Value.absent(),
     this.betDate = const Value.absent(),
     this.number = const Value.absent(),
@@ -2245,7 +2244,7 @@ class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
     this.status = const Value.absent(),
     this.betTime = const Value.absent(),
   });
-  ThreedNumberCompanion.insert({
+  ThreedNumbersCompanion.insert({
     this.id = const Value.absent(),
     required String betDate,
     required String number,
@@ -2259,7 +2258,7 @@ class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
        permittedAmount = Value(permittedAmount),
        status = Value(status),
        betTime = Value(betTime);
-  static Insertable<ThreedNumberData> custom({
+  static Insertable<ThreedNumber> custom({
     Expression<int>? id,
     Expression<String>? betDate,
     Expression<String>? number,
@@ -2279,7 +2278,7 @@ class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
     });
   }
 
-  ThreedNumberCompanion copyWith({
+  ThreedNumbersCompanion copyWith({
     Value<int>? id,
     Value<String>? betDate,
     Value<String>? number,
@@ -2288,7 +2287,7 @@ class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
     Value<BetNumberStatus>? status,
     Value<String>? betTime,
   }) {
-    return ThreedNumberCompanion(
+    return ThreedNumbersCompanion(
       id: id ?? this.id,
       betDate: betDate ?? this.betDate,
       number: number ?? this.number,
@@ -2319,7 +2318,7 @@ class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
     }
     if (status.present) {
       map['status'] = Variable<int>(
-        $ThreedNumberTable.$converterstatus.toSql(status.value),
+        $ThreedNumbersTable.$converterstatus.toSql(status.value),
       );
     }
     if (betTime.present) {
@@ -2330,7 +2329,7 @@ class ThreedNumberCompanion extends UpdateCompanion<ThreedNumberData> {
 
   @override
   String toString() {
-    return (StringBuffer('ThreedNumberCompanion(')
+    return (StringBuffer('ThreedNumbersCompanion(')
           ..write('id: $id, ')
           ..write('betDate: $betDate, ')
           ..write('number: $number, ')
@@ -3526,14 +3525,2087 @@ class AppConfigCompanion extends UpdateCompanion<AppConfigData> {
   }
 }
 
+class $ThreedOrdersTable extends ThreedOrders
+    with TableInfo<$ThreedOrdersTable, ThreedOrder> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ThreedOrdersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _orderNumberMeta = const VerificationMeta(
+    'orderNumber',
+  );
+  @override
+  late final GeneratedColumn<String> orderNumber = GeneratedColumn<String>(
+    'order_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _usernameMeta = const VerificationMeta(
+    'username',
+  );
+  @override
+  late final GeneratedColumn<String> username = GeneratedColumn<String>(
+    'username',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _phoneNumberMeta = const VerificationMeta(
+    'phoneNumber',
+  );
+  @override
+  late final GeneratedColumn<String> phoneNumber = GeneratedColumn<String>(
+    'phone_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _betDateMeta = const VerificationMeta(
+    'betDate',
+  );
+  @override
+  late final GeneratedColumn<String> betDate = GeneratedColumn<String>(
+    'bet_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _betTimeMeta = const VerificationMeta(
+    'betTime',
+  );
+  @override
+  late final GeneratedColumn<String> betTime = GeneratedColumn<String>(
+    'bet_time',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _countMeta = const VerificationMeta('count');
+  @override
+  late final GeneratedColumn<String> count = GeneratedColumn<String>(
+    'count',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+    'amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _winAmountMeta = const VerificationMeta(
+    'winAmount',
+  );
+  @override
+  late final GeneratedColumn<double> winAmount = GeneratedColumn<double>(
+    'win_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    orderNumber,
+    userId,
+    username,
+    phoneNumber,
+    betDate,
+    betTime,
+    count,
+    amount,
+    winAmount,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'threed_orders';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ThreedOrder> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('order_number')) {
+      context.handle(
+        _orderNumberMeta,
+        orderNumber.isAcceptableOrUnknown(
+          data['order_number']!,
+          _orderNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_orderNumberMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    }
+    if (data.containsKey('username')) {
+      context.handle(
+        _usernameMeta,
+        username.isAcceptableOrUnknown(data['username']!, _usernameMeta),
+      );
+    }
+    if (data.containsKey('phone_number')) {
+      context.handle(
+        _phoneNumberMeta,
+        phoneNumber.isAcceptableOrUnknown(
+          data['phone_number']!,
+          _phoneNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('bet_date')) {
+      context.handle(
+        _betDateMeta,
+        betDate.isAcceptableOrUnknown(data['bet_date']!, _betDateMeta),
+      );
+    }
+    if (data.containsKey('bet_time')) {
+      context.handle(
+        _betTimeMeta,
+        betTime.isAcceptableOrUnknown(data['bet_time']!, _betTimeMeta),
+      );
+    }
+    if (data.containsKey('count')) {
+      context.handle(
+        _countMeta,
+        count.isAcceptableOrUnknown(data['count']!, _countMeta),
+      );
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    }
+    if (data.containsKey('win_amount')) {
+      context.handle(
+        _winAmountMeta,
+        winAmount.isAcceptableOrUnknown(data['win_amount']!, _winAmountMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {orderNumber};
+  @override
+  ThreedOrder map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ThreedOrder(
+      orderNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}order_number'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      ),
+      username: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}username'],
+      ),
+      phoneNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone_number'],
+      ),
+      betDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_date'],
+      ),
+      betTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_time'],
+      ),
+      count: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}count'],
+      ),
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}amount'],
+      ),
+      winAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}win_amount'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      ),
+    );
+  }
+
+  @override
+  $ThreedOrdersTable createAlias(String alias) {
+    return $ThreedOrdersTable(attachedDatabase, alias);
+  }
+}
+
+class ThreedOrder extends DataClass implements Insertable<ThreedOrder> {
+  final String orderNumber;
+  final String? userId;
+  final String? username;
+  final String? phoneNumber;
+  final String? betDate;
+  final String? betTime;
+  final String? count;
+  final double? amount;
+  final double? winAmount;
+  final String? createdAt;
+  const ThreedOrder({
+    required this.orderNumber,
+    this.userId,
+    this.username,
+    this.phoneNumber,
+    this.betDate,
+    this.betTime,
+    this.count,
+    this.amount,
+    this.winAmount,
+    this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['order_number'] = Variable<String>(orderNumber);
+    if (!nullToAbsent || userId != null) {
+      map['user_id'] = Variable<String>(userId);
+    }
+    if (!nullToAbsent || username != null) {
+      map['username'] = Variable<String>(username);
+    }
+    if (!nullToAbsent || phoneNumber != null) {
+      map['phone_number'] = Variable<String>(phoneNumber);
+    }
+    if (!nullToAbsent || betDate != null) {
+      map['bet_date'] = Variable<String>(betDate);
+    }
+    if (!nullToAbsent || betTime != null) {
+      map['bet_time'] = Variable<String>(betTime);
+    }
+    if (!nullToAbsent || count != null) {
+      map['count'] = Variable<String>(count);
+    }
+    if (!nullToAbsent || amount != null) {
+      map['amount'] = Variable<double>(amount);
+    }
+    if (!nullToAbsent || winAmount != null) {
+      map['win_amount'] = Variable<double>(winAmount);
+    }
+    if (!nullToAbsent || createdAt != null) {
+      map['created_at'] = Variable<String>(createdAt);
+    }
+    return map;
+  }
+
+  ThreedOrdersCompanion toCompanion(bool nullToAbsent) {
+    return ThreedOrdersCompanion(
+      orderNumber: Value(orderNumber),
+      userId: userId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(userId),
+      username: username == null && nullToAbsent
+          ? const Value.absent()
+          : Value(username),
+      phoneNumber: phoneNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(phoneNumber),
+      betDate: betDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(betDate),
+      betTime: betTime == null && nullToAbsent
+          ? const Value.absent()
+          : Value(betTime),
+      count: count == null && nullToAbsent
+          ? const Value.absent()
+          : Value(count),
+      amount: amount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amount),
+      winAmount: winAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(winAmount),
+      createdAt: createdAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdAt),
+    );
+  }
+
+  factory ThreedOrder.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ThreedOrder(
+      orderNumber: serializer.fromJson<String>(json['orderNumber']),
+      userId: serializer.fromJson<String?>(json['userId']),
+      username: serializer.fromJson<String?>(json['username']),
+      phoneNumber: serializer.fromJson<String?>(json['phoneNumber']),
+      betDate: serializer.fromJson<String?>(json['betDate']),
+      betTime: serializer.fromJson<String?>(json['betTime']),
+      count: serializer.fromJson<String?>(json['count']),
+      amount: serializer.fromJson<double?>(json['amount']),
+      winAmount: serializer.fromJson<double?>(json['winAmount']),
+      createdAt: serializer.fromJson<String?>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'orderNumber': serializer.toJson<String>(orderNumber),
+      'userId': serializer.toJson<String?>(userId),
+      'username': serializer.toJson<String?>(username),
+      'phoneNumber': serializer.toJson<String?>(phoneNumber),
+      'betDate': serializer.toJson<String?>(betDate),
+      'betTime': serializer.toJson<String?>(betTime),
+      'count': serializer.toJson<String?>(count),
+      'amount': serializer.toJson<double?>(amount),
+      'winAmount': serializer.toJson<double?>(winAmount),
+      'createdAt': serializer.toJson<String?>(createdAt),
+    };
+  }
+
+  ThreedOrder copyWith({
+    String? orderNumber,
+    Value<String?> userId = const Value.absent(),
+    Value<String?> username = const Value.absent(),
+    Value<String?> phoneNumber = const Value.absent(),
+    Value<String?> betDate = const Value.absent(),
+    Value<String?> betTime = const Value.absent(),
+    Value<String?> count = const Value.absent(),
+    Value<double?> amount = const Value.absent(),
+    Value<double?> winAmount = const Value.absent(),
+    Value<String?> createdAt = const Value.absent(),
+  }) => ThreedOrder(
+    orderNumber: orderNumber ?? this.orderNumber,
+    userId: userId.present ? userId.value : this.userId,
+    username: username.present ? username.value : this.username,
+    phoneNumber: phoneNumber.present ? phoneNumber.value : this.phoneNumber,
+    betDate: betDate.present ? betDate.value : this.betDate,
+    betTime: betTime.present ? betTime.value : this.betTime,
+    count: count.present ? count.value : this.count,
+    amount: amount.present ? amount.value : this.amount,
+    winAmount: winAmount.present ? winAmount.value : this.winAmount,
+    createdAt: createdAt.present ? createdAt.value : this.createdAt,
+  );
+  ThreedOrder copyWithCompanion(ThreedOrdersCompanion data) {
+    return ThreedOrder(
+      orderNumber: data.orderNumber.present
+          ? data.orderNumber.value
+          : this.orderNumber,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      username: data.username.present ? data.username.value : this.username,
+      phoneNumber: data.phoneNumber.present
+          ? data.phoneNumber.value
+          : this.phoneNumber,
+      betDate: data.betDate.present ? data.betDate.value : this.betDate,
+      betTime: data.betTime.present ? data.betTime.value : this.betTime,
+      count: data.count.present ? data.count.value : this.count,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      winAmount: data.winAmount.present ? data.winAmount.value : this.winAmount,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ThreedOrder(')
+          ..write('orderNumber: $orderNumber, ')
+          ..write('userId: $userId, ')
+          ..write('username: $username, ')
+          ..write('phoneNumber: $phoneNumber, ')
+          ..write('betDate: $betDate, ')
+          ..write('betTime: $betTime, ')
+          ..write('count: $count, ')
+          ..write('amount: $amount, ')
+          ..write('winAmount: $winAmount, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    orderNumber,
+    userId,
+    username,
+    phoneNumber,
+    betDate,
+    betTime,
+    count,
+    amount,
+    winAmount,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ThreedOrder &&
+          other.orderNumber == this.orderNumber &&
+          other.userId == this.userId &&
+          other.username == this.username &&
+          other.phoneNumber == this.phoneNumber &&
+          other.betDate == this.betDate &&
+          other.betTime == this.betTime &&
+          other.count == this.count &&
+          other.amount == this.amount &&
+          other.winAmount == this.winAmount &&
+          other.createdAt == this.createdAt);
+}
+
+class ThreedOrdersCompanion extends UpdateCompanion<ThreedOrder> {
+  final Value<String> orderNumber;
+  final Value<String?> userId;
+  final Value<String?> username;
+  final Value<String?> phoneNumber;
+  final Value<String?> betDate;
+  final Value<String?> betTime;
+  final Value<String?> count;
+  final Value<double?> amount;
+  final Value<double?> winAmount;
+  final Value<String?> createdAt;
+  final Value<int> rowid;
+  const ThreedOrdersCompanion({
+    this.orderNumber = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.username = const Value.absent(),
+    this.phoneNumber = const Value.absent(),
+    this.betDate = const Value.absent(),
+    this.betTime = const Value.absent(),
+    this.count = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.winAmount = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ThreedOrdersCompanion.insert({
+    required String orderNumber,
+    this.userId = const Value.absent(),
+    this.username = const Value.absent(),
+    this.phoneNumber = const Value.absent(),
+    this.betDate = const Value.absent(),
+    this.betTime = const Value.absent(),
+    this.count = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.winAmount = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : orderNumber = Value(orderNumber);
+  static Insertable<ThreedOrder> custom({
+    Expression<String>? orderNumber,
+    Expression<String>? userId,
+    Expression<String>? username,
+    Expression<String>? phoneNumber,
+    Expression<String>? betDate,
+    Expression<String>? betTime,
+    Expression<String>? count,
+    Expression<double>? amount,
+    Expression<double>? winAmount,
+    Expression<String>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (orderNumber != null) 'order_number': orderNumber,
+      if (userId != null) 'user_id': userId,
+      if (username != null) 'username': username,
+      if (phoneNumber != null) 'phone_number': phoneNumber,
+      if (betDate != null) 'bet_date': betDate,
+      if (betTime != null) 'bet_time': betTime,
+      if (count != null) 'count': count,
+      if (amount != null) 'amount': amount,
+      if (winAmount != null) 'win_amount': winAmount,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ThreedOrdersCompanion copyWith({
+    Value<String>? orderNumber,
+    Value<String?>? userId,
+    Value<String?>? username,
+    Value<String?>? phoneNumber,
+    Value<String?>? betDate,
+    Value<String?>? betTime,
+    Value<String?>? count,
+    Value<double?>? amount,
+    Value<double?>? winAmount,
+    Value<String?>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return ThreedOrdersCompanion(
+      orderNumber: orderNumber ?? this.orderNumber,
+      userId: userId ?? this.userId,
+      username: username ?? this.username,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      betDate: betDate ?? this.betDate,
+      betTime: betTime ?? this.betTime,
+      count: count ?? this.count,
+      amount: amount ?? this.amount,
+      winAmount: winAmount ?? this.winAmount,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (orderNumber.present) {
+      map['order_number'] = Variable<String>(orderNumber.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (username.present) {
+      map['username'] = Variable<String>(username.value);
+    }
+    if (phoneNumber.present) {
+      map['phone_number'] = Variable<String>(phoneNumber.value);
+    }
+    if (betDate.present) {
+      map['bet_date'] = Variable<String>(betDate.value);
+    }
+    if (betTime.present) {
+      map['bet_time'] = Variable<String>(betTime.value);
+    }
+    if (count.present) {
+      map['count'] = Variable<String>(count.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (winAmount.present) {
+      map['win_amount'] = Variable<double>(winAmount.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ThreedOrdersCompanion(')
+          ..write('orderNumber: $orderNumber, ')
+          ..write('userId: $userId, ')
+          ..write('username: $username, ')
+          ..write('phoneNumber: $phoneNumber, ')
+          ..write('betDate: $betDate, ')
+          ..write('betTime: $betTime, ')
+          ..write('count: $count, ')
+          ..write('amount: $amount, ')
+          ..write('winAmount: $winAmount, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ThreedOrderedBetItemsTable extends ThreedOrderedBetItems
+    with TableInfo<$ThreedOrderedBetItemsTable, ThreedOrderedBetItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ThreedOrderedBetItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<String> number = GeneratedColumn<String>(
+    'number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+    'amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _winAmountMeta = const VerificationMeta(
+    'winAmount',
+  );
+  @override
+  late final GeneratedColumn<double> winAmount = GeneratedColumn<double>(
+    'win_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _orderNumberMeta = const VerificationMeta(
+    'orderNumber',
+  );
+  @override
+  late final GeneratedColumn<String> orderNumber = GeneratedColumn<String>(
+    'order_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES threed_orders (order_number) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    number,
+    amount,
+    status,
+    winAmount,
+    orderNumber,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'threed_ordered_bet_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ThreedOrderedBetItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('win_amount')) {
+      context.handle(
+        _winAmountMeta,
+        winAmount.isAcceptableOrUnknown(data['win_amount']!, _winAmountMeta),
+      );
+    }
+    if (data.containsKey('order_number')) {
+      context.handle(
+        _orderNumberMeta,
+        orderNumber.isAcceptableOrUnknown(
+          data['order_number']!,
+          _orderNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_orderNumberMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ThreedOrderedBetItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ThreedOrderedBetItem(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}number'],
+      ),
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}amount'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      ),
+      winAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}win_amount'],
+      ),
+      orderNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}order_number'],
+      )!,
+    );
+  }
+
+  @override
+  $ThreedOrderedBetItemsTable createAlias(String alias) {
+    return $ThreedOrderedBetItemsTable(attachedDatabase, alias);
+  }
+}
+
+class ThreedOrderedBetItem extends DataClass
+    implements Insertable<ThreedOrderedBetItem> {
+  final int id;
+  final String? number;
+  final double? amount;
+  final String? status;
+  final double? winAmount;
+  final String orderNumber;
+  const ThreedOrderedBetItem({
+    required this.id,
+    this.number,
+    this.amount,
+    this.status,
+    this.winAmount,
+    required this.orderNumber,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || number != null) {
+      map['number'] = Variable<String>(number);
+    }
+    if (!nullToAbsent || amount != null) {
+      map['amount'] = Variable<double>(amount);
+    }
+    if (!nullToAbsent || status != null) {
+      map['status'] = Variable<String>(status);
+    }
+    if (!nullToAbsent || winAmount != null) {
+      map['win_amount'] = Variable<double>(winAmount);
+    }
+    map['order_number'] = Variable<String>(orderNumber);
+    return map;
+  }
+
+  ThreedOrderedBetItemsCompanion toCompanion(bool nullToAbsent) {
+    return ThreedOrderedBetItemsCompanion(
+      id: Value(id),
+      number: number == null && nullToAbsent
+          ? const Value.absent()
+          : Value(number),
+      amount: amount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amount),
+      status: status == null && nullToAbsent
+          ? const Value.absent()
+          : Value(status),
+      winAmount: winAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(winAmount),
+      orderNumber: Value(orderNumber),
+    );
+  }
+
+  factory ThreedOrderedBetItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ThreedOrderedBetItem(
+      id: serializer.fromJson<int>(json['id']),
+      number: serializer.fromJson<String?>(json['number']),
+      amount: serializer.fromJson<double?>(json['amount']),
+      status: serializer.fromJson<String?>(json['status']),
+      winAmount: serializer.fromJson<double?>(json['winAmount']),
+      orderNumber: serializer.fromJson<String>(json['orderNumber']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'number': serializer.toJson<String?>(number),
+      'amount': serializer.toJson<double?>(amount),
+      'status': serializer.toJson<String?>(status),
+      'winAmount': serializer.toJson<double?>(winAmount),
+      'orderNumber': serializer.toJson<String>(orderNumber),
+    };
+  }
+
+  ThreedOrderedBetItem copyWith({
+    int? id,
+    Value<String?> number = const Value.absent(),
+    Value<double?> amount = const Value.absent(),
+    Value<String?> status = const Value.absent(),
+    Value<double?> winAmount = const Value.absent(),
+    String? orderNumber,
+  }) => ThreedOrderedBetItem(
+    id: id ?? this.id,
+    number: number.present ? number.value : this.number,
+    amount: amount.present ? amount.value : this.amount,
+    status: status.present ? status.value : this.status,
+    winAmount: winAmount.present ? winAmount.value : this.winAmount,
+    orderNumber: orderNumber ?? this.orderNumber,
+  );
+  ThreedOrderedBetItem copyWithCompanion(ThreedOrderedBetItemsCompanion data) {
+    return ThreedOrderedBetItem(
+      id: data.id.present ? data.id.value : this.id,
+      number: data.number.present ? data.number.value : this.number,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      status: data.status.present ? data.status.value : this.status,
+      winAmount: data.winAmount.present ? data.winAmount.value : this.winAmount,
+      orderNumber: data.orderNumber.present
+          ? data.orderNumber.value
+          : this.orderNumber,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ThreedOrderedBetItem(')
+          ..write('id: $id, ')
+          ..write('number: $number, ')
+          ..write('amount: $amount, ')
+          ..write('status: $status, ')
+          ..write('winAmount: $winAmount, ')
+          ..write('orderNumber: $orderNumber')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, number, amount, status, winAmount, orderNumber);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ThreedOrderedBetItem &&
+          other.id == this.id &&
+          other.number == this.number &&
+          other.amount == this.amount &&
+          other.status == this.status &&
+          other.winAmount == this.winAmount &&
+          other.orderNumber == this.orderNumber);
+}
+
+class ThreedOrderedBetItemsCompanion
+    extends UpdateCompanion<ThreedOrderedBetItem> {
+  final Value<int> id;
+  final Value<String?> number;
+  final Value<double?> amount;
+  final Value<String?> status;
+  final Value<double?> winAmount;
+  final Value<String> orderNumber;
+  const ThreedOrderedBetItemsCompanion({
+    this.id = const Value.absent(),
+    this.number = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.status = const Value.absent(),
+    this.winAmount = const Value.absent(),
+    this.orderNumber = const Value.absent(),
+  });
+  ThreedOrderedBetItemsCompanion.insert({
+    this.id = const Value.absent(),
+    this.number = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.status = const Value.absent(),
+    this.winAmount = const Value.absent(),
+    required String orderNumber,
+  }) : orderNumber = Value(orderNumber);
+  static Insertable<ThreedOrderedBetItem> custom({
+    Expression<int>? id,
+    Expression<String>? number,
+    Expression<double>? amount,
+    Expression<String>? status,
+    Expression<double>? winAmount,
+    Expression<String>? orderNumber,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (number != null) 'number': number,
+      if (amount != null) 'amount': amount,
+      if (status != null) 'status': status,
+      if (winAmount != null) 'win_amount': winAmount,
+      if (orderNumber != null) 'order_number': orderNumber,
+    });
+  }
+
+  ThreedOrderedBetItemsCompanion copyWith({
+    Value<int>? id,
+    Value<String?>? number,
+    Value<double?>? amount,
+    Value<String?>? status,
+    Value<double?>? winAmount,
+    Value<String>? orderNumber,
+  }) {
+    return ThreedOrderedBetItemsCompanion(
+      id: id ?? this.id,
+      number: number ?? this.number,
+      amount: amount ?? this.amount,
+      status: status ?? this.status,
+      winAmount: winAmount ?? this.winAmount,
+      orderNumber: orderNumber ?? this.orderNumber,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<String>(number.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (winAmount.present) {
+      map['win_amount'] = Variable<double>(winAmount.value);
+    }
+    if (orderNumber.present) {
+      map['order_number'] = Variable<String>(orderNumber.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ThreedOrderedBetItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('number: $number, ')
+          ..write('amount: $amount, ')
+          ..write('status: $status, ')
+          ..write('winAmount: $winAmount, ')
+          ..write('orderNumber: $orderNumber')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TwodOrdersTable extends TwodOrders
+    with TableInfo<$TwodOrdersTable, TwodOrder> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TwodOrdersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _orderNumberMeta = const VerificationMeta(
+    'orderNumber',
+  );
+  @override
+  late final GeneratedColumn<String> orderNumber = GeneratedColumn<String>(
+    'order_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _usernameMeta = const VerificationMeta(
+    'username',
+  );
+  @override
+  late final GeneratedColumn<String> username = GeneratedColumn<String>(
+    'username',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _phoneNumberMeta = const VerificationMeta(
+    'phoneNumber',
+  );
+  @override
+  late final GeneratedColumn<String> phoneNumber = GeneratedColumn<String>(
+    'phone_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _betDateMeta = const VerificationMeta(
+    'betDate',
+  );
+  @override
+  late final GeneratedColumn<String> betDate = GeneratedColumn<String>(
+    'bet_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _betTimeMeta = const VerificationMeta(
+    'betTime',
+  );
+  @override
+  late final GeneratedColumn<String> betTime = GeneratedColumn<String>(
+    'bet_time',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _countMeta = const VerificationMeta('count');
+  @override
+  late final GeneratedColumn<String> count = GeneratedColumn<String>(
+    'count',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+    'amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _winAmountMeta = const VerificationMeta(
+    'winAmount',
+  );
+  @override
+  late final GeneratedColumn<double> winAmount = GeneratedColumn<double>(
+    'win_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    orderNumber,
+    userId,
+    username,
+    phoneNumber,
+    betDate,
+    betTime,
+    count,
+    amount,
+    winAmount,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'twod_orders';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TwodOrder> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('order_number')) {
+      context.handle(
+        _orderNumberMeta,
+        orderNumber.isAcceptableOrUnknown(
+          data['order_number']!,
+          _orderNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_orderNumberMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    }
+    if (data.containsKey('username')) {
+      context.handle(
+        _usernameMeta,
+        username.isAcceptableOrUnknown(data['username']!, _usernameMeta),
+      );
+    }
+    if (data.containsKey('phone_number')) {
+      context.handle(
+        _phoneNumberMeta,
+        phoneNumber.isAcceptableOrUnknown(
+          data['phone_number']!,
+          _phoneNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('bet_date')) {
+      context.handle(
+        _betDateMeta,
+        betDate.isAcceptableOrUnknown(data['bet_date']!, _betDateMeta),
+      );
+    }
+    if (data.containsKey('bet_time')) {
+      context.handle(
+        _betTimeMeta,
+        betTime.isAcceptableOrUnknown(data['bet_time']!, _betTimeMeta),
+      );
+    }
+    if (data.containsKey('count')) {
+      context.handle(
+        _countMeta,
+        count.isAcceptableOrUnknown(data['count']!, _countMeta),
+      );
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    }
+    if (data.containsKey('win_amount')) {
+      context.handle(
+        _winAmountMeta,
+        winAmount.isAcceptableOrUnknown(data['win_amount']!, _winAmountMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {orderNumber};
+  @override
+  TwodOrder map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TwodOrder(
+      orderNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}order_number'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      ),
+      username: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}username'],
+      ),
+      phoneNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone_number'],
+      ),
+      betDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_date'],
+      ),
+      betTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bet_time'],
+      ),
+      count: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}count'],
+      ),
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}amount'],
+      ),
+      winAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}win_amount'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      ),
+    );
+  }
+
+  @override
+  $TwodOrdersTable createAlias(String alias) {
+    return $TwodOrdersTable(attachedDatabase, alias);
+  }
+}
+
+class TwodOrder extends DataClass implements Insertable<TwodOrder> {
+  final String orderNumber;
+  final String? userId;
+  final String? username;
+  final String? phoneNumber;
+  final String? betDate;
+  final String? betTime;
+  final String? count;
+  final double? amount;
+  final double? winAmount;
+  final String? createdAt;
+  const TwodOrder({
+    required this.orderNumber,
+    this.userId,
+    this.username,
+    this.phoneNumber,
+    this.betDate,
+    this.betTime,
+    this.count,
+    this.amount,
+    this.winAmount,
+    this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['order_number'] = Variable<String>(orderNumber);
+    if (!nullToAbsent || userId != null) {
+      map['user_id'] = Variable<String>(userId);
+    }
+    if (!nullToAbsent || username != null) {
+      map['username'] = Variable<String>(username);
+    }
+    if (!nullToAbsent || phoneNumber != null) {
+      map['phone_number'] = Variable<String>(phoneNumber);
+    }
+    if (!nullToAbsent || betDate != null) {
+      map['bet_date'] = Variable<String>(betDate);
+    }
+    if (!nullToAbsent || betTime != null) {
+      map['bet_time'] = Variable<String>(betTime);
+    }
+    if (!nullToAbsent || count != null) {
+      map['count'] = Variable<String>(count);
+    }
+    if (!nullToAbsent || amount != null) {
+      map['amount'] = Variable<double>(amount);
+    }
+    if (!nullToAbsent || winAmount != null) {
+      map['win_amount'] = Variable<double>(winAmount);
+    }
+    if (!nullToAbsent || createdAt != null) {
+      map['created_at'] = Variable<String>(createdAt);
+    }
+    return map;
+  }
+
+  TwodOrdersCompanion toCompanion(bool nullToAbsent) {
+    return TwodOrdersCompanion(
+      orderNumber: Value(orderNumber),
+      userId: userId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(userId),
+      username: username == null && nullToAbsent
+          ? const Value.absent()
+          : Value(username),
+      phoneNumber: phoneNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(phoneNumber),
+      betDate: betDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(betDate),
+      betTime: betTime == null && nullToAbsent
+          ? const Value.absent()
+          : Value(betTime),
+      count: count == null && nullToAbsent
+          ? const Value.absent()
+          : Value(count),
+      amount: amount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amount),
+      winAmount: winAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(winAmount),
+      createdAt: createdAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createdAt),
+    );
+  }
+
+  factory TwodOrder.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TwodOrder(
+      orderNumber: serializer.fromJson<String>(json['orderNumber']),
+      userId: serializer.fromJson<String?>(json['userId']),
+      username: serializer.fromJson<String?>(json['username']),
+      phoneNumber: serializer.fromJson<String?>(json['phoneNumber']),
+      betDate: serializer.fromJson<String?>(json['betDate']),
+      betTime: serializer.fromJson<String?>(json['betTime']),
+      count: serializer.fromJson<String?>(json['count']),
+      amount: serializer.fromJson<double?>(json['amount']),
+      winAmount: serializer.fromJson<double?>(json['winAmount']),
+      createdAt: serializer.fromJson<String?>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'orderNumber': serializer.toJson<String>(orderNumber),
+      'userId': serializer.toJson<String?>(userId),
+      'username': serializer.toJson<String?>(username),
+      'phoneNumber': serializer.toJson<String?>(phoneNumber),
+      'betDate': serializer.toJson<String?>(betDate),
+      'betTime': serializer.toJson<String?>(betTime),
+      'count': serializer.toJson<String?>(count),
+      'amount': serializer.toJson<double?>(amount),
+      'winAmount': serializer.toJson<double?>(winAmount),
+      'createdAt': serializer.toJson<String?>(createdAt),
+    };
+  }
+
+  TwodOrder copyWith({
+    String? orderNumber,
+    Value<String?> userId = const Value.absent(),
+    Value<String?> username = const Value.absent(),
+    Value<String?> phoneNumber = const Value.absent(),
+    Value<String?> betDate = const Value.absent(),
+    Value<String?> betTime = const Value.absent(),
+    Value<String?> count = const Value.absent(),
+    Value<double?> amount = const Value.absent(),
+    Value<double?> winAmount = const Value.absent(),
+    Value<String?> createdAt = const Value.absent(),
+  }) => TwodOrder(
+    orderNumber: orderNumber ?? this.orderNumber,
+    userId: userId.present ? userId.value : this.userId,
+    username: username.present ? username.value : this.username,
+    phoneNumber: phoneNumber.present ? phoneNumber.value : this.phoneNumber,
+    betDate: betDate.present ? betDate.value : this.betDate,
+    betTime: betTime.present ? betTime.value : this.betTime,
+    count: count.present ? count.value : this.count,
+    amount: amount.present ? amount.value : this.amount,
+    winAmount: winAmount.present ? winAmount.value : this.winAmount,
+    createdAt: createdAt.present ? createdAt.value : this.createdAt,
+  );
+  TwodOrder copyWithCompanion(TwodOrdersCompanion data) {
+    return TwodOrder(
+      orderNumber: data.orderNumber.present
+          ? data.orderNumber.value
+          : this.orderNumber,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      username: data.username.present ? data.username.value : this.username,
+      phoneNumber: data.phoneNumber.present
+          ? data.phoneNumber.value
+          : this.phoneNumber,
+      betDate: data.betDate.present ? data.betDate.value : this.betDate,
+      betTime: data.betTime.present ? data.betTime.value : this.betTime,
+      count: data.count.present ? data.count.value : this.count,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      winAmount: data.winAmount.present ? data.winAmount.value : this.winAmount,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TwodOrder(')
+          ..write('orderNumber: $orderNumber, ')
+          ..write('userId: $userId, ')
+          ..write('username: $username, ')
+          ..write('phoneNumber: $phoneNumber, ')
+          ..write('betDate: $betDate, ')
+          ..write('betTime: $betTime, ')
+          ..write('count: $count, ')
+          ..write('amount: $amount, ')
+          ..write('winAmount: $winAmount, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    orderNumber,
+    userId,
+    username,
+    phoneNumber,
+    betDate,
+    betTime,
+    count,
+    amount,
+    winAmount,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TwodOrder &&
+          other.orderNumber == this.orderNumber &&
+          other.userId == this.userId &&
+          other.username == this.username &&
+          other.phoneNumber == this.phoneNumber &&
+          other.betDate == this.betDate &&
+          other.betTime == this.betTime &&
+          other.count == this.count &&
+          other.amount == this.amount &&
+          other.winAmount == this.winAmount &&
+          other.createdAt == this.createdAt);
+}
+
+class TwodOrdersCompanion extends UpdateCompanion<TwodOrder> {
+  final Value<String> orderNumber;
+  final Value<String?> userId;
+  final Value<String?> username;
+  final Value<String?> phoneNumber;
+  final Value<String?> betDate;
+  final Value<String?> betTime;
+  final Value<String?> count;
+  final Value<double?> amount;
+  final Value<double?> winAmount;
+  final Value<String?> createdAt;
+  final Value<int> rowid;
+  const TwodOrdersCompanion({
+    this.orderNumber = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.username = const Value.absent(),
+    this.phoneNumber = const Value.absent(),
+    this.betDate = const Value.absent(),
+    this.betTime = const Value.absent(),
+    this.count = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.winAmount = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TwodOrdersCompanion.insert({
+    required String orderNumber,
+    this.userId = const Value.absent(),
+    this.username = const Value.absent(),
+    this.phoneNumber = const Value.absent(),
+    this.betDate = const Value.absent(),
+    this.betTime = const Value.absent(),
+    this.count = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.winAmount = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : orderNumber = Value(orderNumber);
+  static Insertable<TwodOrder> custom({
+    Expression<String>? orderNumber,
+    Expression<String>? userId,
+    Expression<String>? username,
+    Expression<String>? phoneNumber,
+    Expression<String>? betDate,
+    Expression<String>? betTime,
+    Expression<String>? count,
+    Expression<double>? amount,
+    Expression<double>? winAmount,
+    Expression<String>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (orderNumber != null) 'order_number': orderNumber,
+      if (userId != null) 'user_id': userId,
+      if (username != null) 'username': username,
+      if (phoneNumber != null) 'phone_number': phoneNumber,
+      if (betDate != null) 'bet_date': betDate,
+      if (betTime != null) 'bet_time': betTime,
+      if (count != null) 'count': count,
+      if (amount != null) 'amount': amount,
+      if (winAmount != null) 'win_amount': winAmount,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TwodOrdersCompanion copyWith({
+    Value<String>? orderNumber,
+    Value<String?>? userId,
+    Value<String?>? username,
+    Value<String?>? phoneNumber,
+    Value<String?>? betDate,
+    Value<String?>? betTime,
+    Value<String?>? count,
+    Value<double?>? amount,
+    Value<double?>? winAmount,
+    Value<String?>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return TwodOrdersCompanion(
+      orderNumber: orderNumber ?? this.orderNumber,
+      userId: userId ?? this.userId,
+      username: username ?? this.username,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      betDate: betDate ?? this.betDate,
+      betTime: betTime ?? this.betTime,
+      count: count ?? this.count,
+      amount: amount ?? this.amount,
+      winAmount: winAmount ?? this.winAmount,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (orderNumber.present) {
+      map['order_number'] = Variable<String>(orderNumber.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (username.present) {
+      map['username'] = Variable<String>(username.value);
+    }
+    if (phoneNumber.present) {
+      map['phone_number'] = Variable<String>(phoneNumber.value);
+    }
+    if (betDate.present) {
+      map['bet_date'] = Variable<String>(betDate.value);
+    }
+    if (betTime.present) {
+      map['bet_time'] = Variable<String>(betTime.value);
+    }
+    if (count.present) {
+      map['count'] = Variable<String>(count.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (winAmount.present) {
+      map['win_amount'] = Variable<double>(winAmount.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TwodOrdersCompanion(')
+          ..write('orderNumber: $orderNumber, ')
+          ..write('userId: $userId, ')
+          ..write('username: $username, ')
+          ..write('phoneNumber: $phoneNumber, ')
+          ..write('betDate: $betDate, ')
+          ..write('betTime: $betTime, ')
+          ..write('count: $count, ')
+          ..write('amount: $amount, ')
+          ..write('winAmount: $winAmount, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TwodOrderedBetItemsTable extends TwodOrderedBetItems
+    with TableInfo<$TwodOrderedBetItemsTable, TwodOrderedBetItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TwodOrderedBetItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _numberMeta = const VerificationMeta('number');
+  @override
+  late final GeneratedColumn<String> number = GeneratedColumn<String>(
+    'number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+    'amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _winAmountMeta = const VerificationMeta(
+    'winAmount',
+  );
+  @override
+  late final GeneratedColumn<double> winAmount = GeneratedColumn<double>(
+    'win_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _orderNumberMeta = const VerificationMeta(
+    'orderNumber',
+  );
+  @override
+  late final GeneratedColumn<String> orderNumber = GeneratedColumn<String>(
+    'order_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES twod_orders (order_number) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    number,
+    amount,
+    status,
+    winAmount,
+    orderNumber,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'twod_ordered_bet_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TwodOrderedBetItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('number')) {
+      context.handle(
+        _numberMeta,
+        number.isAcceptableOrUnknown(data['number']!, _numberMeta),
+      );
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('win_amount')) {
+      context.handle(
+        _winAmountMeta,
+        winAmount.isAcceptableOrUnknown(data['win_amount']!, _winAmountMeta),
+      );
+    }
+    if (data.containsKey('order_number')) {
+      context.handle(
+        _orderNumberMeta,
+        orderNumber.isAcceptableOrUnknown(
+          data['order_number']!,
+          _orderNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_orderNumberMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TwodOrderedBetItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TwodOrderedBetItem(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      number: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}number'],
+      ),
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}amount'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      ),
+      winAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}win_amount'],
+      ),
+      orderNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}order_number'],
+      )!,
+    );
+  }
+
+  @override
+  $TwodOrderedBetItemsTable createAlias(String alias) {
+    return $TwodOrderedBetItemsTable(attachedDatabase, alias);
+  }
+}
+
+class TwodOrderedBetItem extends DataClass
+    implements Insertable<TwodOrderedBetItem> {
+  final int id;
+  final String? number;
+  final double? amount;
+  final String? status;
+  final double? winAmount;
+  final String orderNumber;
+  const TwodOrderedBetItem({
+    required this.id,
+    this.number,
+    this.amount,
+    this.status,
+    this.winAmount,
+    required this.orderNumber,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || number != null) {
+      map['number'] = Variable<String>(number);
+    }
+    if (!nullToAbsent || amount != null) {
+      map['amount'] = Variable<double>(amount);
+    }
+    if (!nullToAbsent || status != null) {
+      map['status'] = Variable<String>(status);
+    }
+    if (!nullToAbsent || winAmount != null) {
+      map['win_amount'] = Variable<double>(winAmount);
+    }
+    map['order_number'] = Variable<String>(orderNumber);
+    return map;
+  }
+
+  TwodOrderedBetItemsCompanion toCompanion(bool nullToAbsent) {
+    return TwodOrderedBetItemsCompanion(
+      id: Value(id),
+      number: number == null && nullToAbsent
+          ? const Value.absent()
+          : Value(number),
+      amount: amount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amount),
+      status: status == null && nullToAbsent
+          ? const Value.absent()
+          : Value(status),
+      winAmount: winAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(winAmount),
+      orderNumber: Value(orderNumber),
+    );
+  }
+
+  factory TwodOrderedBetItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TwodOrderedBetItem(
+      id: serializer.fromJson<int>(json['id']),
+      number: serializer.fromJson<String?>(json['number']),
+      amount: serializer.fromJson<double?>(json['amount']),
+      status: serializer.fromJson<String?>(json['status']),
+      winAmount: serializer.fromJson<double?>(json['winAmount']),
+      orderNumber: serializer.fromJson<String>(json['orderNumber']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'number': serializer.toJson<String?>(number),
+      'amount': serializer.toJson<double?>(amount),
+      'status': serializer.toJson<String?>(status),
+      'winAmount': serializer.toJson<double?>(winAmount),
+      'orderNumber': serializer.toJson<String>(orderNumber),
+    };
+  }
+
+  TwodOrderedBetItem copyWith({
+    int? id,
+    Value<String?> number = const Value.absent(),
+    Value<double?> amount = const Value.absent(),
+    Value<String?> status = const Value.absent(),
+    Value<double?> winAmount = const Value.absent(),
+    String? orderNumber,
+  }) => TwodOrderedBetItem(
+    id: id ?? this.id,
+    number: number.present ? number.value : this.number,
+    amount: amount.present ? amount.value : this.amount,
+    status: status.present ? status.value : this.status,
+    winAmount: winAmount.present ? winAmount.value : this.winAmount,
+    orderNumber: orderNumber ?? this.orderNumber,
+  );
+  TwodOrderedBetItem copyWithCompanion(TwodOrderedBetItemsCompanion data) {
+    return TwodOrderedBetItem(
+      id: data.id.present ? data.id.value : this.id,
+      number: data.number.present ? data.number.value : this.number,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      status: data.status.present ? data.status.value : this.status,
+      winAmount: data.winAmount.present ? data.winAmount.value : this.winAmount,
+      orderNumber: data.orderNumber.present
+          ? data.orderNumber.value
+          : this.orderNumber,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TwodOrderedBetItem(')
+          ..write('id: $id, ')
+          ..write('number: $number, ')
+          ..write('amount: $amount, ')
+          ..write('status: $status, ')
+          ..write('winAmount: $winAmount, ')
+          ..write('orderNumber: $orderNumber')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, number, amount, status, winAmount, orderNumber);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TwodOrderedBetItem &&
+          other.id == this.id &&
+          other.number == this.number &&
+          other.amount == this.amount &&
+          other.status == this.status &&
+          other.winAmount == this.winAmount &&
+          other.orderNumber == this.orderNumber);
+}
+
+class TwodOrderedBetItemsCompanion extends UpdateCompanion<TwodOrderedBetItem> {
+  final Value<int> id;
+  final Value<String?> number;
+  final Value<double?> amount;
+  final Value<String?> status;
+  final Value<double?> winAmount;
+  final Value<String> orderNumber;
+  const TwodOrderedBetItemsCompanion({
+    this.id = const Value.absent(),
+    this.number = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.status = const Value.absent(),
+    this.winAmount = const Value.absent(),
+    this.orderNumber = const Value.absent(),
+  });
+  TwodOrderedBetItemsCompanion.insert({
+    this.id = const Value.absent(),
+    this.number = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.status = const Value.absent(),
+    this.winAmount = const Value.absent(),
+    required String orderNumber,
+  }) : orderNumber = Value(orderNumber);
+  static Insertable<TwodOrderedBetItem> custom({
+    Expression<int>? id,
+    Expression<String>? number,
+    Expression<double>? amount,
+    Expression<String>? status,
+    Expression<double>? winAmount,
+    Expression<String>? orderNumber,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (number != null) 'number': number,
+      if (amount != null) 'amount': amount,
+      if (status != null) 'status': status,
+      if (winAmount != null) 'win_amount': winAmount,
+      if (orderNumber != null) 'order_number': orderNumber,
+    });
+  }
+
+  TwodOrderedBetItemsCompanion copyWith({
+    Value<int>? id,
+    Value<String?>? number,
+    Value<double?>? amount,
+    Value<String?>? status,
+    Value<double?>? winAmount,
+    Value<String>? orderNumber,
+  }) {
+    return TwodOrderedBetItemsCompanion(
+      id: id ?? this.id,
+      number: number ?? this.number,
+      amount: amount ?? this.amount,
+      status: status ?? this.status,
+      winAmount: winAmount ?? this.winAmount,
+      orderNumber: orderNumber ?? this.orderNumber,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (number.present) {
+      map['number'] = Variable<String>(number.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (winAmount.present) {
+      map['win_amount'] = Variable<double>(winAmount.value);
+    }
+    if (orderNumber.present) {
+      map['order_number'] = Variable<String>(orderNumber.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TwodOrderedBetItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('number: $number, ')
+          ..write('amount: $amount, ')
+          ..write('status: $status, ')
+          ..write('winAmount: $winAmount, ')
+          ..write('orderNumber: $orderNumber')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $UserTable user = $UserTable(this);
   late final $SessionTable session = $SessionTable(this);
-  late final $BannerTable banner = $BannerTable(this);
-  late final $ThreedNumberTable threedNumber = $ThreedNumberTable(this);
+  late final $BannersTable banners = $BannersTable(this);
+  late final $ThreedNumbersTable threedNumbers = $ThreedNumbersTable(this);
   late final $AppConfigTable appConfig = $AppConfigTable(this);
+  late final $ThreedOrdersTable threedOrders = $ThreedOrdersTable(this);
+  late final $ThreedOrderedBetItemsTable threedOrderedBetItems =
+      $ThreedOrderedBetItemsTable(this);
+  late final $TwodOrdersTable twodOrders = $TwodOrdersTable(this);
+  late final $TwodOrderedBetItemsTable twodOrderedBetItems =
+      $TwodOrderedBetItemsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3541,10 +5613,33 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     user,
     session,
-    banner,
-    threedNumber,
+    banners,
+    threedNumbers,
     appConfig,
+    threedOrders,
+    threedOrderedBetItems,
+    twodOrders,
+    twodOrderedBetItems,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'threed_orders',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('threed_ordered_bet_items', kind: UpdateKind.delete),
+      ],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'twod_orders',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('twod_ordered_bet_items', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
 typedef $$UserTableCreateCompanionBuilder =
@@ -4250,16 +6345,16 @@ typedef $$SessionTableProcessedTableManager =
       SessionData,
       PrefetchHooks Function()
     >;
-typedef $$BannerTableCreateCompanionBuilder =
-    BannerCompanion Function({
+typedef $$BannersTableCreateCompanionBuilder =
+    BannersCompanion Function({
       Value<int> id,
       required String imgUrl,
       required String link,
       Value<String?> content,
       Value<int> priority,
     });
-typedef $$BannerTableUpdateCompanionBuilder =
-    BannerCompanion Function({
+typedef $$BannersTableUpdateCompanionBuilder =
+    BannersCompanion Function({
       Value<int> id,
       Value<String> imgUrl,
       Value<String> link,
@@ -4267,9 +6362,9 @@ typedef $$BannerTableUpdateCompanionBuilder =
       Value<int> priority,
     });
 
-class $$BannerTableFilterComposer
-    extends Composer<_$AppDatabase, $BannerTable> {
-  $$BannerTableFilterComposer({
+class $$BannersTableFilterComposer
+    extends Composer<_$AppDatabase, $BannersTable> {
+  $$BannersTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -4302,9 +6397,9 @@ class $$BannerTableFilterComposer
   );
 }
 
-class $$BannerTableOrderingComposer
-    extends Composer<_$AppDatabase, $BannerTable> {
-  $$BannerTableOrderingComposer({
+class $$BannersTableOrderingComposer
+    extends Composer<_$AppDatabase, $BannersTable> {
+  $$BannersTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -4337,9 +6432,9 @@ class $$BannerTableOrderingComposer
   );
 }
 
-class $$BannerTableAnnotationComposer
-    extends Composer<_$AppDatabase, $BannerTable> {
-  $$BannerTableAnnotationComposer({
+class $$BannersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BannersTable> {
+  $$BannersTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -4362,32 +6457,32 @@ class $$BannerTableAnnotationComposer
       $composableBuilder(column: $table.priority, builder: (column) => column);
 }
 
-class $$BannerTableTableManager
+class $$BannersTableTableManager
     extends
         RootTableManager<
           _$AppDatabase,
-          $BannerTable,
-          BannerData,
-          $$BannerTableFilterComposer,
-          $$BannerTableOrderingComposer,
-          $$BannerTableAnnotationComposer,
-          $$BannerTableCreateCompanionBuilder,
-          $$BannerTableUpdateCompanionBuilder,
-          (BannerData, BaseReferences<_$AppDatabase, $BannerTable, BannerData>),
-          BannerData,
+          $BannersTable,
+          Banner,
+          $$BannersTableFilterComposer,
+          $$BannersTableOrderingComposer,
+          $$BannersTableAnnotationComposer,
+          $$BannersTableCreateCompanionBuilder,
+          $$BannersTableUpdateCompanionBuilder,
+          (Banner, BaseReferences<_$AppDatabase, $BannersTable, Banner>),
+          Banner,
           PrefetchHooks Function()
         > {
-  $$BannerTableTableManager(_$AppDatabase db, $BannerTable table)
+  $$BannersTableTableManager(_$AppDatabase db, $BannersTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$BannerTableFilterComposer($db: db, $table: table),
+              $$BannersTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$BannerTableOrderingComposer($db: db, $table: table),
+              $$BannersTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$BannerTableAnnotationComposer($db: db, $table: table),
+              $$BannersTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -4395,7 +6490,7 @@ class $$BannerTableTableManager
                 Value<String> link = const Value.absent(),
                 Value<String?> content = const Value.absent(),
                 Value<int> priority = const Value.absent(),
-              }) => BannerCompanion(
+              }) => BannersCompanion(
                 id: id,
                 imgUrl: imgUrl,
                 link: link,
@@ -4409,7 +6504,7 @@ class $$BannerTableTableManager
                 required String link,
                 Value<String?> content = const Value.absent(),
                 Value<int> priority = const Value.absent(),
-              }) => BannerCompanion.insert(
+              }) => BannersCompanion.insert(
                 id: id,
                 imgUrl: imgUrl,
                 link: link,
@@ -4424,22 +6519,22 @@ class $$BannerTableTableManager
       );
 }
 
-typedef $$BannerTableProcessedTableManager =
+typedef $$BannersTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
-      $BannerTable,
-      BannerData,
-      $$BannerTableFilterComposer,
-      $$BannerTableOrderingComposer,
-      $$BannerTableAnnotationComposer,
-      $$BannerTableCreateCompanionBuilder,
-      $$BannerTableUpdateCompanionBuilder,
-      (BannerData, BaseReferences<_$AppDatabase, $BannerTable, BannerData>),
-      BannerData,
+      $BannersTable,
+      Banner,
+      $$BannersTableFilterComposer,
+      $$BannersTableOrderingComposer,
+      $$BannersTableAnnotationComposer,
+      $$BannersTableCreateCompanionBuilder,
+      $$BannersTableUpdateCompanionBuilder,
+      (Banner, BaseReferences<_$AppDatabase, $BannersTable, Banner>),
+      Banner,
       PrefetchHooks Function()
     >;
-typedef $$ThreedNumberTableCreateCompanionBuilder =
-    ThreedNumberCompanion Function({
+typedef $$ThreedNumbersTableCreateCompanionBuilder =
+    ThreedNumbersCompanion Function({
       Value<int> id,
       required String betDate,
       required String number,
@@ -4448,8 +6543,8 @@ typedef $$ThreedNumberTableCreateCompanionBuilder =
       required BetNumberStatus status,
       required String betTime,
     });
-typedef $$ThreedNumberTableUpdateCompanionBuilder =
-    ThreedNumberCompanion Function({
+typedef $$ThreedNumbersTableUpdateCompanionBuilder =
+    ThreedNumbersCompanion Function({
       Value<int> id,
       Value<String> betDate,
       Value<String> number,
@@ -4459,9 +6554,9 @@ typedef $$ThreedNumberTableUpdateCompanionBuilder =
       Value<String> betTime,
     });
 
-class $$ThreedNumberTableFilterComposer
-    extends Composer<_$AppDatabase, $ThreedNumberTable> {
-  $$ThreedNumberTableFilterComposer({
+class $$ThreedNumbersTableFilterComposer
+    extends Composer<_$AppDatabase, $ThreedNumbersTable> {
+  $$ThreedNumbersTableFilterComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -4505,9 +6600,9 @@ class $$ThreedNumberTableFilterComposer
   );
 }
 
-class $$ThreedNumberTableOrderingComposer
-    extends Composer<_$AppDatabase, $ThreedNumberTable> {
-  $$ThreedNumberTableOrderingComposer({
+class $$ThreedNumbersTableOrderingComposer
+    extends Composer<_$AppDatabase, $ThreedNumbersTable> {
+  $$ThreedNumbersTableOrderingComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -4550,9 +6645,9 @@ class $$ThreedNumberTableOrderingComposer
   );
 }
 
-class $$ThreedNumberTableAnnotationComposer
-    extends Composer<_$AppDatabase, $ThreedNumberTable> {
-  $$ThreedNumberTableAnnotationComposer({
+class $$ThreedNumbersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ThreedNumbersTable> {
+  $$ThreedNumbersTableAnnotationComposer({
     required super.$db,
     required super.$table,
     super.joinBuilder,
@@ -4585,35 +6680,35 @@ class $$ThreedNumberTableAnnotationComposer
       $composableBuilder(column: $table.betTime, builder: (column) => column);
 }
 
-class $$ThreedNumberTableTableManager
+class $$ThreedNumbersTableTableManager
     extends
         RootTableManager<
           _$AppDatabase,
-          $ThreedNumberTable,
-          ThreedNumberData,
-          $$ThreedNumberTableFilterComposer,
-          $$ThreedNumberTableOrderingComposer,
-          $$ThreedNumberTableAnnotationComposer,
-          $$ThreedNumberTableCreateCompanionBuilder,
-          $$ThreedNumberTableUpdateCompanionBuilder,
+          $ThreedNumbersTable,
+          ThreedNumber,
+          $$ThreedNumbersTableFilterComposer,
+          $$ThreedNumbersTableOrderingComposer,
+          $$ThreedNumbersTableAnnotationComposer,
+          $$ThreedNumbersTableCreateCompanionBuilder,
+          $$ThreedNumbersTableUpdateCompanionBuilder,
           (
-            ThreedNumberData,
-            BaseReferences<_$AppDatabase, $ThreedNumberTable, ThreedNumberData>,
+            ThreedNumber,
+            BaseReferences<_$AppDatabase, $ThreedNumbersTable, ThreedNumber>,
           ),
-          ThreedNumberData,
+          ThreedNumber,
           PrefetchHooks Function()
         > {
-  $$ThreedNumberTableTableManager(_$AppDatabase db, $ThreedNumberTable table)
+  $$ThreedNumbersTableTableManager(_$AppDatabase db, $ThreedNumbersTable table)
     : super(
         TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
-              $$ThreedNumberTableFilterComposer($db: db, $table: table),
+              $$ThreedNumbersTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
-              $$ThreedNumberTableOrderingComposer($db: db, $table: table),
+              $$ThreedNumbersTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
-              $$ThreedNumberTableAnnotationComposer($db: db, $table: table),
+              $$ThreedNumbersTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -4623,7 +6718,7 @@ class $$ThreedNumberTableTableManager
                 Value<double> permittedAmount = const Value.absent(),
                 Value<BetNumberStatus> status = const Value.absent(),
                 Value<String> betTime = const Value.absent(),
-              }) => ThreedNumberCompanion(
+              }) => ThreedNumbersCompanion(
                 id: id,
                 betDate: betDate,
                 number: number,
@@ -4641,7 +6736,7 @@ class $$ThreedNumberTableTableManager
                 required double permittedAmount,
                 required BetNumberStatus status,
                 required String betTime,
-              }) => ThreedNumberCompanion.insert(
+              }) => ThreedNumbersCompanion.insert(
                 id: id,
                 betDate: betDate,
                 number: number,
@@ -4658,21 +6753,21 @@ class $$ThreedNumberTableTableManager
       );
 }
 
-typedef $$ThreedNumberTableProcessedTableManager =
+typedef $$ThreedNumbersTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
-      $ThreedNumberTable,
-      ThreedNumberData,
-      $$ThreedNumberTableFilterComposer,
-      $$ThreedNumberTableOrderingComposer,
-      $$ThreedNumberTableAnnotationComposer,
-      $$ThreedNumberTableCreateCompanionBuilder,
-      $$ThreedNumberTableUpdateCompanionBuilder,
+      $ThreedNumbersTable,
+      ThreedNumber,
+      $$ThreedNumbersTableFilterComposer,
+      $$ThreedNumbersTableOrderingComposer,
+      $$ThreedNumbersTableAnnotationComposer,
+      $$ThreedNumbersTableCreateCompanionBuilder,
+      $$ThreedNumbersTableUpdateCompanionBuilder,
       (
-        ThreedNumberData,
-        BaseReferences<_$AppDatabase, $ThreedNumberTable, ThreedNumberData>,
+        ThreedNumber,
+        BaseReferences<_$AppDatabase, $ThreedNumbersTable, ThreedNumber>,
       ),
-      ThreedNumberData,
+      ThreedNumber,
       PrefetchHooks Function()
     >;
 typedef $$AppConfigTableCreateCompanionBuilder =
@@ -5184,6 +7279,1557 @@ typedef $$AppConfigTableProcessedTableManager =
       AppConfigData,
       PrefetchHooks Function()
     >;
+typedef $$ThreedOrdersTableCreateCompanionBuilder =
+    ThreedOrdersCompanion Function({
+      required String orderNumber,
+      Value<String?> userId,
+      Value<String?> username,
+      Value<String?> phoneNumber,
+      Value<String?> betDate,
+      Value<String?> betTime,
+      Value<String?> count,
+      Value<double?> amount,
+      Value<double?> winAmount,
+      Value<String?> createdAt,
+      Value<int> rowid,
+    });
+typedef $$ThreedOrdersTableUpdateCompanionBuilder =
+    ThreedOrdersCompanion Function({
+      Value<String> orderNumber,
+      Value<String?> userId,
+      Value<String?> username,
+      Value<String?> phoneNumber,
+      Value<String?> betDate,
+      Value<String?> betTime,
+      Value<String?> count,
+      Value<double?> amount,
+      Value<double?> winAmount,
+      Value<String?> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$ThreedOrdersTableReferences
+    extends BaseReferences<_$AppDatabase, $ThreedOrdersTable, ThreedOrder> {
+  $$ThreedOrdersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<
+    $ThreedOrderedBetItemsTable,
+    List<ThreedOrderedBetItem>
+  >
+  _threedOrderedBetItemsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.threedOrderedBetItems,
+        aliasName: $_aliasNameGenerator(
+          db.threedOrders.orderNumber,
+          db.threedOrderedBetItems.orderNumber,
+        ),
+      );
+
+  $$ThreedOrderedBetItemsTableProcessedTableManager
+  get threedOrderedBetItemsRefs {
+    final manager =
+        $$ThreedOrderedBetItemsTableTableManager(
+          $_db,
+          $_db.threedOrderedBetItems,
+        ).filter(
+          (f) => f.orderNumber.orderNumber.sqlEquals(
+            $_itemColumn<String>('order_number')!,
+          ),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _threedOrderedBetItemsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ThreedOrdersTableFilterComposer
+    extends Composer<_$AppDatabase, $ThreedOrdersTable> {
+  $$ThreedOrdersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get orderNumber => $composableBuilder(
+    column: $table.orderNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get username => $composableBuilder(
+    column: $table.username,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get betDate => $composableBuilder(
+    column: $table.betDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get betTime => $composableBuilder(
+    column: $table.betTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get winAmount => $composableBuilder(
+    column: $table.winAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> threedOrderedBetItemsRefs(
+    Expression<bool> Function($$ThreedOrderedBetItemsTableFilterComposer f) f,
+  ) {
+    final $$ThreedOrderedBetItemsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.orderNumber,
+          referencedTable: $db.threedOrderedBetItems,
+          getReferencedColumn: (t) => t.orderNumber,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ThreedOrderedBetItemsTableFilterComposer(
+                $db: $db,
+                $table: $db.threedOrderedBetItems,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$ThreedOrdersTableOrderingComposer
+    extends Composer<_$AppDatabase, $ThreedOrdersTable> {
+  $$ThreedOrdersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get orderNumber => $composableBuilder(
+    column: $table.orderNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get username => $composableBuilder(
+    column: $table.username,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betDate => $composableBuilder(
+    column: $table.betDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betTime => $composableBuilder(
+    column: $table.betTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get winAmount => $composableBuilder(
+    column: $table.winAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ThreedOrdersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ThreedOrdersTable> {
+  $$ThreedOrdersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get orderNumber => $composableBuilder(
+    column: $table.orderNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get username =>
+      $composableBuilder(column: $table.username, builder: (column) => column);
+
+  GeneratedColumn<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get betDate =>
+      $composableBuilder(column: $table.betDate, builder: (column) => column);
+
+  GeneratedColumn<String> get betTime =>
+      $composableBuilder(column: $table.betTime, builder: (column) => column);
+
+  GeneratedColumn<String> get count =>
+      $composableBuilder(column: $table.count, builder: (column) => column);
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<double> get winAmount =>
+      $composableBuilder(column: $table.winAmount, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> threedOrderedBetItemsRefs<T extends Object>(
+    Expression<T> Function($$ThreedOrderedBetItemsTableAnnotationComposer a) f,
+  ) {
+    final $$ThreedOrderedBetItemsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.orderNumber,
+          referencedTable: $db.threedOrderedBetItems,
+          getReferencedColumn: (t) => t.orderNumber,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ThreedOrderedBetItemsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.threedOrderedBetItems,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$ThreedOrdersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ThreedOrdersTable,
+          ThreedOrder,
+          $$ThreedOrdersTableFilterComposer,
+          $$ThreedOrdersTableOrderingComposer,
+          $$ThreedOrdersTableAnnotationComposer,
+          $$ThreedOrdersTableCreateCompanionBuilder,
+          $$ThreedOrdersTableUpdateCompanionBuilder,
+          (ThreedOrder, $$ThreedOrdersTableReferences),
+          ThreedOrder,
+          PrefetchHooks Function({bool threedOrderedBetItemsRefs})
+        > {
+  $$ThreedOrdersTableTableManager(_$AppDatabase db, $ThreedOrdersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ThreedOrdersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ThreedOrdersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ThreedOrdersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> orderNumber = const Value.absent(),
+                Value<String?> userId = const Value.absent(),
+                Value<String?> username = const Value.absent(),
+                Value<String?> phoneNumber = const Value.absent(),
+                Value<String?> betDate = const Value.absent(),
+                Value<String?> betTime = const Value.absent(),
+                Value<String?> count = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<double?> winAmount = const Value.absent(),
+                Value<String?> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ThreedOrdersCompanion(
+                orderNumber: orderNumber,
+                userId: userId,
+                username: username,
+                phoneNumber: phoneNumber,
+                betDate: betDate,
+                betTime: betTime,
+                count: count,
+                amount: amount,
+                winAmount: winAmount,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String orderNumber,
+                Value<String?> userId = const Value.absent(),
+                Value<String?> username = const Value.absent(),
+                Value<String?> phoneNumber = const Value.absent(),
+                Value<String?> betDate = const Value.absent(),
+                Value<String?> betTime = const Value.absent(),
+                Value<String?> count = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<double?> winAmount = const Value.absent(),
+                Value<String?> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ThreedOrdersCompanion.insert(
+                orderNumber: orderNumber,
+                userId: userId,
+                username: username,
+                phoneNumber: phoneNumber,
+                betDate: betDate,
+                betTime: betTime,
+                count: count,
+                amount: amount,
+                winAmount: winAmount,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ThreedOrdersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({threedOrderedBetItemsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (threedOrderedBetItemsRefs) db.threedOrderedBetItems,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (threedOrderedBetItemsRefs)
+                    await $_getPrefetchedData<
+                      ThreedOrder,
+                      $ThreedOrdersTable,
+                      ThreedOrderedBetItem
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ThreedOrdersTableReferences
+                          ._threedOrderedBetItemsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ThreedOrdersTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).threedOrderedBetItemsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where(
+                            (e) => e.orderNumber == item.orderNumber,
+                          ),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ThreedOrdersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ThreedOrdersTable,
+      ThreedOrder,
+      $$ThreedOrdersTableFilterComposer,
+      $$ThreedOrdersTableOrderingComposer,
+      $$ThreedOrdersTableAnnotationComposer,
+      $$ThreedOrdersTableCreateCompanionBuilder,
+      $$ThreedOrdersTableUpdateCompanionBuilder,
+      (ThreedOrder, $$ThreedOrdersTableReferences),
+      ThreedOrder,
+      PrefetchHooks Function({bool threedOrderedBetItemsRefs})
+    >;
+typedef $$ThreedOrderedBetItemsTableCreateCompanionBuilder =
+    ThreedOrderedBetItemsCompanion Function({
+      Value<int> id,
+      Value<String?> number,
+      Value<double?> amount,
+      Value<String?> status,
+      Value<double?> winAmount,
+      required String orderNumber,
+    });
+typedef $$ThreedOrderedBetItemsTableUpdateCompanionBuilder =
+    ThreedOrderedBetItemsCompanion Function({
+      Value<int> id,
+      Value<String?> number,
+      Value<double?> amount,
+      Value<String?> status,
+      Value<double?> winAmount,
+      Value<String> orderNumber,
+    });
+
+final class $$ThreedOrderedBetItemsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ThreedOrderedBetItemsTable,
+          ThreedOrderedBetItem
+        > {
+  $$ThreedOrderedBetItemsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ThreedOrdersTable _orderNumberTable(_$AppDatabase db) =>
+      db.threedOrders.createAlias(
+        $_aliasNameGenerator(
+          db.threedOrderedBetItems.orderNumber,
+          db.threedOrders.orderNumber,
+        ),
+      );
+
+  $$ThreedOrdersTableProcessedTableManager get orderNumber {
+    final $_column = $_itemColumn<String>('order_number')!;
+
+    final manager = $$ThreedOrdersTableTableManager(
+      $_db,
+      $_db.threedOrders,
+    ).filter((f) => f.orderNumber.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_orderNumberTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ThreedOrderedBetItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $ThreedOrderedBetItemsTable> {
+  $$ThreedOrderedBetItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get winAmount => $composableBuilder(
+    column: $table.winAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ThreedOrdersTableFilterComposer get orderNumber {
+    final $$ThreedOrdersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.orderNumber,
+      referencedTable: $db.threedOrders,
+      getReferencedColumn: (t) => t.orderNumber,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ThreedOrdersTableFilterComposer(
+            $db: $db,
+            $table: $db.threedOrders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ThreedOrderedBetItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ThreedOrderedBetItemsTable> {
+  $$ThreedOrderedBetItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get winAmount => $composableBuilder(
+    column: $table.winAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ThreedOrdersTableOrderingComposer get orderNumber {
+    final $$ThreedOrdersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.orderNumber,
+      referencedTable: $db.threedOrders,
+      getReferencedColumn: (t) => t.orderNumber,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ThreedOrdersTableOrderingComposer(
+            $db: $db,
+            $table: $db.threedOrders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ThreedOrderedBetItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ThreedOrderedBetItemsTable> {
+  $$ThreedOrderedBetItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<double> get winAmount =>
+      $composableBuilder(column: $table.winAmount, builder: (column) => column);
+
+  $$ThreedOrdersTableAnnotationComposer get orderNumber {
+    final $$ThreedOrdersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.orderNumber,
+      referencedTable: $db.threedOrders,
+      getReferencedColumn: (t) => t.orderNumber,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ThreedOrdersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.threedOrders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ThreedOrderedBetItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ThreedOrderedBetItemsTable,
+          ThreedOrderedBetItem,
+          $$ThreedOrderedBetItemsTableFilterComposer,
+          $$ThreedOrderedBetItemsTableOrderingComposer,
+          $$ThreedOrderedBetItemsTableAnnotationComposer,
+          $$ThreedOrderedBetItemsTableCreateCompanionBuilder,
+          $$ThreedOrderedBetItemsTableUpdateCompanionBuilder,
+          (ThreedOrderedBetItem, $$ThreedOrderedBetItemsTableReferences),
+          ThreedOrderedBetItem,
+          PrefetchHooks Function({bool orderNumber})
+        > {
+  $$ThreedOrderedBetItemsTableTableManager(
+    _$AppDatabase db,
+    $ThreedOrderedBetItemsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ThreedOrderedBetItemsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$ThreedOrderedBetItemsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ThreedOrderedBetItemsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> number = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<String?> status = const Value.absent(),
+                Value<double?> winAmount = const Value.absent(),
+                Value<String> orderNumber = const Value.absent(),
+              }) => ThreedOrderedBetItemsCompanion(
+                id: id,
+                number: number,
+                amount: amount,
+                status: status,
+                winAmount: winAmount,
+                orderNumber: orderNumber,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> number = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<String?> status = const Value.absent(),
+                Value<double?> winAmount = const Value.absent(),
+                required String orderNumber,
+              }) => ThreedOrderedBetItemsCompanion.insert(
+                id: id,
+                number: number,
+                amount: amount,
+                status: status,
+                winAmount: winAmount,
+                orderNumber: orderNumber,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ThreedOrderedBetItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({orderNumber = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (orderNumber) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.orderNumber,
+                                referencedTable:
+                                    $$ThreedOrderedBetItemsTableReferences
+                                        ._orderNumberTable(db),
+                                referencedColumn:
+                                    $$ThreedOrderedBetItemsTableReferences
+                                        ._orderNumberTable(db)
+                                        .orderNumber,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ThreedOrderedBetItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ThreedOrderedBetItemsTable,
+      ThreedOrderedBetItem,
+      $$ThreedOrderedBetItemsTableFilterComposer,
+      $$ThreedOrderedBetItemsTableOrderingComposer,
+      $$ThreedOrderedBetItemsTableAnnotationComposer,
+      $$ThreedOrderedBetItemsTableCreateCompanionBuilder,
+      $$ThreedOrderedBetItemsTableUpdateCompanionBuilder,
+      (ThreedOrderedBetItem, $$ThreedOrderedBetItemsTableReferences),
+      ThreedOrderedBetItem,
+      PrefetchHooks Function({bool orderNumber})
+    >;
+typedef $$TwodOrdersTableCreateCompanionBuilder =
+    TwodOrdersCompanion Function({
+      required String orderNumber,
+      Value<String?> userId,
+      Value<String?> username,
+      Value<String?> phoneNumber,
+      Value<String?> betDate,
+      Value<String?> betTime,
+      Value<String?> count,
+      Value<double?> amount,
+      Value<double?> winAmount,
+      Value<String?> createdAt,
+      Value<int> rowid,
+    });
+typedef $$TwodOrdersTableUpdateCompanionBuilder =
+    TwodOrdersCompanion Function({
+      Value<String> orderNumber,
+      Value<String?> userId,
+      Value<String?> username,
+      Value<String?> phoneNumber,
+      Value<String?> betDate,
+      Value<String?> betTime,
+      Value<String?> count,
+      Value<double?> amount,
+      Value<double?> winAmount,
+      Value<String?> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$TwodOrdersTableReferences
+    extends BaseReferences<_$AppDatabase, $TwodOrdersTable, TwodOrder> {
+  $$TwodOrdersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<
+    $TwodOrderedBetItemsTable,
+    List<TwodOrderedBetItem>
+  >
+  _twodOrderedBetItemsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.twodOrderedBetItems,
+        aliasName: $_aliasNameGenerator(
+          db.twodOrders.orderNumber,
+          db.twodOrderedBetItems.orderNumber,
+        ),
+      );
+
+  $$TwodOrderedBetItemsTableProcessedTableManager get twodOrderedBetItemsRefs {
+    final manager =
+        $$TwodOrderedBetItemsTableTableManager(
+          $_db,
+          $_db.twodOrderedBetItems,
+        ).filter(
+          (f) => f.orderNumber.orderNumber.sqlEquals(
+            $_itemColumn<String>('order_number')!,
+          ),
+        );
+
+    final cache = $_typedResult.readTableOrNull(
+      _twodOrderedBetItemsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$TwodOrdersTableFilterComposer
+    extends Composer<_$AppDatabase, $TwodOrdersTable> {
+  $$TwodOrdersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get orderNumber => $composableBuilder(
+    column: $table.orderNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get username => $composableBuilder(
+    column: $table.username,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get betDate => $composableBuilder(
+    column: $table.betDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get betTime => $composableBuilder(
+    column: $table.betTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get winAmount => $composableBuilder(
+    column: $table.winAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> twodOrderedBetItemsRefs(
+    Expression<bool> Function($$TwodOrderedBetItemsTableFilterComposer f) f,
+  ) {
+    final $$TwodOrderedBetItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.orderNumber,
+      referencedTable: $db.twodOrderedBetItems,
+      getReferencedColumn: (t) => t.orderNumber,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TwodOrderedBetItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.twodOrderedBetItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$TwodOrdersTableOrderingComposer
+    extends Composer<_$AppDatabase, $TwodOrdersTable> {
+  $$TwodOrdersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get orderNumber => $composableBuilder(
+    column: $table.orderNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get username => $composableBuilder(
+    column: $table.username,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betDate => $composableBuilder(
+    column: $table.betDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get betTime => $composableBuilder(
+    column: $table.betTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get winAmount => $composableBuilder(
+    column: $table.winAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TwodOrdersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TwodOrdersTable> {
+  $$TwodOrdersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get orderNumber => $composableBuilder(
+    column: $table.orderNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get username =>
+      $composableBuilder(column: $table.username, builder: (column) => column);
+
+  GeneratedColumn<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get betDate =>
+      $composableBuilder(column: $table.betDate, builder: (column) => column);
+
+  GeneratedColumn<String> get betTime =>
+      $composableBuilder(column: $table.betTime, builder: (column) => column);
+
+  GeneratedColumn<String> get count =>
+      $composableBuilder(column: $table.count, builder: (column) => column);
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<double> get winAmount =>
+      $composableBuilder(column: $table.winAmount, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> twodOrderedBetItemsRefs<T extends Object>(
+    Expression<T> Function($$TwodOrderedBetItemsTableAnnotationComposer a) f,
+  ) {
+    final $$TwodOrderedBetItemsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.orderNumber,
+          referencedTable: $db.twodOrderedBetItems,
+          getReferencedColumn: (t) => t.orderNumber,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$TwodOrderedBetItemsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.twodOrderedBetItems,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$TwodOrdersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TwodOrdersTable,
+          TwodOrder,
+          $$TwodOrdersTableFilterComposer,
+          $$TwodOrdersTableOrderingComposer,
+          $$TwodOrdersTableAnnotationComposer,
+          $$TwodOrdersTableCreateCompanionBuilder,
+          $$TwodOrdersTableUpdateCompanionBuilder,
+          (TwodOrder, $$TwodOrdersTableReferences),
+          TwodOrder,
+          PrefetchHooks Function({bool twodOrderedBetItemsRefs})
+        > {
+  $$TwodOrdersTableTableManager(_$AppDatabase db, $TwodOrdersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TwodOrdersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TwodOrdersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TwodOrdersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> orderNumber = const Value.absent(),
+                Value<String?> userId = const Value.absent(),
+                Value<String?> username = const Value.absent(),
+                Value<String?> phoneNumber = const Value.absent(),
+                Value<String?> betDate = const Value.absent(),
+                Value<String?> betTime = const Value.absent(),
+                Value<String?> count = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<double?> winAmount = const Value.absent(),
+                Value<String?> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TwodOrdersCompanion(
+                orderNumber: orderNumber,
+                userId: userId,
+                username: username,
+                phoneNumber: phoneNumber,
+                betDate: betDate,
+                betTime: betTime,
+                count: count,
+                amount: amount,
+                winAmount: winAmount,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String orderNumber,
+                Value<String?> userId = const Value.absent(),
+                Value<String?> username = const Value.absent(),
+                Value<String?> phoneNumber = const Value.absent(),
+                Value<String?> betDate = const Value.absent(),
+                Value<String?> betTime = const Value.absent(),
+                Value<String?> count = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<double?> winAmount = const Value.absent(),
+                Value<String?> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TwodOrdersCompanion.insert(
+                orderNumber: orderNumber,
+                userId: userId,
+                username: username,
+                phoneNumber: phoneNumber,
+                betDate: betDate,
+                betTime: betTime,
+                count: count,
+                amount: amount,
+                winAmount: winAmount,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$TwodOrdersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({twodOrderedBetItemsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (twodOrderedBetItemsRefs) db.twodOrderedBetItems,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (twodOrderedBetItemsRefs)
+                    await $_getPrefetchedData<
+                      TwodOrder,
+                      $TwodOrdersTable,
+                      TwodOrderedBetItem
+                    >(
+                      currentTable: table,
+                      referencedTable: $$TwodOrdersTableReferences
+                          ._twodOrderedBetItemsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$TwodOrdersTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).twodOrderedBetItemsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where(
+                            (e) => e.orderNumber == item.orderNumber,
+                          ),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TwodOrdersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TwodOrdersTable,
+      TwodOrder,
+      $$TwodOrdersTableFilterComposer,
+      $$TwodOrdersTableOrderingComposer,
+      $$TwodOrdersTableAnnotationComposer,
+      $$TwodOrdersTableCreateCompanionBuilder,
+      $$TwodOrdersTableUpdateCompanionBuilder,
+      (TwodOrder, $$TwodOrdersTableReferences),
+      TwodOrder,
+      PrefetchHooks Function({bool twodOrderedBetItemsRefs})
+    >;
+typedef $$TwodOrderedBetItemsTableCreateCompanionBuilder =
+    TwodOrderedBetItemsCompanion Function({
+      Value<int> id,
+      Value<String?> number,
+      Value<double?> amount,
+      Value<String?> status,
+      Value<double?> winAmount,
+      required String orderNumber,
+    });
+typedef $$TwodOrderedBetItemsTableUpdateCompanionBuilder =
+    TwodOrderedBetItemsCompanion Function({
+      Value<int> id,
+      Value<String?> number,
+      Value<double?> amount,
+      Value<String?> status,
+      Value<double?> winAmount,
+      Value<String> orderNumber,
+    });
+
+final class $$TwodOrderedBetItemsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $TwodOrderedBetItemsTable,
+          TwodOrderedBetItem
+        > {
+  $$TwodOrderedBetItemsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $TwodOrdersTable _orderNumberTable(_$AppDatabase db) =>
+      db.twodOrders.createAlias(
+        $_aliasNameGenerator(
+          db.twodOrderedBetItems.orderNumber,
+          db.twodOrders.orderNumber,
+        ),
+      );
+
+  $$TwodOrdersTableProcessedTableManager get orderNumber {
+    final $_column = $_itemColumn<String>('order_number')!;
+
+    final manager = $$TwodOrdersTableTableManager(
+      $_db,
+      $_db.twodOrders,
+    ).filter((f) => f.orderNumber.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_orderNumberTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TwodOrderedBetItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $TwodOrderedBetItemsTable> {
+  $$TwodOrderedBetItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get winAmount => $composableBuilder(
+    column: $table.winAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$TwodOrdersTableFilterComposer get orderNumber {
+    final $$TwodOrdersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.orderNumber,
+      referencedTable: $db.twodOrders,
+      getReferencedColumn: (t) => t.orderNumber,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TwodOrdersTableFilterComposer(
+            $db: $db,
+            $table: $db.twodOrders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TwodOrderedBetItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TwodOrderedBetItemsTable> {
+  $$TwodOrderedBetItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get number => $composableBuilder(
+    column: $table.number,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get winAmount => $composableBuilder(
+    column: $table.winAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$TwodOrdersTableOrderingComposer get orderNumber {
+    final $$TwodOrdersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.orderNumber,
+      referencedTable: $db.twodOrders,
+      getReferencedColumn: (t) => t.orderNumber,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TwodOrdersTableOrderingComposer(
+            $db: $db,
+            $table: $db.twodOrders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TwodOrderedBetItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TwodOrderedBetItemsTable> {
+  $$TwodOrderedBetItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get number =>
+      $composableBuilder(column: $table.number, builder: (column) => column);
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<double> get winAmount =>
+      $composableBuilder(column: $table.winAmount, builder: (column) => column);
+
+  $$TwodOrdersTableAnnotationComposer get orderNumber {
+    final $$TwodOrdersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.orderNumber,
+      referencedTable: $db.twodOrders,
+      getReferencedColumn: (t) => t.orderNumber,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TwodOrdersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.twodOrders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TwodOrderedBetItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TwodOrderedBetItemsTable,
+          TwodOrderedBetItem,
+          $$TwodOrderedBetItemsTableFilterComposer,
+          $$TwodOrderedBetItemsTableOrderingComposer,
+          $$TwodOrderedBetItemsTableAnnotationComposer,
+          $$TwodOrderedBetItemsTableCreateCompanionBuilder,
+          $$TwodOrderedBetItemsTableUpdateCompanionBuilder,
+          (TwodOrderedBetItem, $$TwodOrderedBetItemsTableReferences),
+          TwodOrderedBetItem,
+          PrefetchHooks Function({bool orderNumber})
+        > {
+  $$TwodOrderedBetItemsTableTableManager(
+    _$AppDatabase db,
+    $TwodOrderedBetItemsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TwodOrderedBetItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TwodOrderedBetItemsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$TwodOrderedBetItemsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> number = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<String?> status = const Value.absent(),
+                Value<double?> winAmount = const Value.absent(),
+                Value<String> orderNumber = const Value.absent(),
+              }) => TwodOrderedBetItemsCompanion(
+                id: id,
+                number: number,
+                amount: amount,
+                status: status,
+                winAmount: winAmount,
+                orderNumber: orderNumber,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String?> number = const Value.absent(),
+                Value<double?> amount = const Value.absent(),
+                Value<String?> status = const Value.absent(),
+                Value<double?> winAmount = const Value.absent(),
+                required String orderNumber,
+              }) => TwodOrderedBetItemsCompanion.insert(
+                id: id,
+                number: number,
+                amount: amount,
+                status: status,
+                winAmount: winAmount,
+                orderNumber: orderNumber,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$TwodOrderedBetItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({orderNumber = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (orderNumber) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.orderNumber,
+                                referencedTable:
+                                    $$TwodOrderedBetItemsTableReferences
+                                        ._orderNumberTable(db),
+                                referencedColumn:
+                                    $$TwodOrderedBetItemsTableReferences
+                                        ._orderNumberTable(db)
+                                        .orderNumber,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TwodOrderedBetItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TwodOrderedBetItemsTable,
+      TwodOrderedBetItem,
+      $$TwodOrderedBetItemsTableFilterComposer,
+      $$TwodOrderedBetItemsTableOrderingComposer,
+      $$TwodOrderedBetItemsTableAnnotationComposer,
+      $$TwodOrderedBetItemsTableCreateCompanionBuilder,
+      $$TwodOrderedBetItemsTableUpdateCompanionBuilder,
+      (TwodOrderedBetItem, $$TwodOrderedBetItemsTableReferences),
+      TwodOrderedBetItem,
+      PrefetchHooks Function({bool orderNumber})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5191,10 +8837,18 @@ class $AppDatabaseManager {
   $$UserTableTableManager get user => $$UserTableTableManager(_db, _db.user);
   $$SessionTableTableManager get session =>
       $$SessionTableTableManager(_db, _db.session);
-  $$BannerTableTableManager get banner =>
-      $$BannerTableTableManager(_db, _db.banner);
-  $$ThreedNumberTableTableManager get threedNumber =>
-      $$ThreedNumberTableTableManager(_db, _db.threedNumber);
+  $$BannersTableTableManager get banners =>
+      $$BannersTableTableManager(_db, _db.banners);
+  $$ThreedNumbersTableTableManager get threedNumbers =>
+      $$ThreedNumbersTableTableManager(_db, _db.threedNumbers);
   $$AppConfigTableTableManager get appConfig =>
       $$AppConfigTableTableManager(_db, _db.appConfig);
+  $$ThreedOrdersTableTableManager get threedOrders =>
+      $$ThreedOrdersTableTableManager(_db, _db.threedOrders);
+  $$ThreedOrderedBetItemsTableTableManager get threedOrderedBetItems =>
+      $$ThreedOrderedBetItemsTableTableManager(_db, _db.threedOrderedBetItems);
+  $$TwodOrdersTableTableManager get twodOrders =>
+      $$TwodOrdersTableTableManager(_db, _db.twodOrders);
+  $$TwodOrderedBetItemsTableTableManager get twodOrderedBetItems =>
+      $$TwodOrderedBetItemsTableTableManager(_db, _db.twodOrderedBetItems);
 }
