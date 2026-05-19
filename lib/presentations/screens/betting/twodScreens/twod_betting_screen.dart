@@ -9,6 +9,7 @@ import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/empty_state_widget.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:base_2d3d_kit/providers/active_session_provider.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:base_2d3d_kit/providers/twod/twod_place_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -74,8 +75,10 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
       next,
     ) {
       next.whenOrNull(
-        data: (data) {
+        data: (data) async {
           if (data.status == TwodPlaceBetStatus.success) {
+            await ref.read(authProvider.notifier).fetchAndSetProfile();
+            if (!context.mounted) return;
             context.go("/2d-success");
           }
         },

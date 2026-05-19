@@ -83,8 +83,7 @@ class HistoryList2D extends ConsumerWidget {
                     orderNumber: order.orderNumber ?? "",
                     betNumbers: betNumbers,
                     amount: order.amount?.toString() ?? "0",
-                    date: order.betDate ?? "",
-                    time: order.betTime ?? "",
+                    createdAt: order.createdAt,
                     onTap: isLoading
                         ? null
                         : () => context.push("/history-detail", extra: order),
@@ -102,8 +101,7 @@ class HistoryList2D extends ConsumerWidget {
 
 class FakeOrder {
   final String orderNumber = "ORD-12345678";
-  final String betDate = "2026-05-19";
-  final String betTime = "04:30 PM";
+  final String createdAt = "";
   final double amount = 5000.0;
   final List<FakeBet> bets = [FakeBet(), FakeBet(), FakeBet()];
 }

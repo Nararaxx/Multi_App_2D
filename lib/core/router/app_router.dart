@@ -56,7 +56,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/history-detail',
-        builder: (context, state) => const HistoryDetail(),
+        builder: (context, state) {
+          final orderData = state.extra;
+          return HistoryDetail(order: orderData);
+        },
       ),
       GoRoute(
         path: '/cash-in',

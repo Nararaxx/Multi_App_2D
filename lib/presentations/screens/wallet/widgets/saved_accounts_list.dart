@@ -1,13 +1,16 @@
 import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/payment_account_card.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_icon_button.dart';
+import 'package:base_2d3d_kit/providers/payment_method_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/models/saved_account.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import '../utils/dashed_border_painter.dart';
 
-class SavedAccountsList extends StatelessWidget {
+class SavedAccountsList extends ConsumerWidget {
   final List<SavedAccount> accounts;
   final String? selectedAccountNumber;
   final Function(SavedAccount) onSelect;
@@ -24,23 +27,37 @@ class SavedAccountsList extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
+    final paymentMethodsState = ref.watch(paymentMethodProvider);
 
     if (accounts.isEmpty) {
       return _buildEmptyAccountPlaceholder(textTheme);
     }
 
     return SizedBox(
-      height: 85,
+      height: 70,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: accounts.length + 1,
         itemBuilder: (context, index) {
-          if (index == accounts.length) return _buildAddMoreButton();
-
+          if (index == accounts.length) {
+            return AppIconButton(
+              onTap: onAddAccount,
+              child: Icon(PhosphorIcons.plus(), color: AppColors.primary),
+            );
+          }
           final account = accounts[index];
           bool isSelected = selectedAccountNumber == account.number;
+
+          String bankImgUrl = "";
+          paymentMethodsState.whenData((state) {
+            final match = state.paymentMethods.firstWhere(
+              (element) => element.id.toString() == account.method,
+              orElse: () => state.paymentMethods.first,
+            );
+            bankImgUrl = match.imgUrl;
+          });
 
           return Padding(
             padding: const EdgeInsets.only(right: 12),
@@ -49,11 +66,11 @@ class SavedAccountsList extends StatelessWidget {
               child: SizedBox(
                 width: 250,
                 child: Opacity(
-                  opacity: isSelected ? 1.0 : 0.7,
+                  opacity: isSelected ? 1.0 : 0.6,
                   child: PaymentAccountCard(
                     accountName: account.name,
                     accountNumber: account.number,
-                    imageUrl: "",
+                    imageUrl: bankImgUrl,
                     showCopy: false,
                     onDelete: () => onDeleteAccount(account),
                   ),
@@ -105,23 +122,6 @@ class SavedAccountsList extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildAddMoreButton() {
-    return InkWell(
-      onTap: onAddAccount,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        width: 60,
-        margin: const EdgeInsets.only(bottom: 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
-        ),
-        child: Icon(PhosphorIcons.plus(), color: AppColors.primary),
       ),
     );
   }

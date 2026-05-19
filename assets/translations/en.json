@@ -158,5 +158,12 @@
   "go_back_home": "Go back home",
   "quick_select": "Quick Select",
   "please_select_numbers_first": "Please select numbers first",
-  "invalid_bet_amount": "The bet amount is incorrect. Please check and try again."
+  "invalid_bet_amount": "The bet amount is incorrect. Please check and try again.",
+  "no_payment_methods": "No Payment Methods",
+  "no_payment_methods_desc": "You haven't added any payment methods yet. Please add a payment method to continue.",
+  "no_payment_accounts": "No Payment Accounts",
+  "no_payment_accounts_desc": "No payment accounts found. Please link or create a payment account.",
+  "transaction_success_pending_approval": "Transaction successful. Please wait for admin approval.",
+  "no_transactions": "No Transactions",
+  "no_transactions_desc": "You have no transaction history at the moment."
 }

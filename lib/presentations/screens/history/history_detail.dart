@@ -1,10 +1,13 @@
+import 'package:base_2d3d_kit/core/utils/datetime_utils.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_table.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class HistoryDetail extends StatelessWidget {
-  const HistoryDetail({super.key});
+  final dynamic order;
+  const HistoryDetail({super.key, required this.order});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +19,7 @@ class HistoryDetail extends StatelessWidget {
       },
       child: Scaffold(
         appBar: MyAppbar(
-          title: "28 Apr 2026",
+          title: DateTimeUtils.convertDateFormat(order?.createdAt ?? ""),
           onBackPress: () => context.pop(),
         ),
         body: Padding(
@@ -25,16 +28,17 @@ class HistoryDetail extends StatelessWidget {
             children: [
               AppTable(
                 headers: const ["no", "lucky_number", "amount"],
-                rows: const [
-                  ["1", "24", "6,000 ကျပ်"],
-                  ["2", "34", "6,000 ကျပ်"],
-                  ["3", "54", "6,000 ကျပ်"],
-                  ["4", "76", "6,000 ကျပ်"],
-                  ["5", "23", "6,000 ကျပ်"],
-                ],
+                rows: List.generate(order.bets.length, (index) {
+                  final item = order.bets[index];
+                  return [
+                    "${index + 1}",
+                    "${item.number ?? ''}",
+                    "${item.amount ?? 0} ${"kyat".tr()}",
+                  ];
+                }),
                 footer: [
                   FooterCell(text: "total_amount", flex: 2),
-                  FooterCell(text: "30,000 ကျပ်", flex: 1),
+                  FooterCell(text: "${order.amount} ${"kyat".tr()}", flex: 1),
                 ],
               ),
             ],

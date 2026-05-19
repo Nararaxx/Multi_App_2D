@@ -25,8 +25,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final dateRange = DateTimeUtils.getCurrentMonthRange();
-    final startDate = dateRange['fromDate'];
-    final endDate = dateRange['toDate'];
+    final startDate = DateTimeUtils.convertDateFormat(dateRange['fromDate'] ?? "");
+    final endDate = DateTimeUtils.convertDateFormat(dateRange['toDate'] ?? "");
     final authState = ref.watch(authProvider);
     final textTheme = Theme.of(context).textTheme;
     final locale = context.locale.languageCode;
@@ -42,12 +42,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
-        final router = GoRouter.of(context);
-        if (router.canPop()) {
-          router.pop();
-        } else {
-          if (context.mounted) context.go("/home");
-        }
+        context.go("/home");
       },
       child: Scaffold(
         backgroundColor: AppColors.background,
@@ -97,11 +92,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 child: Text(
                   "${locale == "en" ? "from".tr() : ""} $startDate ${locale == "en" ? "to".tr() : "from".tr()} $endDate ${locale == "my" ? "to".tr() : ""}",
                   textAlign: TextAlign.center,
-                  style: textTheme.bodyMedium?.copyWith(color: Colors.white),
+                  style: textTheme.bodySmall?.copyWith(color: Colors.white),
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
             Expanded(
               child: _selectedIndex == 0
                   ? const HistoryList2D()

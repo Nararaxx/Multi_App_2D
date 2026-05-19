@@ -1,9 +1,12 @@
 import 'dart:io';
 import 'package:base_2d3d_kit/data/local/tables/app_config.dart';
 import 'package:base_2d3d_kit/data/local/tables/banners.dart';
+import 'package:base_2d3d_kit/data/local/tables/payment_accounts.dart';
+import 'package:base_2d3d_kit/data/local/tables/payment_methods.dart';
 import 'package:base_2d3d_kit/data/local/tables/session.dart';
 import 'package:base_2d3d_kit/data/local/tables/threed_number.dart';
 import 'package:base_2d3d_kit/data/local/tables/threed_orders.dart';
+import 'package:base_2d3d_kit/data/local/tables/transactions.dart';
 import 'package:base_2d3d_kit/data/local/tables/twod_orders.dart';
 import 'package:base_2d3d_kit/data/local/tables/user.dart';
 import 'package:drift/drift.dart';
@@ -24,6 +27,9 @@ part 'app_database.g.dart';
     ThreedOrderedBetItems,
     TwodOrders,
     TwodOrderedBetItems,
+    PaymentMethods,
+    PaymentAccounts,
+    Transactions
   ],
 )
 class AppDatabase extends _$AppDatabase {

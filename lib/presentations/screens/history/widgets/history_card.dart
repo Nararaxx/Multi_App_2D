@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/utils/datetime_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,8 +8,7 @@ class HistoryCard extends StatelessWidget {
   final String orderNumber;
   final String betNumbers;
   final String amount;
-  final String date;
-  final String time;
+  final String createdAt;
   final VoidCallback? onTap;
 
   const HistoryCard({
@@ -16,8 +16,7 @@ class HistoryCard extends StatelessWidget {
     required this.orderNumber,
     required this.betNumbers,
     required this.amount,
-    required this.date,
-    required this.time,
+    required this.createdAt,
     this.onTap,
   });
 
@@ -50,7 +49,7 @@ class HistoryCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    date,
+                    DateTimeUtils.convertDateFormat(createdAt),
                     style: textTheme.bodySmall?.copyWith(
                       color: Colors.black.withValues(alpha: .5),
                       fontFamily: GoogleFonts.poppins().fontFamily,
@@ -71,7 +70,7 @@ class HistoryCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    time,
+                    DateTimeUtils.formatTo12Hour(createdAt),
                     style: textTheme.bodySmall?.copyWith(
                       color: Colors.black.withValues(alpha: .5),
                       fontFamily: GoogleFonts.poppins().fontFamily,

@@ -64,212 +64,218 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
           }
         }
       },
-      child: Scaffold(
-        appBar: MyAppbar(
-          actions: [
-            IconButton(
-              onPressed: () => context.push("/transactions"),
-              icon: Icon(
-                PhosphorIconsRegular.clockCounterClockwise,
-                size: 24,
-                color: AppColors.primary,
+      child: RefreshIndicator(
+        color: AppColors.primary,
+        onRefresh: () async {
+          await ref.read(authProvider.notifier).fetchAndSetProfile();
+        },
+        child: Scaffold(
+          appBar: MyAppbar(
+            actions: [
+              IconButton(
+                onPressed: () => context.push("/transactions"),
+                icon: Icon(
+                  PhosphorIconsRegular.clockCounterClockwise,
+                  size: 24,
+                  color: AppColors.primary,
+                ),
               ),
-            ),
-            SizedBox(width: 12),
-          ],
-        ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: NoInternetBanner(),
-              ),
-              BalanceCard(
-                balance: authState.value?.user?.balance.toString() ?? "0",
-              ),
-              const SizedBox(height: 14),
-              Row(
-                children: [
-                  Expanded(
-                    child: CashInOutBtn(
-                      icon: PhosphorIconsRegular.handCoins,
-                      label: "cash_in".tr(),
-                      isFlipped: false,
-                      onTap: () => handleCashTap("/cash-in"),
+              SizedBox(width: 12),
+            ],
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: NoInternetBanner(),
+                ),
+                BalanceCard(
+                  balance: authState.value?.user?.balance.toString() ?? "0",
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    Expanded(
+                      child: CashInOutBtn(
+                        icon: PhosphorIconsRegular.handCoins,
+                        label: "cash_in".tr(),
+                        isFlipped: false,
+                        onTap: () => handleCashTap("/cash-in"),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: CashInOutBtn(
+                        icon: PhosphorIconsRegular.handCoins,
+                        label: "cash_out".tr(),
+                        isFlipped: true,
+                        onTap: () => handleCashTap("/cash-out"),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                configStateAsync.when(
+                  data: (configState) {
+                    final config = configState.config;
+        
+                    return Column(
+                      children: [
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.video,
+                          label: "cash_in_vid".tr(),
+                          value: config?.cashInVideo,
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.video,
+                          label: "cash_out_vid".tr(),
+                          value: config?.cashOutVideo,
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.deviceMobile,
+                          label: "app_user_guide_vid".tr(),
+                          value: config?.howToVideo,
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.gameController,
+                          label: "place_bet_vid".tr(),
+                          value: config?.howToPlay,
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.telegramLogo,
+                          label: "contact_telegram".tr(),
+                          value: config?.telegram,
+                          type: ConfigItemType.telegram,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.chatsCircle,
+                          label: "contact_viber".tr(),
+                          value: config?.viber,
+                          type: ConfigItemType.viber,
+                        ),
+                        SizedBox(height: 24),
+                      ],
+                    );
+                  },
+                  loading: () => Skeletonizer(
+                    enabled: true,
+                    child: Column(
+                      children: [
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.video,
+                          label: "Loading Text Place Holder",
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.video,
+                          label: "Loading Text Place Holder",
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.deviceMobile,
+                          label: "Loading Text Place Holder",
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.gameController,
+                          label: "Loading Text Place Holder",
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.telegramLogo,
+                          label: "Loading Text Place Holder",
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 12),
+        
+                        ConfigItem(
+                          icon: PhosphorIconsRegular.chatsCircle,
+                          label: "Loading Text Place Holder",
+                          type: ConfigItemType.webView,
+                        ),
+                        SizedBox(height: 24),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: CashInOutBtn(
-                      icon: PhosphorIconsRegular.handCoins,
-                      label: "cash_out".tr(),
-                      isFlipped: true,
-                      onTap: () => handleCashTap("/cash-out"),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              configStateAsync.when(
-                data: (configState) {
-                  final config = configState.config;
-
-                  return Column(
+                  error: (error, stackTrace) => Column(
                     children: [
                       ConfigItem(
                         icon: PhosphorIconsRegular.video,
                         label: "cash_in_vid".tr(),
-                        value: config?.cashInVideo,
                         type: ConfigItemType.webView,
                       ),
                       SizedBox(height: 12),
-
+        
                       ConfigItem(
                         icon: PhosphorIconsRegular.video,
                         label: "cash_out_vid".tr(),
-                        value: config?.cashOutVideo,
                         type: ConfigItemType.webView,
                       ),
                       SizedBox(height: 12),
-
+        
+                      ConfigItem(
+                        icon: PhosphorIconsRegular.user,
+                        label: "create_acc_vid".tr(),
+                        type: ConfigItemType.webView,
+                      ),
+                      SizedBox(height: 12),
+        
                       ConfigItem(
                         icon: PhosphorIconsRegular.deviceMobile,
                         label: "app_user_guide_vid".tr(),
-                        value: config?.howToVideo,
                         type: ConfigItemType.webView,
                       ),
                       SizedBox(height: 12),
-
+        
                       ConfigItem(
                         icon: PhosphorIconsRegular.gameController,
                         label: "place_bet_vid".tr(),
-                        value: config?.howToPlay,
                         type: ConfigItemType.webView,
                       ),
                       SizedBox(height: 12),
-
+        
                       ConfigItem(
                         icon: PhosphorIconsRegular.telegramLogo,
                         label: "contact_telegram".tr(),
-                        value: config?.telegram,
                         type: ConfigItemType.telegram,
                       ),
                       SizedBox(height: 12),
-
+        
                       ConfigItem(
                         icon: PhosphorIconsRegular.chatsCircle,
                         label: "contact_viber".tr(),
-                        value: config?.viber,
                         type: ConfigItemType.viber,
-                      ),
-                      SizedBox(height: 24),
-                    ],
-                  );
-                },
-                loading: () => Skeletonizer(
-                  enabled: true,
-                  child: Column(
-                    children: [
-                      ConfigItem(
-                        icon: PhosphorIconsRegular.video,
-                        label: "Loading Text Place Holder",
-                        type: ConfigItemType.webView,
-                      ),
-                      SizedBox(height: 12),
-
-                      ConfigItem(
-                        icon: PhosphorIconsRegular.video,
-                        label: "Loading Text Place Holder",
-                        type: ConfigItemType.webView,
-                      ),
-                      SizedBox(height: 12),
-
-                      ConfigItem(
-                        icon: PhosphorIconsRegular.deviceMobile,
-                        label: "Loading Text Place Holder",
-                        type: ConfigItemType.webView,
-                      ),
-                      SizedBox(height: 12),
-
-                      ConfigItem(
-                        icon: PhosphorIconsRegular.gameController,
-                        label: "Loading Text Place Holder",
-                        type: ConfigItemType.webView,
-                      ),
-                      SizedBox(height: 12),
-
-                      ConfigItem(
-                        icon: PhosphorIconsRegular.telegramLogo,
-                        label: "Loading Text Place Holder",
-                        type: ConfigItemType.webView,
-                      ),
-                      SizedBox(height: 12),
-
-                      ConfigItem(
-                        icon: PhosphorIconsRegular.chatsCircle,
-                        label: "Loading Text Place Holder",
-                        type: ConfigItemType.webView,
                       ),
                       SizedBox(height: 24),
                     ],
                   ),
                 ),
-                error: (error, stackTrace) => Column(
-                  children: [
-                    ConfigItem(
-                      icon: PhosphorIconsRegular.video,
-                      label: "cash_in_vid".tr(),
-                      type: ConfigItemType.webView,
-                    ),
-                    SizedBox(height: 12),
-
-                    ConfigItem(
-                      icon: PhosphorIconsRegular.video,
-                      label: "cash_out_vid".tr(),
-                      type: ConfigItemType.webView,
-                    ),
-                    SizedBox(height: 12),
-
-                    ConfigItem(
-                      icon: PhosphorIconsRegular.user,
-                      label: "create_acc_vid".tr(),
-                      type: ConfigItemType.webView,
-                    ),
-                    SizedBox(height: 12),
-
-                    ConfigItem(
-                      icon: PhosphorIconsRegular.deviceMobile,
-                      label: "app_user_guide_vid".tr(),
-                      type: ConfigItemType.webView,
-                    ),
-                    SizedBox(height: 12),
-
-                    ConfigItem(
-                      icon: PhosphorIconsRegular.gameController,
-                      label: "place_bet_vid".tr(),
-                      type: ConfigItemType.webView,
-                    ),
-                    SizedBox(height: 12),
-
-                    ConfigItem(
-                      icon: PhosphorIconsRegular.telegramLogo,
-                      label: "contact_telegram".tr(),
-                      type: ConfigItemType.telegram,
-                    ),
-                    SizedBox(height: 12),
-
-                    ConfigItem(
-                      icon: PhosphorIconsRegular.chatsCircle,
-                      label: "contact_viber".tr(),
-                      type: ConfigItemType.viber,
-                    ),
-                    SizedBox(height: 24),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

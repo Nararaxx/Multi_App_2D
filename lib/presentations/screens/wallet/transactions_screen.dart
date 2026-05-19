@@ -1,59 +1,17 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/transaction_item_widget.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
+import 'package:base_2d3d_kit/providers/transaction_provider.dart';
+import 'package:base_2d3d_kit/models/transaction_model.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/presentations/widgets/empty_state_widget.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-
-class Transaction {
-  final IconData icon;
-  final String title;
-  final int transactionId;
-  final double amount;
-  final String date;
-
-  Transaction({
-    required this.icon,
-    required this.title,
-    required this.transactionId,
-    required this.amount,
-    required this.date,
-  });
-}
-
-final List<Transaction> dummyTransactions = [
-  Transaction(
-    icon: Icons.add_circle_outline,
-    title: "ငွေသွင်း",
-    transactionId: 4920,
-    amount: 30000.0,
-    date: "10 Apr 2026",
-  ),
-  Transaction(
-    icon: Icons.remove_circle_outline,
-    title: "ငွေထုတ်",
-    transactionId: 4920,
-    amount: 30000.0,
-    date: "10 Apr 2026",
-  ),
-  Transaction(
-    icon: Icons.remove_circle_outline,
-    title: "ငွေထုတ်",
-    transactionId: 4920,
-    amount: 30000.0,
-    date: "10 Apr 2026",
-  ),
-  Transaction(
-    icon: Icons.add_circle_outline,
-    title: "ငွေသွင်း",
-    transactionId: 4920,
-    amount: 30000.0,
-    date: "10 Apr 2026",
-  ),
-];
+import 'package:skeletonizer/skeletonizer.dart';
 
 class TransactionsScreen extends ConsumerWidget {
   const TransactionsScreen({super.key});
@@ -62,7 +20,7 @@ class TransactionsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
 
-     if (authState.value?.status != AuthStatus.authenticated) {
+    if (authState.value?.status != AuthStatus.authenticated) {
       return UnauthenticatedScreen(
         title: "auth_req_transactions_page",
         message: "auth_req_transactions_page_des",
@@ -71,136 +29,97 @@ class TransactionsScreen extends ConsumerWidget {
       );
     }
 
+    final transactionAsync = ref.watch(transactionProvider);
+
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: MyAppbar(
-        title: "trans".tr(),
-        onBackPress: () => context.pop(),
-      ),
+      appBar: MyAppbar(title: "trans".tr(), onBackPress: () => context.pop()),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              ListView.separated(
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemCount: dummyTransactions.length,
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  return TransactionItemWidget(
-                    transaction: dummyTransactions[index],
-                  );
-                },
-              ),
-            ],
+        child: transactionAsync.when(
+          loading: () => Skeletonizer(
+            enabled: true,
+            child: ListView.separated(
+              padding: const EdgeInsets.all(16.0),
+              itemCount: 5,
+              separatorBuilder: (context, index) => const SizedBox(height: 12),
+              itemBuilder: (context, index) {
+                return TransactionItemWidget(
+                  transaction: TransactionModel(
+                    id: index,
+                    userId: "Loading",
+                    username: "Loading Name",
+                    phoneNumber: "09123456789",
+                    amount: 50000,
+                    paymentName: "KBZ PAY",
+                    paymentNumber: "09123456789",
+                    paymentAdminName: "Admin",
+                    status: "SUCCESS",
+                    transactionType: "DEPOSIT",
+                    transactionCode: "",
+                    accountName: "Loading",
+                    accountNumber: "09123456789",
+                    createdAt: DateTime.now(),
+                    updatedAt: DateTime.now(),
+                    createdBy: "Loading",
+                    updatedBy: "Loading",
+                  ),
+                );
+              },
+            ),
           ),
+          error: (error, stack) => Center(
+            child: EmptyStateWidget(
+              icon: PhosphorIcons.empty(),
+              title: "no_transactions".tr(),
+              description: "no_transactions_desc".tr(),
+            ),
+          ),
+          data: (state) {
+            if (state.transactions.isEmpty) {
+              return Center(
+                child: EmptyStateWidget(
+                  icon: PhosphorIcons.empty(),
+                  title: "no_transactions".tr(),
+                  description: "no_transactions_desc".tr(),
+                ),
+              );
+            }
+
+            return NotificationListener<ScrollNotification>(
+              onNotification: (ScrollNotification scrollInfo) {
+                if (scrollInfo.metrics.pixels >=
+                    scrollInfo.metrics.maxScrollExtent - 200) {
+                  ref.read(transactionProvider.notifier).fetchNextPage();
+                }
+                return false;
+              },
+              child: RefreshIndicator(
+                onRefresh: () => ref
+                    .read(transactionProvider.notifier)
+                    .refreshTransactions(),
+                child: ListView.separated(
+                  padding: const EdgeInsets.all(16.0),
+                  itemCount:
+                      state.transactions.length + (state.isLoadingMore ? 1 : 0),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    if (index == state.transactions.length) {
+                      return const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16.0),
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    }
+
+                    return TransactionItemWidget(
+                      transaction: state.transactions[index],
+                    );
+                  },
+                ),
+              ),
+            );
+          },
         ),
-      ),
-    );
-  }
-}
-
-class TransactionItemWidget extends StatelessWidget {
-  final Transaction transaction;
-
-  const TransactionItemWidget({super.key, required this.transaction});
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final bool isCashOut = transaction.title == "ငွေထုတ်";
-
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10.0),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
-      ),
-      padding: const EdgeInsets.all(12.0),
-      child: Row(
-        children: [
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10.0),
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.2),
-              ),
-            ),
-            child: Center(
-              child: Transform.flip(
-                flipX: isCashOut,
-                child: Icon(
-                  PhosphorIcons.handCoins(PhosphorIconsStyle.regular),
-                  size: 28,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 16),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  transaction.title,
-                  style: textTheme.bodyMedium,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Text(
-                      "Transaction ID",
-                      style: textTheme.bodySmall?.copyWith(
-                        color: Colors.black.withValues(alpha: .6),
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Flexible(
-                      child: Text(
-                        " : ${transaction.transactionId}",
-                        style: textTheme.bodySmall?.copyWith(
-                          color: Colors.black,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(width: 8),
-
-          // 3. Right Content (Amount and Date)
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                transaction.amount.toInt().toString(),
-                style: textTheme.bodyMedium?.copyWith(
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                transaction.date,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.black.withValues(alpha: .5),
-                ),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }

@@ -60,9 +60,17 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
     return AuthState(status: AuthStatus.unauthenticated);
   }
 
-  Future<UserModel?> _fetchAndSetProfile() async {
+  Future<UserModel?> fetchAndSetProfile() async {
     try {
       final user = await ref.read(authRepositoryProvider).fetchProfile();
+      state = AsyncData(
+        AuthState(
+          status: AuthStatus.authenticated,
+          accessToken: LocalStorage.getAccessToken(),
+          refreshToken: LocalStorage.getRefreshToken(),
+          user: user,
+        ),
+      );
       return user;
     } catch (e) {
       debugPrint("Fetch Profile Error: $e");
@@ -82,7 +90,7 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
 
       await LocalStorage.saveTokens(access, refresh);
 
-      final user = await _fetchAndSetProfile();
+      final user = await fetchAndSetProfile();
 
       state = AsyncData(
         AuthState(
@@ -121,7 +129,7 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
 
       await LocalStorage.saveTokens(access, refresh);
 
-      final user = await _fetchAndSetProfile();
+      final user = await fetchAndSetProfile();
 
       state = AsyncData(
         AuthState(
@@ -161,7 +169,7 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
       }
 
       // 4. Refresh user profile data
-      final user = await _fetchAndSetProfile();
+      final user = await fetchAndSetProfile();
 
       state = AsyncData(
         AuthState(

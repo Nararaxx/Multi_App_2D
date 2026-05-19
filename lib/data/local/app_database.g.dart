@@ -5592,6 +5592,2156 @@ class TwodOrderedBetItemsCompanion extends UpdateCompanion<TwodOrderedBetItem> {
   }
 }
 
+class $PaymentMethodsTable extends PaymentMethods
+    with TableInfo<$PaymentMethodsTable, PaymentMethod> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PaymentMethodsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
+    'created_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<String> updatedBy = GeneratedColumn<String>(
+    'updated_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentNameMeta = const VerificationMeta(
+    'paymentName',
+  );
+  @override
+  late final GeneratedColumn<String> paymentName = GeneratedColumn<String>(
+    'payment_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _imgUrlMeta = const VerificationMeta('imgUrl');
+  @override
+  late final GeneratedColumn<String> imgUrl = GeneratedColumn<String>(
+    'img_url',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentTypeMeta = const VerificationMeta(
+    'paymentType',
+  );
+  @override
+  late final GeneratedColumn<String> paymentType = GeneratedColumn<String>(
+    'payment_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _agentIdMeta = const VerificationMeta(
+    'agentId',
+  );
+  @override
+  late final GeneratedColumn<String> agentId = GeneratedColumn<String>(
+    'agent_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    version,
+    createdAt,
+    updatedAt,
+    createdBy,
+    updatedBy,
+    paymentName,
+    imgUrl,
+    paymentType,
+    agentId,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'payment_methods';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PaymentMethod> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdByMeta);
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedByMeta);
+    }
+    if (data.containsKey('payment_name')) {
+      context.handle(
+        _paymentNameMeta,
+        paymentName.isAcceptableOrUnknown(
+          data['payment_name']!,
+          _paymentNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentNameMeta);
+    }
+    if (data.containsKey('img_url')) {
+      context.handle(
+        _imgUrlMeta,
+        imgUrl.isAcceptableOrUnknown(data['img_url']!, _imgUrlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_imgUrlMeta);
+    }
+    if (data.containsKey('payment_type')) {
+      context.handle(
+        _paymentTypeMeta,
+        paymentType.isAcceptableOrUnknown(
+          data['payment_type']!,
+          _paymentTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentTypeMeta);
+    }
+    if (data.containsKey('agent_id')) {
+      context.handle(
+        _agentIdMeta,
+        agentId.isAcceptableOrUnknown(data['agent_id']!, _agentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_agentIdMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PaymentMethod map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PaymentMethod(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      createdBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_by'],
+      )!,
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_by'],
+      )!,
+      paymentName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_name'],
+      )!,
+      imgUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}img_url'],
+      )!,
+      paymentType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_type'],
+      )!,
+      agentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}agent_id'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $PaymentMethodsTable createAlias(String alias) {
+    return $PaymentMethodsTable(attachedDatabase, alias);
+  }
+}
+
+class PaymentMethod extends DataClass implements Insertable<PaymentMethod> {
+  final int id;
+  final int version;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final String createdBy;
+  final String updatedBy;
+  final String paymentName;
+  final String imgUrl;
+  final String paymentType;
+  final String agentId;
+  final String status;
+  const PaymentMethod({
+    required this.id,
+    required this.version,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.createdBy,
+    required this.updatedBy,
+    required this.paymentName,
+    required this.imgUrl,
+    required this.paymentType,
+    required this.agentId,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['version'] = Variable<int>(version);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['created_by'] = Variable<String>(createdBy);
+    map['updated_by'] = Variable<String>(updatedBy);
+    map['payment_name'] = Variable<String>(paymentName);
+    map['img_url'] = Variable<String>(imgUrl);
+    map['payment_type'] = Variable<String>(paymentType);
+    map['agent_id'] = Variable<String>(agentId);
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  PaymentMethodsCompanion toCompanion(bool nullToAbsent) {
+    return PaymentMethodsCompanion(
+      id: Value(id),
+      version: Value(version),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      createdBy: Value(createdBy),
+      updatedBy: Value(updatedBy),
+      paymentName: Value(paymentName),
+      imgUrl: Value(imgUrl),
+      paymentType: Value(paymentType),
+      agentId: Value(agentId),
+      status: Value(status),
+    );
+  }
+
+  factory PaymentMethod.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PaymentMethod(
+      id: serializer.fromJson<int>(json['id']),
+      version: serializer.fromJson<int>(json['version']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      createdBy: serializer.fromJson<String>(json['createdBy']),
+      updatedBy: serializer.fromJson<String>(json['updatedBy']),
+      paymentName: serializer.fromJson<String>(json['paymentName']),
+      imgUrl: serializer.fromJson<String>(json['imgUrl']),
+      paymentType: serializer.fromJson<String>(json['paymentType']),
+      agentId: serializer.fromJson<String>(json['agentId']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'version': serializer.toJson<int>(version),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'createdBy': serializer.toJson<String>(createdBy),
+      'updatedBy': serializer.toJson<String>(updatedBy),
+      'paymentName': serializer.toJson<String>(paymentName),
+      'imgUrl': serializer.toJson<String>(imgUrl),
+      'paymentType': serializer.toJson<String>(paymentType),
+      'agentId': serializer.toJson<String>(agentId),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  PaymentMethod copyWith({
+    int? id,
+    int? version,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    String? createdBy,
+    String? updatedBy,
+    String? paymentName,
+    String? imgUrl,
+    String? paymentType,
+    String? agentId,
+    String? status,
+  }) => PaymentMethod(
+    id: id ?? this.id,
+    version: version ?? this.version,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    createdBy: createdBy ?? this.createdBy,
+    updatedBy: updatedBy ?? this.updatedBy,
+    paymentName: paymentName ?? this.paymentName,
+    imgUrl: imgUrl ?? this.imgUrl,
+    paymentType: paymentType ?? this.paymentType,
+    agentId: agentId ?? this.agentId,
+    status: status ?? this.status,
+  );
+  PaymentMethod copyWithCompanion(PaymentMethodsCompanion data) {
+    return PaymentMethod(
+      id: data.id.present ? data.id.value : this.id,
+      version: data.version.present ? data.version.value : this.version,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      createdBy: data.createdBy.present ? data.createdBy.value : this.createdBy,
+      updatedBy: data.updatedBy.present ? data.updatedBy.value : this.updatedBy,
+      paymentName: data.paymentName.present
+          ? data.paymentName.value
+          : this.paymentName,
+      imgUrl: data.imgUrl.present ? data.imgUrl.value : this.imgUrl,
+      paymentType: data.paymentType.present
+          ? data.paymentType.value
+          : this.paymentType,
+      agentId: data.agentId.present ? data.agentId.value : this.agentId,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentMethod(')
+          ..write('id: $id, ')
+          ..write('version: $version, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('paymentName: $paymentName, ')
+          ..write('imgUrl: $imgUrl, ')
+          ..write('paymentType: $paymentType, ')
+          ..write('agentId: $agentId, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    version,
+    createdAt,
+    updatedAt,
+    createdBy,
+    updatedBy,
+    paymentName,
+    imgUrl,
+    paymentType,
+    agentId,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PaymentMethod &&
+          other.id == this.id &&
+          other.version == this.version &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.createdBy == this.createdBy &&
+          other.updatedBy == this.updatedBy &&
+          other.paymentName == this.paymentName &&
+          other.imgUrl == this.imgUrl &&
+          other.paymentType == this.paymentType &&
+          other.agentId == this.agentId &&
+          other.status == this.status);
+}
+
+class PaymentMethodsCompanion extends UpdateCompanion<PaymentMethod> {
+  final Value<int> id;
+  final Value<int> version;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<String> createdBy;
+  final Value<String> updatedBy;
+  final Value<String> paymentName;
+  final Value<String> imgUrl;
+  final Value<String> paymentType;
+  final Value<String> agentId;
+  final Value<String> status;
+  const PaymentMethodsCompanion({
+    this.id = const Value.absent(),
+    this.version = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.paymentName = const Value.absent(),
+    this.imgUrl = const Value.absent(),
+    this.paymentType = const Value.absent(),
+    this.agentId = const Value.absent(),
+    this.status = const Value.absent(),
+  });
+  PaymentMethodsCompanion.insert({
+    this.id = const Value.absent(),
+    required int version,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required String createdBy,
+    required String updatedBy,
+    required String paymentName,
+    required String imgUrl,
+    required String paymentType,
+    required String agentId,
+    required String status,
+  }) : version = Value(version),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       createdBy = Value(createdBy),
+       updatedBy = Value(updatedBy),
+       paymentName = Value(paymentName),
+       imgUrl = Value(imgUrl),
+       paymentType = Value(paymentType),
+       agentId = Value(agentId),
+       status = Value(status);
+  static Insertable<PaymentMethod> custom({
+    Expression<int>? id,
+    Expression<int>? version,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<String>? createdBy,
+    Expression<String>? updatedBy,
+    Expression<String>? paymentName,
+    Expression<String>? imgUrl,
+    Expression<String>? paymentType,
+    Expression<String>? agentId,
+    Expression<String>? status,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (version != null) 'version': version,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (createdBy != null) 'created_by': createdBy,
+      if (updatedBy != null) 'updated_by': updatedBy,
+      if (paymentName != null) 'payment_name': paymentName,
+      if (imgUrl != null) 'img_url': imgUrl,
+      if (paymentType != null) 'payment_type': paymentType,
+      if (agentId != null) 'agent_id': agentId,
+      if (status != null) 'status': status,
+    });
+  }
+
+  PaymentMethodsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? version,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<String>? createdBy,
+    Value<String>? updatedBy,
+    Value<String>? paymentName,
+    Value<String>? imgUrl,
+    Value<String>? paymentType,
+    Value<String>? agentId,
+    Value<String>? status,
+  }) {
+    return PaymentMethodsCompanion(
+      id: id ?? this.id,
+      version: version ?? this.version,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+      paymentName: paymentName ?? this.paymentName,
+      imgUrl: imgUrl ?? this.imgUrl,
+      paymentType: paymentType ?? this.paymentType,
+      agentId: agentId ?? this.agentId,
+      status: status ?? this.status,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<String>(createdBy.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<String>(updatedBy.value);
+    }
+    if (paymentName.present) {
+      map['payment_name'] = Variable<String>(paymentName.value);
+    }
+    if (imgUrl.present) {
+      map['img_url'] = Variable<String>(imgUrl.value);
+    }
+    if (paymentType.present) {
+      map['payment_type'] = Variable<String>(paymentType.value);
+    }
+    if (agentId.present) {
+      map['agent_id'] = Variable<String>(agentId.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentMethodsCompanion(')
+          ..write('id: $id, ')
+          ..write('version: $version, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('paymentName: $paymentName, ')
+          ..write('imgUrl: $imgUrl, ')
+          ..write('paymentType: $paymentType, ')
+          ..write('agentId: $agentId, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PaymentAccountsTable extends PaymentAccounts
+    with TableInfo<$PaymentAccountsTable, PaymentAccount> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PaymentAccountsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paymentNameMeta = const VerificationMeta(
+    'paymentName',
+  );
+  @override
+  late final GeneratedColumn<String> paymentName = GeneratedColumn<String>(
+    'payment_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _imgUrlMeta = const VerificationMeta('imgUrl');
+  @override
+  late final GeneratedColumn<String> imgUrl = GeneratedColumn<String>(
+    'img_url',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentNumberMeta = const VerificationMeta(
+    'paymentNumber',
+  );
+  @override
+  late final GeneratedColumn<String> paymentNumber = GeneratedColumn<String>(
+    'payment_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentAdminNameMeta = const VerificationMeta(
+    'paymentAdminName',
+  );
+  @override
+  late final GeneratedColumn<String> paymentAdminName = GeneratedColumn<String>(
+    'payment_admin_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentTypeMeta = const VerificationMeta(
+    'paymentType',
+  );
+  @override
+  late final GeneratedColumn<String> paymentType = GeneratedColumn<String>(
+    'payment_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    paymentName,
+    imgUrl,
+    paymentNumber,
+    paymentAdminName,
+    paymentType,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'payment_accounts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PaymentAccount> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('payment_name')) {
+      context.handle(
+        _paymentNameMeta,
+        paymentName.isAcceptableOrUnknown(
+          data['payment_name']!,
+          _paymentNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentNameMeta);
+    }
+    if (data.containsKey('img_url')) {
+      context.handle(
+        _imgUrlMeta,
+        imgUrl.isAcceptableOrUnknown(data['img_url']!, _imgUrlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_imgUrlMeta);
+    }
+    if (data.containsKey('payment_number')) {
+      context.handle(
+        _paymentNumberMeta,
+        paymentNumber.isAcceptableOrUnknown(
+          data['payment_number']!,
+          _paymentNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentNumberMeta);
+    }
+    if (data.containsKey('payment_admin_name')) {
+      context.handle(
+        _paymentAdminNameMeta,
+        paymentAdminName.isAcceptableOrUnknown(
+          data['payment_admin_name']!,
+          _paymentAdminNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentAdminNameMeta);
+    }
+    if (data.containsKey('payment_type')) {
+      context.handle(
+        _paymentTypeMeta,
+        paymentType.isAcceptableOrUnknown(
+          data['payment_type']!,
+          _paymentTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentTypeMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PaymentAccount map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PaymentAccount(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      paymentName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_name'],
+      )!,
+      imgUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}img_url'],
+      )!,
+      paymentNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_number'],
+      )!,
+      paymentAdminName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_admin_name'],
+      )!,
+      paymentType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_type'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+    );
+  }
+
+  @override
+  $PaymentAccountsTable createAlias(String alias) {
+    return $PaymentAccountsTable(attachedDatabase, alias);
+  }
+}
+
+class PaymentAccount extends DataClass implements Insertable<PaymentAccount> {
+  final int id;
+  final String paymentName;
+  final String imgUrl;
+  final String paymentNumber;
+  final String paymentAdminName;
+  final String paymentType;
+  final String status;
+  const PaymentAccount({
+    required this.id,
+    required this.paymentName,
+    required this.imgUrl,
+    required this.paymentNumber,
+    required this.paymentAdminName,
+    required this.paymentType,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['payment_name'] = Variable<String>(paymentName);
+    map['img_url'] = Variable<String>(imgUrl);
+    map['payment_number'] = Variable<String>(paymentNumber);
+    map['payment_admin_name'] = Variable<String>(paymentAdminName);
+    map['payment_type'] = Variable<String>(paymentType);
+    map['status'] = Variable<String>(status);
+    return map;
+  }
+
+  PaymentAccountsCompanion toCompanion(bool nullToAbsent) {
+    return PaymentAccountsCompanion(
+      id: Value(id),
+      paymentName: Value(paymentName),
+      imgUrl: Value(imgUrl),
+      paymentNumber: Value(paymentNumber),
+      paymentAdminName: Value(paymentAdminName),
+      paymentType: Value(paymentType),
+      status: Value(status),
+    );
+  }
+
+  factory PaymentAccount.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PaymentAccount(
+      id: serializer.fromJson<int>(json['id']),
+      paymentName: serializer.fromJson<String>(json['paymentName']),
+      imgUrl: serializer.fromJson<String>(json['imgUrl']),
+      paymentNumber: serializer.fromJson<String>(json['paymentNumber']),
+      paymentAdminName: serializer.fromJson<String>(json['paymentAdminName']),
+      paymentType: serializer.fromJson<String>(json['paymentType']),
+      status: serializer.fromJson<String>(json['status']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'paymentName': serializer.toJson<String>(paymentName),
+      'imgUrl': serializer.toJson<String>(imgUrl),
+      'paymentNumber': serializer.toJson<String>(paymentNumber),
+      'paymentAdminName': serializer.toJson<String>(paymentAdminName),
+      'paymentType': serializer.toJson<String>(paymentType),
+      'status': serializer.toJson<String>(status),
+    };
+  }
+
+  PaymentAccount copyWith({
+    int? id,
+    String? paymentName,
+    String? imgUrl,
+    String? paymentNumber,
+    String? paymentAdminName,
+    String? paymentType,
+    String? status,
+  }) => PaymentAccount(
+    id: id ?? this.id,
+    paymentName: paymentName ?? this.paymentName,
+    imgUrl: imgUrl ?? this.imgUrl,
+    paymentNumber: paymentNumber ?? this.paymentNumber,
+    paymentAdminName: paymentAdminName ?? this.paymentAdminName,
+    paymentType: paymentType ?? this.paymentType,
+    status: status ?? this.status,
+  );
+  PaymentAccount copyWithCompanion(PaymentAccountsCompanion data) {
+    return PaymentAccount(
+      id: data.id.present ? data.id.value : this.id,
+      paymentName: data.paymentName.present
+          ? data.paymentName.value
+          : this.paymentName,
+      imgUrl: data.imgUrl.present ? data.imgUrl.value : this.imgUrl,
+      paymentNumber: data.paymentNumber.present
+          ? data.paymentNumber.value
+          : this.paymentNumber,
+      paymentAdminName: data.paymentAdminName.present
+          ? data.paymentAdminName.value
+          : this.paymentAdminName,
+      paymentType: data.paymentType.present
+          ? data.paymentType.value
+          : this.paymentType,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentAccount(')
+          ..write('id: $id, ')
+          ..write('paymentName: $paymentName, ')
+          ..write('imgUrl: $imgUrl, ')
+          ..write('paymentNumber: $paymentNumber, ')
+          ..write('paymentAdminName: $paymentAdminName, ')
+          ..write('paymentType: $paymentType, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    paymentName,
+    imgUrl,
+    paymentNumber,
+    paymentAdminName,
+    paymentType,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PaymentAccount &&
+          other.id == this.id &&
+          other.paymentName == this.paymentName &&
+          other.imgUrl == this.imgUrl &&
+          other.paymentNumber == this.paymentNumber &&
+          other.paymentAdminName == this.paymentAdminName &&
+          other.paymentType == this.paymentType &&
+          other.status == this.status);
+}
+
+class PaymentAccountsCompanion extends UpdateCompanion<PaymentAccount> {
+  final Value<int> id;
+  final Value<String> paymentName;
+  final Value<String> imgUrl;
+  final Value<String> paymentNumber;
+  final Value<String> paymentAdminName;
+  final Value<String> paymentType;
+  final Value<String> status;
+  const PaymentAccountsCompanion({
+    this.id = const Value.absent(),
+    this.paymentName = const Value.absent(),
+    this.imgUrl = const Value.absent(),
+    this.paymentNumber = const Value.absent(),
+    this.paymentAdminName = const Value.absent(),
+    this.paymentType = const Value.absent(),
+    this.status = const Value.absent(),
+  });
+  PaymentAccountsCompanion.insert({
+    this.id = const Value.absent(),
+    required String paymentName,
+    required String imgUrl,
+    required String paymentNumber,
+    required String paymentAdminName,
+    required String paymentType,
+    required String status,
+  }) : paymentName = Value(paymentName),
+       imgUrl = Value(imgUrl),
+       paymentNumber = Value(paymentNumber),
+       paymentAdminName = Value(paymentAdminName),
+       paymentType = Value(paymentType),
+       status = Value(status);
+  static Insertable<PaymentAccount> custom({
+    Expression<int>? id,
+    Expression<String>? paymentName,
+    Expression<String>? imgUrl,
+    Expression<String>? paymentNumber,
+    Expression<String>? paymentAdminName,
+    Expression<String>? paymentType,
+    Expression<String>? status,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (paymentName != null) 'payment_name': paymentName,
+      if (imgUrl != null) 'img_url': imgUrl,
+      if (paymentNumber != null) 'payment_number': paymentNumber,
+      if (paymentAdminName != null) 'payment_admin_name': paymentAdminName,
+      if (paymentType != null) 'payment_type': paymentType,
+      if (status != null) 'status': status,
+    });
+  }
+
+  PaymentAccountsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? paymentName,
+    Value<String>? imgUrl,
+    Value<String>? paymentNumber,
+    Value<String>? paymentAdminName,
+    Value<String>? paymentType,
+    Value<String>? status,
+  }) {
+    return PaymentAccountsCompanion(
+      id: id ?? this.id,
+      paymentName: paymentName ?? this.paymentName,
+      imgUrl: imgUrl ?? this.imgUrl,
+      paymentNumber: paymentNumber ?? this.paymentNumber,
+      paymentAdminName: paymentAdminName ?? this.paymentAdminName,
+      paymentType: paymentType ?? this.paymentType,
+      status: status ?? this.status,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (paymentName.present) {
+      map['payment_name'] = Variable<String>(paymentName.value);
+    }
+    if (imgUrl.present) {
+      map['img_url'] = Variable<String>(imgUrl.value);
+    }
+    if (paymentNumber.present) {
+      map['payment_number'] = Variable<String>(paymentNumber.value);
+    }
+    if (paymentAdminName.present) {
+      map['payment_admin_name'] = Variable<String>(paymentAdminName.value);
+    }
+    if (paymentType.present) {
+      map['payment_type'] = Variable<String>(paymentType.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentAccountsCompanion(')
+          ..write('id: $id, ')
+          ..write('paymentName: $paymentName, ')
+          ..write('imgUrl: $imgUrl, ')
+          ..write('paymentNumber: $paymentNumber, ')
+          ..write('paymentAdminName: $paymentAdminName, ')
+          ..write('paymentType: $paymentType, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TransactionsTable extends Transactions
+    with TableInfo<$TransactionsTable, Transaction> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TransactionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    true,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _usernameMeta = const VerificationMeta(
+    'username',
+  );
+  @override
+  late final GeneratedColumn<String> username = GeneratedColumn<String>(
+    'username',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _phoneNumberMeta = const VerificationMeta(
+    'phoneNumber',
+  );
+  @override
+  late final GeneratedColumn<String> phoneNumber = GeneratedColumn<String>(
+    'phone_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentNameMeta = const VerificationMeta(
+    'paymentName',
+  );
+  @override
+  late final GeneratedColumn<String> paymentName = GeneratedColumn<String>(
+    'payment_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _transactionTypeMeta = const VerificationMeta(
+    'transactionType',
+  );
+  @override
+  late final GeneratedColumn<String> transactionType = GeneratedColumn<String>(
+    'transaction_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentNumberMeta = const VerificationMeta(
+    'paymentNumber',
+  );
+  @override
+  late final GeneratedColumn<String> paymentNumber = GeneratedColumn<String>(
+    'payment_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paymentAdminNameMeta = const VerificationMeta(
+    'paymentAdminName',
+  );
+  @override
+  late final GeneratedColumn<String> paymentAdminName = GeneratedColumn<String>(
+    'payment_admin_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _transactionCodeMeta = const VerificationMeta(
+    'transactionCode',
+  );
+  @override
+  late final GeneratedColumn<String> transactionCode = GeneratedColumn<String>(
+    'transaction_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _accountNameMeta = const VerificationMeta(
+    'accountName',
+  );
+  @override
+  late final GeneratedColumn<String> accountName = GeneratedColumn<String>(
+    'account_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountNumberMeta = const VerificationMeta(
+    'accountNumber',
+  );
+  @override
+  late final GeneratedColumn<String> accountNumber = GeneratedColumn<String>(
+    'account_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<String> createdBy = GeneratedColumn<String>(
+    'created_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<String> updatedBy = GeneratedColumn<String>(
+    'updated_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _depositDateTimeMeta = const VerificationMeta(
+    'depositDateTime',
+  );
+  @override
+  late final GeneratedColumn<DateTime> depositDateTime =
+      GeneratedColumn<DateTime>(
+        'deposit_date_time',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    userId,
+    username,
+    phoneNumber,
+    amount,
+    paymentName,
+    status,
+    transactionType,
+    paymentNumber,
+    paymentAdminName,
+    transactionCode,
+    accountName,
+    accountNumber,
+    createdAt,
+    updatedAt,
+    createdBy,
+    updatedBy,
+    depositDateTime,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'transactions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Transaction> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('username')) {
+      context.handle(
+        _usernameMeta,
+        username.isAcceptableOrUnknown(data['username']!, _usernameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_usernameMeta);
+    }
+    if (data.containsKey('phone_number')) {
+      context.handle(
+        _phoneNumberMeta,
+        phoneNumber.isAcceptableOrUnknown(
+          data['phone_number']!,
+          _phoneNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_phoneNumberMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('payment_name')) {
+      context.handle(
+        _paymentNameMeta,
+        paymentName.isAcceptableOrUnknown(
+          data['payment_name']!,
+          _paymentNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentNameMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('transaction_type')) {
+      context.handle(
+        _transactionTypeMeta,
+        transactionType.isAcceptableOrUnknown(
+          data['transaction_type']!,
+          _transactionTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_transactionTypeMeta);
+    }
+    if (data.containsKey('payment_number')) {
+      context.handle(
+        _paymentNumberMeta,
+        paymentNumber.isAcceptableOrUnknown(
+          data['payment_number']!,
+          _paymentNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payment_admin_name')) {
+      context.handle(
+        _paymentAdminNameMeta,
+        paymentAdminName.isAcceptableOrUnknown(
+          data['payment_admin_name']!,
+          _paymentAdminNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('transaction_code')) {
+      context.handle(
+        _transactionCodeMeta,
+        transactionCode.isAcceptableOrUnknown(
+          data['transaction_code']!,
+          _transactionCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('account_name')) {
+      context.handle(
+        _accountNameMeta,
+        accountName.isAcceptableOrUnknown(
+          data['account_name']!,
+          _accountNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_accountNameMeta);
+    }
+    if (data.containsKey('account_number')) {
+      context.handle(
+        _accountNumberMeta,
+        accountNumber.isAcceptableOrUnknown(
+          data['account_number']!,
+          _accountNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_accountNumberMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdByMeta);
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedByMeta);
+    }
+    if (data.containsKey('deposit_date_time')) {
+      context.handle(
+        _depositDateTimeMeta,
+        depositDateTime.isAcceptableOrUnknown(
+          data['deposit_date_time']!,
+          _depositDateTimeMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Transaction map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Transaction(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      ),
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      username: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}username'],
+      )!,
+      phoneNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phone_number'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}amount'],
+      )!,
+      paymentName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_name'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      transactionType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transaction_type'],
+      )!,
+      paymentNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_number'],
+      ),
+      paymentAdminName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_admin_name'],
+      ),
+      transactionCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transaction_code'],
+      ),
+      accountName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_name'],
+      )!,
+      accountNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_number'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      createdBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_by'],
+      )!,
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_by'],
+      )!,
+      depositDateTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deposit_date_time'],
+      ),
+    );
+  }
+
+  @override
+  $TransactionsTable createAlias(String alias) {
+    return $TransactionsTable(attachedDatabase, alias);
+  }
+}
+
+class Transaction extends DataClass implements Insertable<Transaction> {
+  final int? id;
+  final String userId;
+  final String username;
+  final String phoneNumber;
+  final double amount;
+  final String paymentName;
+  final String status;
+  final String transactionType;
+  final String? paymentNumber;
+  final String? paymentAdminName;
+  final String? transactionCode;
+  final String accountName;
+  final String accountNumber;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final String createdBy;
+  final String updatedBy;
+  final DateTime? depositDateTime;
+  const Transaction({
+    this.id,
+    required this.userId,
+    required this.username,
+    required this.phoneNumber,
+    required this.amount,
+    required this.paymentName,
+    required this.status,
+    required this.transactionType,
+    this.paymentNumber,
+    this.paymentAdminName,
+    this.transactionCode,
+    required this.accountName,
+    required this.accountNumber,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.createdBy,
+    required this.updatedBy,
+    this.depositDateTime,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (!nullToAbsent || id != null) {
+      map['id'] = Variable<int>(id);
+    }
+    map['user_id'] = Variable<String>(userId);
+    map['username'] = Variable<String>(username);
+    map['phone_number'] = Variable<String>(phoneNumber);
+    map['amount'] = Variable<double>(amount);
+    map['payment_name'] = Variable<String>(paymentName);
+    map['status'] = Variable<String>(status);
+    map['transaction_type'] = Variable<String>(transactionType);
+    if (!nullToAbsent || paymentNumber != null) {
+      map['payment_number'] = Variable<String>(paymentNumber);
+    }
+    if (!nullToAbsent || paymentAdminName != null) {
+      map['payment_admin_name'] = Variable<String>(paymentAdminName);
+    }
+    if (!nullToAbsent || transactionCode != null) {
+      map['transaction_code'] = Variable<String>(transactionCode);
+    }
+    map['account_name'] = Variable<String>(accountName);
+    map['account_number'] = Variable<String>(accountNumber);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['created_by'] = Variable<String>(createdBy);
+    map['updated_by'] = Variable<String>(updatedBy);
+    if (!nullToAbsent || depositDateTime != null) {
+      map['deposit_date_time'] = Variable<DateTime>(depositDateTime);
+    }
+    return map;
+  }
+
+  TransactionsCompanion toCompanion(bool nullToAbsent) {
+    return TransactionsCompanion(
+      id: id == null && nullToAbsent ? const Value.absent() : Value(id),
+      userId: Value(userId),
+      username: Value(username),
+      phoneNumber: Value(phoneNumber),
+      amount: Value(amount),
+      paymentName: Value(paymentName),
+      status: Value(status),
+      transactionType: Value(transactionType),
+      paymentNumber: paymentNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paymentNumber),
+      paymentAdminName: paymentAdminName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paymentAdminName),
+      transactionCode: transactionCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(transactionCode),
+      accountName: Value(accountName),
+      accountNumber: Value(accountNumber),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      createdBy: Value(createdBy),
+      updatedBy: Value(updatedBy),
+      depositDateTime: depositDateTime == null && nullToAbsent
+          ? const Value.absent()
+          : Value(depositDateTime),
+    );
+  }
+
+  factory Transaction.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Transaction(
+      id: serializer.fromJson<int?>(json['id']),
+      userId: serializer.fromJson<String>(json['userId']),
+      username: serializer.fromJson<String>(json['username']),
+      phoneNumber: serializer.fromJson<String>(json['phoneNumber']),
+      amount: serializer.fromJson<double>(json['amount']),
+      paymentName: serializer.fromJson<String>(json['paymentName']),
+      status: serializer.fromJson<String>(json['status']),
+      transactionType: serializer.fromJson<String>(json['transactionType']),
+      paymentNumber: serializer.fromJson<String?>(json['paymentNumber']),
+      paymentAdminName: serializer.fromJson<String?>(json['paymentAdminName']),
+      transactionCode: serializer.fromJson<String?>(json['transactionCode']),
+      accountName: serializer.fromJson<String>(json['accountName']),
+      accountNumber: serializer.fromJson<String>(json['accountNumber']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      createdBy: serializer.fromJson<String>(json['createdBy']),
+      updatedBy: serializer.fromJson<String>(json['updatedBy']),
+      depositDateTime: serializer.fromJson<DateTime?>(json['depositDateTime']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int?>(id),
+      'userId': serializer.toJson<String>(userId),
+      'username': serializer.toJson<String>(username),
+      'phoneNumber': serializer.toJson<String>(phoneNumber),
+      'amount': serializer.toJson<double>(amount),
+      'paymentName': serializer.toJson<String>(paymentName),
+      'status': serializer.toJson<String>(status),
+      'transactionType': serializer.toJson<String>(transactionType),
+      'paymentNumber': serializer.toJson<String?>(paymentNumber),
+      'paymentAdminName': serializer.toJson<String?>(paymentAdminName),
+      'transactionCode': serializer.toJson<String?>(transactionCode),
+      'accountName': serializer.toJson<String>(accountName),
+      'accountNumber': serializer.toJson<String>(accountNumber),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'createdBy': serializer.toJson<String>(createdBy),
+      'updatedBy': serializer.toJson<String>(updatedBy),
+      'depositDateTime': serializer.toJson<DateTime?>(depositDateTime),
+    };
+  }
+
+  Transaction copyWith({
+    Value<int?> id = const Value.absent(),
+    String? userId,
+    String? username,
+    String? phoneNumber,
+    double? amount,
+    String? paymentName,
+    String? status,
+    String? transactionType,
+    Value<String?> paymentNumber = const Value.absent(),
+    Value<String?> paymentAdminName = const Value.absent(),
+    Value<String?> transactionCode = const Value.absent(),
+    String? accountName,
+    String? accountNumber,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    String? createdBy,
+    String? updatedBy,
+    Value<DateTime?> depositDateTime = const Value.absent(),
+  }) => Transaction(
+    id: id.present ? id.value : this.id,
+    userId: userId ?? this.userId,
+    username: username ?? this.username,
+    phoneNumber: phoneNumber ?? this.phoneNumber,
+    amount: amount ?? this.amount,
+    paymentName: paymentName ?? this.paymentName,
+    status: status ?? this.status,
+    transactionType: transactionType ?? this.transactionType,
+    paymentNumber: paymentNumber.present
+        ? paymentNumber.value
+        : this.paymentNumber,
+    paymentAdminName: paymentAdminName.present
+        ? paymentAdminName.value
+        : this.paymentAdminName,
+    transactionCode: transactionCode.present
+        ? transactionCode.value
+        : this.transactionCode,
+    accountName: accountName ?? this.accountName,
+    accountNumber: accountNumber ?? this.accountNumber,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    createdBy: createdBy ?? this.createdBy,
+    updatedBy: updatedBy ?? this.updatedBy,
+    depositDateTime: depositDateTime.present
+        ? depositDateTime.value
+        : this.depositDateTime,
+  );
+  Transaction copyWithCompanion(TransactionsCompanion data) {
+    return Transaction(
+      id: data.id.present ? data.id.value : this.id,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      username: data.username.present ? data.username.value : this.username,
+      phoneNumber: data.phoneNumber.present
+          ? data.phoneNumber.value
+          : this.phoneNumber,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      paymentName: data.paymentName.present
+          ? data.paymentName.value
+          : this.paymentName,
+      status: data.status.present ? data.status.value : this.status,
+      transactionType: data.transactionType.present
+          ? data.transactionType.value
+          : this.transactionType,
+      paymentNumber: data.paymentNumber.present
+          ? data.paymentNumber.value
+          : this.paymentNumber,
+      paymentAdminName: data.paymentAdminName.present
+          ? data.paymentAdminName.value
+          : this.paymentAdminName,
+      transactionCode: data.transactionCode.present
+          ? data.transactionCode.value
+          : this.transactionCode,
+      accountName: data.accountName.present
+          ? data.accountName.value
+          : this.accountName,
+      accountNumber: data.accountNumber.present
+          ? data.accountNumber.value
+          : this.accountNumber,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      createdBy: data.createdBy.present ? data.createdBy.value : this.createdBy,
+      updatedBy: data.updatedBy.present ? data.updatedBy.value : this.updatedBy,
+      depositDateTime: data.depositDateTime.present
+          ? data.depositDateTime.value
+          : this.depositDateTime,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Transaction(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('username: $username, ')
+          ..write('phoneNumber: $phoneNumber, ')
+          ..write('amount: $amount, ')
+          ..write('paymentName: $paymentName, ')
+          ..write('status: $status, ')
+          ..write('transactionType: $transactionType, ')
+          ..write('paymentNumber: $paymentNumber, ')
+          ..write('paymentAdminName: $paymentAdminName, ')
+          ..write('transactionCode: $transactionCode, ')
+          ..write('accountName: $accountName, ')
+          ..write('accountNumber: $accountNumber, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('depositDateTime: $depositDateTime')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    userId,
+    username,
+    phoneNumber,
+    amount,
+    paymentName,
+    status,
+    transactionType,
+    paymentNumber,
+    paymentAdminName,
+    transactionCode,
+    accountName,
+    accountNumber,
+    createdAt,
+    updatedAt,
+    createdBy,
+    updatedBy,
+    depositDateTime,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Transaction &&
+          other.id == this.id &&
+          other.userId == this.userId &&
+          other.username == this.username &&
+          other.phoneNumber == this.phoneNumber &&
+          other.amount == this.amount &&
+          other.paymentName == this.paymentName &&
+          other.status == this.status &&
+          other.transactionType == this.transactionType &&
+          other.paymentNumber == this.paymentNumber &&
+          other.paymentAdminName == this.paymentAdminName &&
+          other.transactionCode == this.transactionCode &&
+          other.accountName == this.accountName &&
+          other.accountNumber == this.accountNumber &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.createdBy == this.createdBy &&
+          other.updatedBy == this.updatedBy &&
+          other.depositDateTime == this.depositDateTime);
+}
+
+class TransactionsCompanion extends UpdateCompanion<Transaction> {
+  final Value<int?> id;
+  final Value<String> userId;
+  final Value<String> username;
+  final Value<String> phoneNumber;
+  final Value<double> amount;
+  final Value<String> paymentName;
+  final Value<String> status;
+  final Value<String> transactionType;
+  final Value<String?> paymentNumber;
+  final Value<String?> paymentAdminName;
+  final Value<String?> transactionCode;
+  final Value<String> accountName;
+  final Value<String> accountNumber;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<String> createdBy;
+  final Value<String> updatedBy;
+  final Value<DateTime?> depositDateTime;
+  const TransactionsCompanion({
+    this.id = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.username = const Value.absent(),
+    this.phoneNumber = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.paymentName = const Value.absent(),
+    this.status = const Value.absent(),
+    this.transactionType = const Value.absent(),
+    this.paymentNumber = const Value.absent(),
+    this.paymentAdminName = const Value.absent(),
+    this.transactionCode = const Value.absent(),
+    this.accountName = const Value.absent(),
+    this.accountNumber = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.depositDateTime = const Value.absent(),
+  });
+  TransactionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String userId,
+    required String username,
+    required String phoneNumber,
+    required double amount,
+    required String paymentName,
+    required String status,
+    required String transactionType,
+    this.paymentNumber = const Value.absent(),
+    this.paymentAdminName = const Value.absent(),
+    this.transactionCode = const Value.absent(),
+    required String accountName,
+    required String accountNumber,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required String createdBy,
+    required String updatedBy,
+    this.depositDateTime = const Value.absent(),
+  }) : userId = Value(userId),
+       username = Value(username),
+       phoneNumber = Value(phoneNumber),
+       amount = Value(amount),
+       paymentName = Value(paymentName),
+       status = Value(status),
+       transactionType = Value(transactionType),
+       accountName = Value(accountName),
+       accountNumber = Value(accountNumber),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       createdBy = Value(createdBy),
+       updatedBy = Value(updatedBy);
+  static Insertable<Transaction> custom({
+    Expression<int>? id,
+    Expression<String>? userId,
+    Expression<String>? username,
+    Expression<String>? phoneNumber,
+    Expression<double>? amount,
+    Expression<String>? paymentName,
+    Expression<String>? status,
+    Expression<String>? transactionType,
+    Expression<String>? paymentNumber,
+    Expression<String>? paymentAdminName,
+    Expression<String>? transactionCode,
+    Expression<String>? accountName,
+    Expression<String>? accountNumber,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<String>? createdBy,
+    Expression<String>? updatedBy,
+    Expression<DateTime>? depositDateTime,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (userId != null) 'user_id': userId,
+      if (username != null) 'username': username,
+      if (phoneNumber != null) 'phone_number': phoneNumber,
+      if (amount != null) 'amount': amount,
+      if (paymentName != null) 'payment_name': paymentName,
+      if (status != null) 'status': status,
+      if (transactionType != null) 'transaction_type': transactionType,
+      if (paymentNumber != null) 'payment_number': paymentNumber,
+      if (paymentAdminName != null) 'payment_admin_name': paymentAdminName,
+      if (transactionCode != null) 'transaction_code': transactionCode,
+      if (accountName != null) 'account_name': accountName,
+      if (accountNumber != null) 'account_number': accountNumber,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (createdBy != null) 'created_by': createdBy,
+      if (updatedBy != null) 'updated_by': updatedBy,
+      if (depositDateTime != null) 'deposit_date_time': depositDateTime,
+    });
+  }
+
+  TransactionsCompanion copyWith({
+    Value<int?>? id,
+    Value<String>? userId,
+    Value<String>? username,
+    Value<String>? phoneNumber,
+    Value<double>? amount,
+    Value<String>? paymentName,
+    Value<String>? status,
+    Value<String>? transactionType,
+    Value<String?>? paymentNumber,
+    Value<String?>? paymentAdminName,
+    Value<String?>? transactionCode,
+    Value<String>? accountName,
+    Value<String>? accountNumber,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<String>? createdBy,
+    Value<String>? updatedBy,
+    Value<DateTime?>? depositDateTime,
+  }) {
+    return TransactionsCompanion(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      username: username ?? this.username,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      amount: amount ?? this.amount,
+      paymentName: paymentName ?? this.paymentName,
+      status: status ?? this.status,
+      transactionType: transactionType ?? this.transactionType,
+      paymentNumber: paymentNumber ?? this.paymentNumber,
+      paymentAdminName: paymentAdminName ?? this.paymentAdminName,
+      transactionCode: transactionCode ?? this.transactionCode,
+      accountName: accountName ?? this.accountName,
+      accountNumber: accountNumber ?? this.accountNumber,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+      depositDateTime: depositDateTime ?? this.depositDateTime,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (username.present) {
+      map['username'] = Variable<String>(username.value);
+    }
+    if (phoneNumber.present) {
+      map['phone_number'] = Variable<String>(phoneNumber.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (paymentName.present) {
+      map['payment_name'] = Variable<String>(paymentName.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (transactionType.present) {
+      map['transaction_type'] = Variable<String>(transactionType.value);
+    }
+    if (paymentNumber.present) {
+      map['payment_number'] = Variable<String>(paymentNumber.value);
+    }
+    if (paymentAdminName.present) {
+      map['payment_admin_name'] = Variable<String>(paymentAdminName.value);
+    }
+    if (transactionCode.present) {
+      map['transaction_code'] = Variable<String>(transactionCode.value);
+    }
+    if (accountName.present) {
+      map['account_name'] = Variable<String>(accountName.value);
+    }
+    if (accountNumber.present) {
+      map['account_number'] = Variable<String>(accountNumber.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<String>(createdBy.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<String>(updatedBy.value);
+    }
+    if (depositDateTime.present) {
+      map['deposit_date_time'] = Variable<DateTime>(depositDateTime.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TransactionsCompanion(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('username: $username, ')
+          ..write('phoneNumber: $phoneNumber, ')
+          ..write('amount: $amount, ')
+          ..write('paymentName: $paymentName, ')
+          ..write('status: $status, ')
+          ..write('transactionType: $transactionType, ')
+          ..write('paymentNumber: $paymentNumber, ')
+          ..write('paymentAdminName: $paymentAdminName, ')
+          ..write('transactionCode: $transactionCode, ')
+          ..write('accountName: $accountName, ')
+          ..write('accountNumber: $accountNumber, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('depositDateTime: $depositDateTime')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5606,6 +7756,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TwodOrdersTable twodOrders = $TwodOrdersTable(this);
   late final $TwodOrderedBetItemsTable twodOrderedBetItems =
       $TwodOrderedBetItemsTable(this);
+  late final $PaymentMethodsTable paymentMethods = $PaymentMethodsTable(this);
+  late final $PaymentAccountsTable paymentAccounts = $PaymentAccountsTable(
+    this,
+  );
+  late final $TransactionsTable transactions = $TransactionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5620,6 +7775,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     threedOrderedBetItems,
     twodOrders,
     twodOrderedBetItems,
+    paymentMethods,
+    paymentAccounts,
+    transactions,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -8830,6 +10988,1025 @@ typedef $$TwodOrderedBetItemsTableProcessedTableManager =
       TwodOrderedBetItem,
       PrefetchHooks Function({bool orderNumber})
     >;
+typedef $$PaymentMethodsTableCreateCompanionBuilder =
+    PaymentMethodsCompanion Function({
+      Value<int> id,
+      required int version,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      required String createdBy,
+      required String updatedBy,
+      required String paymentName,
+      required String imgUrl,
+      required String paymentType,
+      required String agentId,
+      required String status,
+    });
+typedef $$PaymentMethodsTableUpdateCompanionBuilder =
+    PaymentMethodsCompanion Function({
+      Value<int> id,
+      Value<int> version,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<String> createdBy,
+      Value<String> updatedBy,
+      Value<String> paymentName,
+      Value<String> imgUrl,
+      Value<String> paymentType,
+      Value<String> agentId,
+      Value<String> status,
+    });
+
+class $$PaymentMethodsTableFilterComposer
+    extends Composer<_$AppDatabase, $PaymentMethodsTable> {
+  $$PaymentMethodsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get imgUrl => $composableBuilder(
+    column: $table.imgUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentType => $composableBuilder(
+    column: $table.paymentType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get agentId => $composableBuilder(
+    column: $table.agentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PaymentMethodsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PaymentMethodsTable> {
+  $$PaymentMethodsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get imgUrl => $composableBuilder(
+    column: $table.imgUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentType => $composableBuilder(
+    column: $table.paymentType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get agentId => $composableBuilder(
+    column: $table.agentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PaymentMethodsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PaymentMethodsTable> {
+  $$PaymentMethodsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get imgUrl =>
+      $composableBuilder(column: $table.imgUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentType => $composableBuilder(
+    column: $table.paymentType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get agentId =>
+      $composableBuilder(column: $table.agentId, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$PaymentMethodsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PaymentMethodsTable,
+          PaymentMethod,
+          $$PaymentMethodsTableFilterComposer,
+          $$PaymentMethodsTableOrderingComposer,
+          $$PaymentMethodsTableAnnotationComposer,
+          $$PaymentMethodsTableCreateCompanionBuilder,
+          $$PaymentMethodsTableUpdateCompanionBuilder,
+          (
+            PaymentMethod,
+            BaseReferences<_$AppDatabase, $PaymentMethodsTable, PaymentMethod>,
+          ),
+          PaymentMethod,
+          PrefetchHooks Function()
+        > {
+  $$PaymentMethodsTableTableManager(
+    _$AppDatabase db,
+    $PaymentMethodsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PaymentMethodsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PaymentMethodsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PaymentMethodsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<String> createdBy = const Value.absent(),
+                Value<String> updatedBy = const Value.absent(),
+                Value<String> paymentName = const Value.absent(),
+                Value<String> imgUrl = const Value.absent(),
+                Value<String> paymentType = const Value.absent(),
+                Value<String> agentId = const Value.absent(),
+                Value<String> status = const Value.absent(),
+              }) => PaymentMethodsCompanion(
+                id: id,
+                version: version,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                paymentName: paymentName,
+                imgUrl: imgUrl,
+                paymentType: paymentType,
+                agentId: agentId,
+                status: status,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int version,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                required String createdBy,
+                required String updatedBy,
+                required String paymentName,
+                required String imgUrl,
+                required String paymentType,
+                required String agentId,
+                required String status,
+              }) => PaymentMethodsCompanion.insert(
+                id: id,
+                version: version,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                paymentName: paymentName,
+                imgUrl: imgUrl,
+                paymentType: paymentType,
+                agentId: agentId,
+                status: status,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PaymentMethodsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PaymentMethodsTable,
+      PaymentMethod,
+      $$PaymentMethodsTableFilterComposer,
+      $$PaymentMethodsTableOrderingComposer,
+      $$PaymentMethodsTableAnnotationComposer,
+      $$PaymentMethodsTableCreateCompanionBuilder,
+      $$PaymentMethodsTableUpdateCompanionBuilder,
+      (
+        PaymentMethod,
+        BaseReferences<_$AppDatabase, $PaymentMethodsTable, PaymentMethod>,
+      ),
+      PaymentMethod,
+      PrefetchHooks Function()
+    >;
+typedef $$PaymentAccountsTableCreateCompanionBuilder =
+    PaymentAccountsCompanion Function({
+      Value<int> id,
+      required String paymentName,
+      required String imgUrl,
+      required String paymentNumber,
+      required String paymentAdminName,
+      required String paymentType,
+      required String status,
+    });
+typedef $$PaymentAccountsTableUpdateCompanionBuilder =
+    PaymentAccountsCompanion Function({
+      Value<int> id,
+      Value<String> paymentName,
+      Value<String> imgUrl,
+      Value<String> paymentNumber,
+      Value<String> paymentAdminName,
+      Value<String> paymentType,
+      Value<String> status,
+    });
+
+class $$PaymentAccountsTableFilterComposer
+    extends Composer<_$AppDatabase, $PaymentAccountsTable> {
+  $$PaymentAccountsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get imgUrl => $composableBuilder(
+    column: $table.imgUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentNumber => $composableBuilder(
+    column: $table.paymentNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentAdminName => $composableBuilder(
+    column: $table.paymentAdminName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentType => $composableBuilder(
+    column: $table.paymentType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PaymentAccountsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PaymentAccountsTable> {
+  $$PaymentAccountsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get imgUrl => $composableBuilder(
+    column: $table.imgUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentNumber => $composableBuilder(
+    column: $table.paymentNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentAdminName => $composableBuilder(
+    column: $table.paymentAdminName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentType => $composableBuilder(
+    column: $table.paymentType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PaymentAccountsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PaymentAccountsTable> {
+  $$PaymentAccountsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get imgUrl =>
+      $composableBuilder(column: $table.imgUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentNumber => $composableBuilder(
+    column: $table.paymentNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentAdminName => $composableBuilder(
+    column: $table.paymentAdminName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentType => $composableBuilder(
+    column: $table.paymentType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+}
+
+class $$PaymentAccountsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PaymentAccountsTable,
+          PaymentAccount,
+          $$PaymentAccountsTableFilterComposer,
+          $$PaymentAccountsTableOrderingComposer,
+          $$PaymentAccountsTableAnnotationComposer,
+          $$PaymentAccountsTableCreateCompanionBuilder,
+          $$PaymentAccountsTableUpdateCompanionBuilder,
+          (
+            PaymentAccount,
+            BaseReferences<
+              _$AppDatabase,
+              $PaymentAccountsTable,
+              PaymentAccount
+            >,
+          ),
+          PaymentAccount,
+          PrefetchHooks Function()
+        > {
+  $$PaymentAccountsTableTableManager(
+    _$AppDatabase db,
+    $PaymentAccountsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PaymentAccountsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PaymentAccountsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PaymentAccountsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> paymentName = const Value.absent(),
+                Value<String> imgUrl = const Value.absent(),
+                Value<String> paymentNumber = const Value.absent(),
+                Value<String> paymentAdminName = const Value.absent(),
+                Value<String> paymentType = const Value.absent(),
+                Value<String> status = const Value.absent(),
+              }) => PaymentAccountsCompanion(
+                id: id,
+                paymentName: paymentName,
+                imgUrl: imgUrl,
+                paymentNumber: paymentNumber,
+                paymentAdminName: paymentAdminName,
+                paymentType: paymentType,
+                status: status,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String paymentName,
+                required String imgUrl,
+                required String paymentNumber,
+                required String paymentAdminName,
+                required String paymentType,
+                required String status,
+              }) => PaymentAccountsCompanion.insert(
+                id: id,
+                paymentName: paymentName,
+                imgUrl: imgUrl,
+                paymentNumber: paymentNumber,
+                paymentAdminName: paymentAdminName,
+                paymentType: paymentType,
+                status: status,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PaymentAccountsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PaymentAccountsTable,
+      PaymentAccount,
+      $$PaymentAccountsTableFilterComposer,
+      $$PaymentAccountsTableOrderingComposer,
+      $$PaymentAccountsTableAnnotationComposer,
+      $$PaymentAccountsTableCreateCompanionBuilder,
+      $$PaymentAccountsTableUpdateCompanionBuilder,
+      (
+        PaymentAccount,
+        BaseReferences<_$AppDatabase, $PaymentAccountsTable, PaymentAccount>,
+      ),
+      PaymentAccount,
+      PrefetchHooks Function()
+    >;
+typedef $$TransactionsTableCreateCompanionBuilder =
+    TransactionsCompanion Function({
+      Value<int?> id,
+      required String userId,
+      required String username,
+      required String phoneNumber,
+      required double amount,
+      required String paymentName,
+      required String status,
+      required String transactionType,
+      Value<String?> paymentNumber,
+      Value<String?> paymentAdminName,
+      Value<String?> transactionCode,
+      required String accountName,
+      required String accountNumber,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      required String createdBy,
+      required String updatedBy,
+      Value<DateTime?> depositDateTime,
+    });
+typedef $$TransactionsTableUpdateCompanionBuilder =
+    TransactionsCompanion Function({
+      Value<int?> id,
+      Value<String> userId,
+      Value<String> username,
+      Value<String> phoneNumber,
+      Value<double> amount,
+      Value<String> paymentName,
+      Value<String> status,
+      Value<String> transactionType,
+      Value<String?> paymentNumber,
+      Value<String?> paymentAdminName,
+      Value<String?> transactionCode,
+      Value<String> accountName,
+      Value<String> accountNumber,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<String> createdBy,
+      Value<String> updatedBy,
+      Value<DateTime?> depositDateTime,
+    });
+
+class $$TransactionsTableFilterComposer
+    extends Composer<_$AppDatabase, $TransactionsTable> {
+  $$TransactionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get username => $composableBuilder(
+    column: $table.username,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transactionType => $composableBuilder(
+    column: $table.transactionType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentNumber => $composableBuilder(
+    column: $table.paymentNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentAdminName => $composableBuilder(
+    column: $table.paymentAdminName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transactionCode => $composableBuilder(
+    column: $table.transactionCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountName => $composableBuilder(
+    column: $table.accountName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountNumber => $composableBuilder(
+    column: $table.accountNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get depositDateTime => $composableBuilder(
+    column: $table.depositDateTime,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TransactionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TransactionsTable> {
+  $$TransactionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get username => $composableBuilder(
+    column: $table.username,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transactionType => $composableBuilder(
+    column: $table.transactionType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentNumber => $composableBuilder(
+    column: $table.paymentNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentAdminName => $composableBuilder(
+    column: $table.paymentAdminName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transactionCode => $composableBuilder(
+    column: $table.transactionCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountName => $composableBuilder(
+    column: $table.accountName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountNumber => $composableBuilder(
+    column: $table.accountNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get depositDateTime => $composableBuilder(
+    column: $table.depositDateTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TransactionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TransactionsTable> {
+  $$TransactionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get username =>
+      $composableBuilder(column: $table.username, builder: (column) => column);
+
+  GeneratedColumn<String> get phoneNumber => $composableBuilder(
+    column: $table.phoneNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentName => $composableBuilder(
+    column: $table.paymentName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get transactionType => $composableBuilder(
+    column: $table.transactionType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentNumber => $composableBuilder(
+    column: $table.paymentNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentAdminName => $composableBuilder(
+    column: $table.paymentAdminName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get transactionCode => $composableBuilder(
+    column: $table.transactionCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get accountName => $composableBuilder(
+    column: $table.accountName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get accountNumber => $composableBuilder(
+    column: $table.accountNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get depositDateTime => $composableBuilder(
+    column: $table.depositDateTime,
+    builder: (column) => column,
+  );
+}
+
+class $$TransactionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TransactionsTable,
+          Transaction,
+          $$TransactionsTableFilterComposer,
+          $$TransactionsTableOrderingComposer,
+          $$TransactionsTableAnnotationComposer,
+          $$TransactionsTableCreateCompanionBuilder,
+          $$TransactionsTableUpdateCompanionBuilder,
+          (
+            Transaction,
+            BaseReferences<_$AppDatabase, $TransactionsTable, Transaction>,
+          ),
+          Transaction,
+          PrefetchHooks Function()
+        > {
+  $$TransactionsTableTableManager(_$AppDatabase db, $TransactionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TransactionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TransactionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TransactionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int?> id = const Value.absent(),
+                Value<String> userId = const Value.absent(),
+                Value<String> username = const Value.absent(),
+                Value<String> phoneNumber = const Value.absent(),
+                Value<double> amount = const Value.absent(),
+                Value<String> paymentName = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> transactionType = const Value.absent(),
+                Value<String?> paymentNumber = const Value.absent(),
+                Value<String?> paymentAdminName = const Value.absent(),
+                Value<String?> transactionCode = const Value.absent(),
+                Value<String> accountName = const Value.absent(),
+                Value<String> accountNumber = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<String> createdBy = const Value.absent(),
+                Value<String> updatedBy = const Value.absent(),
+                Value<DateTime?> depositDateTime = const Value.absent(),
+              }) => TransactionsCompanion(
+                id: id,
+                userId: userId,
+                username: username,
+                phoneNumber: phoneNumber,
+                amount: amount,
+                paymentName: paymentName,
+                status: status,
+                transactionType: transactionType,
+                paymentNumber: paymentNumber,
+                paymentAdminName: paymentAdminName,
+                transactionCode: transactionCode,
+                accountName: accountName,
+                accountNumber: accountNumber,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                depositDateTime: depositDateTime,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int?> id = const Value.absent(),
+                required String userId,
+                required String username,
+                required String phoneNumber,
+                required double amount,
+                required String paymentName,
+                required String status,
+                required String transactionType,
+                Value<String?> paymentNumber = const Value.absent(),
+                Value<String?> paymentAdminName = const Value.absent(),
+                Value<String?> transactionCode = const Value.absent(),
+                required String accountName,
+                required String accountNumber,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                required String createdBy,
+                required String updatedBy,
+                Value<DateTime?> depositDateTime = const Value.absent(),
+              }) => TransactionsCompanion.insert(
+                id: id,
+                userId: userId,
+                username: username,
+                phoneNumber: phoneNumber,
+                amount: amount,
+                paymentName: paymentName,
+                status: status,
+                transactionType: transactionType,
+                paymentNumber: paymentNumber,
+                paymentAdminName: paymentAdminName,
+                transactionCode: transactionCode,
+                accountName: accountName,
+                accountNumber: accountNumber,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                depositDateTime: depositDateTime,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TransactionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TransactionsTable,
+      Transaction,
+      $$TransactionsTableFilterComposer,
+      $$TransactionsTableOrderingComposer,
+      $$TransactionsTableAnnotationComposer,
+      $$TransactionsTableCreateCompanionBuilder,
+      $$TransactionsTableUpdateCompanionBuilder,
+      (
+        Transaction,
+        BaseReferences<_$AppDatabase, $TransactionsTable, Transaction>,
+      ),
+      Transaction,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8851,4 +12028,10 @@ class $AppDatabaseManager {
       $$TwodOrdersTableTableManager(_db, _db.twodOrders);
   $$TwodOrderedBetItemsTableTableManager get twodOrderedBetItems =>
       $$TwodOrderedBetItemsTableTableManager(_db, _db.twodOrderedBetItems);
+  $$PaymentMethodsTableTableManager get paymentMethods =>
+      $$PaymentMethodsTableTableManager(_db, _db.paymentMethods);
+  $$PaymentAccountsTableTableManager get paymentAccounts =>
+      $$PaymentAccountsTableTableManager(_db, _db.paymentAccounts);
+  $$TransactionsTableTableManager get transactions =>
+      $$TransactionsTableTableManager(_db, _db.transactions);
 }

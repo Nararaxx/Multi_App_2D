@@ -331,7 +331,8 @@ class _TwodKeyboardSectionState extends ConsumerState<TwodKeyboardSection> {
             children: [
               Expanded(
                 child: AppButton(
-                  text: "ထိုးမည်",
+                  text: "place_bet".tr(),
+                  isLoading: placeBetState.isLoading,
                   borderRadius: 30,
                   onPressed: (placeBetState.isLoading || betList.isEmpty)
                       ? null
