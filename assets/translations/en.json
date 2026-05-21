@@ -166,5 +166,9 @@
   "transaction_success_pending_approval": "Transaction successful. Please wait for admin approval.",
   "no_transactions": "No Transactions",
   "no_transactions_desc": "You have no transaction history at the moment.",
-  "mark_all_read": "Mark all as read"
+  "mark_all_read": "Mark all as read",
+  "no_notifications": "No Notifications",
+  "no_notifications_desc": "You have no new notifications at the moment.",
+  "load_more": "Load More",
+  "noti_confirm_message": "Are you sure you want to change your notification settings?"
 }

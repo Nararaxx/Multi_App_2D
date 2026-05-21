@@ -1,6 +1,7 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/transaction_item_widget.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:base_2d3d_kit/providers/transaction_provider.dart';
 import 'package:base_2d3d_kit/models/transaction_model.dart';
@@ -85,37 +86,41 @@ class TransactionsScreen extends ConsumerWidget {
               );
             }
 
-            return NotificationListener<ScrollNotification>(
-              onNotification: (ScrollNotification scrollInfo) {
-                if (scrollInfo.metrics.pixels >=
-                    scrollInfo.metrics.maxScrollExtent - 200) {
-                  ref.read(transactionProvider.notifier).fetchNextPage();
-                }
-                return false;
-              },
-              child: RefreshIndicator(
-                onRefresh: () => ref
-                    .read(transactionProvider.notifier)
-                    .refreshTransactions(),
-                child: ListView.separated(
-                  padding: const EdgeInsets.all(16.0),
-                  itemCount:
-                      state.transactions.length + (state.isLoadingMore ? 1 : 0),
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    if (index == state.transactions.length) {
+            return RefreshIndicator(
+              onRefresh: () =>
+                  ref.read(transactionProvider.notifier).refreshTransactions(),
+              child: ListView.separated(
+                padding: const EdgeInsets.all(16.0),
+                itemCount: state.transactions.length + (state.hasMore ? 1 : 0),
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  if (index == state.transactions.length) {
+                    if (state.isLoadingMore) {
                       return const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 16.0),
-                        child: Center(child: CircularProgressIndicator()),
+                        padding: EdgeInsets.symmetric(vertical: 8.0),
+                        child: Center(
+                          child: SizedBox(
+                            height: 18,
+                            width: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        ),
                       );
                     }
 
-                    return TransactionItemWidget(
-                      transaction: state.transactions[index],
+                    return AppButton(
+                      text: "load_more".tr(),
+                      onPressed: () {
+                        ref.read(transactionProvider.notifier).fetchNextPage();
+                      },
                     );
-                  },
-                ),
+                  }
+
+                  return TransactionItemWidget(
+                    transaction: state.transactions[index],
+                  );
+                },
               ),
             );
           },

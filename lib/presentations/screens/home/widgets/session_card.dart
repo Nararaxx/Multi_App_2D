@@ -34,7 +34,7 @@ class SessionCard extends ConsumerWidget {
             betTime: data.betTime,
             nextSessionDate: data.nextSessionDate,
             status: data.status,
-            closTime: data.closTime,
+            closTime: data.closTime
           );
       final String route = (data.betTime != "THREE_D")
           ? '/play-2d'
@@ -129,7 +129,7 @@ class SessionCard extends ConsumerWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: 32),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -188,8 +188,9 @@ class SessionCard extends ConsumerWidget {
 
     return Row(
       children: [
-        SizedBox(width: 50, child: Text(label, style: style)),
-        Text(value, style: style?.copyWith(fontWeight: FontWeight.w500)),
+        Text(label, style: style, maxLines: 1, overflow: TextOverflow.ellipsis,),
+        SizedBox(width: 12,),
+        Text(value, style: style?.copyWith(fontWeight: FontWeight.w500), maxLines: 1, overflow: TextOverflow.ellipsis,),
       ],
     );
   }

@@ -37,34 +37,26 @@ class TransactionNotifier extends AsyncNotifier<TransactionState> {
 
   @override
   Future<TransactionState> build() async {
+    return _fetchData(page: 0);
+  }
+
+  Future<TransactionState> _fetchData({required int page}) async {
     final repository = ref.read(transactionRepositoryProvider);
-    final firstPageData = await repository.fetchTransactions(
-      page: 0,
+    final data = await repository.fetchTransactions(
+      page: page,
       size: _pageSize,
     );
 
     return TransactionState(
-      transactions: firstPageData,
-      currentPage: 0,
-      hasMore: firstPageData.length == _pageSize,
+      transactions: data,
+      currentPage: page,
+      hasMore: data.length == _pageSize,
     );
   }
 
   Future<void> refreshTransactions() async {
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() async {
-      final repository = ref.read(transactionRepositoryProvider);
-      final firstPageData = await repository.fetchTransactions(
-        page: 0,
-        size: _pageSize,
-      );
-
-      return TransactionState(
-        transactions: firstPageData,
-        currentPage: 0,
-        hasMore: firstPageData.length == _pageSize,
-      );
-    });
+    state = await AsyncValue.guard(() => _fetchData(page: 0));
   }
 
   Future<void> fetchNextPage() async {
@@ -78,28 +70,31 @@ class TransactionNotifier extends AsyncNotifier<TransactionState> {
     state = AsyncValue.data(currentState.copyWith(isLoadingMore: true));
 
     final nextPage = currentState.currentPage + 1;
+    final repository = ref.read(transactionRepositoryProvider);
 
-    state = await AsyncValue.guard(() async {
-      final repository = ref.read(transactionRepositoryProvider);
+    try {
       final newTransactions = await repository.fetchTransactions(
         page: nextPage,
         size: _pageSize,
       );
 
-      return currentState.copyWith(
-        transactions: [...currentState.transactions, ...newTransactions],
-        currentPage: nextPage,
-        isLoadingMore: false,
-        hasMore: newTransactions.length == _pageSize,
+      state = AsyncValue.data(
+        currentState.copyWith(
+          transactions: [...currentState.transactions, ...newTransactions],
+          currentPage: nextPage,
+          isLoadingMore: false,
+          hasMore: newTransactions.length == _pageSize,
+        ),
       );
-    });
+    } catch (e, _) {
+      state = AsyncValue.data(currentState.copyWith(isLoadingMore: false));
+    }
   }
 }
 
 final transactionRepositoryProvider = Provider<TransactionRepository>((ref) {
   final db = ref.watch(databaseProvider);
   final apiService = ref.watch(apiServiceProvider);
-
   return TransactionRepository(db, apiService);
 });
 

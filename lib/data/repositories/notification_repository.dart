@@ -16,20 +16,17 @@ class NotificationRepository {
         queryParameters: {'page': page, 'size': size},
       );
 
-      final List data = response.data["data"];
+      final List data = response.data["data"]["content"];
       final notificationList = data.map((e) => NotificationModel.fromJson(e)).toList();
 
-      // ရလာတဲ့ data တွေကို local database ထဲမှာ သွားသိမ်း (sync) ပါတယ်
       await _syncLocalDatabase(notificationList);
 
       return notificationList;
     } catch (e) {
-      // အကယ်၍ internet မရှိရင် local DB ထဲကနေပဲ pagination အလိုက် ပြန်ထုတ်ပေးပါတယ်
       return await _fetchFromLocal(page: page, size: size);
     }
   }
 
-  // Local DB ထဲသို့ အသစ်ရောက်လာသော Notification များ သိမ်းဆည်းခြင်း
   Future<void> _syncLocalDatabase(List<NotificationModel> notifications) async {
     await _db.batch((batch) {
       for (var noti in notifications) {
@@ -48,8 +45,6 @@ class NotificationRepository {
             notificationType: Value.absentIfNull(noti.notificationType),
             userId: Value.absentIfNull(noti.userId),
             sendNotificationId: Value.absentIfNull(noti.sendNotificationId),
-            // API က 'read' ကို false ပြန်လာသော်လည်း local မှာ true ဖြစ်နေရင် မဖျက်မိစေရန် 
-            // insertOrIgnore ကိုသုံးပြီး data မရှိသေးမှသာ အသစ်ထည့်ပါတယ်
             read: Value(noti.read),
           ),
           mode: InsertMode.insertOrIgnore,
@@ -85,7 +80,17 @@ class NotificationRepository {
   }
 
   Future<void> markAsRead(int id) async {
+    await _apiService.post('/user/notifications/$id/read');
+
     await (_db.update(_db.notifications)..where((t) => t.id.equals(id))).write(
+      const NotificationsCompanion(read: Value(true)),
+    );
+  }
+
+  Future<void> markAllAsRead() async {
+    await _apiService.post('/user/notifications/read-all');
+
+    await _db.update(_db.notifications).write(
       const NotificationsCompanion(read: Value(true)),
     );
   }
