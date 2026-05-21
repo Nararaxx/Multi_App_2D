@@ -13,7 +13,7 @@ class BrandLogoCircle extends StatelessWidget {
       decoration: const BoxDecoration(shape: BoxShape.circle),
       child: ClipOval(
         child: Image.asset(
-          'assets/images/logo.png',
+          'assets/images/logo_bg.png',
           width: size,
           height: size,
           fit: BoxFit.cover,

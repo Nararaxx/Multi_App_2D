@@ -12,14 +12,14 @@ class RecommendedGamesList extends StatelessWidget {
     RecommendedGameModel(
       id: 2,
       name: "Game 2",
-      imageUrl: "assets/images/logo.png",
+      imageUrl: "assets/images/logo_bg.png",
     ),
     RecommendedGameModel(id: 3, name: "Game 3", imageUrl: null),
     RecommendedGameModel(id: 4, name: "Game 4", imageUrl: null),
     RecommendedGameModel(
       id: 5,
       name: "Game 5",
-      imageUrl: "assets/images/logo.png",
+      imageUrl: "assets/images/logo_bg.png",
     ),
     RecommendedGameModel(id: 6, name: "Game 6", imageUrl: null),
   ];

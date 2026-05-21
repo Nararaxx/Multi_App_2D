@@ -170,5 +170,6 @@
   "no_notifications": "No Notifications",
   "no_notifications_desc": "You have no new notifications at the moment.",
   "load_more": "Load More",
-  "noti_confirm_message": "Are you sure you want to change your notification settings?"
+  "noti_confirm_message": "Are you sure you want to change your notification settings?",
+  "invalid_acc_no": "Invalid account number."
 }
