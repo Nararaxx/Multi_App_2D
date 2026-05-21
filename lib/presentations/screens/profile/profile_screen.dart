@@ -1,7 +1,8 @@
+import 'package:base_2d3d_kit/core/storage/local_storage.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/presentations/screens/auth/unauthenticate_screen.dart';
+import 'package:base_2d3d_kit/presentations/screens/profile/widgets/copyable_container.dart';
 import 'package:base_2d3d_kit/presentations/screens/profile/widgets/language_selector.dart';
-import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/config_item.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_switch.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
@@ -24,7 +25,14 @@ class ProfileScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
-  bool _isEnableNoti = true;
+  late bool _isEnableNoti;
+  bool _isLanguageExpanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _isEnableNoti = LocalStorage.isNotificationEnabled();
+  }
 
   void handleLogout() {
     showDialog(
@@ -45,9 +53,21 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     );
   }
 
+  void _navigateToWebView(BuildContext context, String? rawUrl) {
+    if (rawUrl == null || rawUrl.trim().isEmpty) return;
+
+    String cleanUrl = rawUrl.trim();
+    if (!cleanUrl.startsWith('http://') && !cleanUrl.startsWith('https://')) {
+      cleanUrl = 'https://$cleanUrl';
+    }
+
+    context.push('/webview?url=${Uri.encodeComponent(cleanUrl)}');
+  }
+
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
+    final user = authState.value?.user;
     final locale = context.locale;
     final textTheme = Theme.of(context).textTheme;
 
@@ -100,7 +120,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   padding: const EdgeInsets.only(left: 4, right: 4, bottom: 12),
                   child: NoInternetBanner(),
                 ),
-                // Statistics Section
                 Card(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -130,43 +149,43 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           crossAxisCount: 2,
-                          childAspectRatio: 2,
+                          childAspectRatio: 1.5,
                           crossAxisSpacing: 6,
                           mainAxisSpacing: 6,
                           children: [
                             _buildStatCard(
                               "Balance",
-                              "0 MMK",
+                              "${user?.balance ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.wallet(),
                               textTheme,
                             ),
                             _buildStatCard(
-                              "Balance",
-                              "0 MMK",
-                              PhosphorIcons.currencyCircleDollar(),
+                              "User ID",
+                              user?.id ?? "",
+                              PhosphorIcons.at(),
                               textTheme,
                             ),
                             _buildStatCard(
                               "2D Total Bet",
-                              "0 MMK",
+                              "${user?.totalTwoDBetAmount ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.gridNine(),
                               textTheme,
                             ),
                             _buildStatCard(
                               "2D Total Win",
-                              "0 MMK",
+                              "${user?.totalTwoDRewardAmount ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.trophy(),
                               textTheme,
                             ),
                             _buildStatCard(
                               "3D Total Bet",
-                              "0 MMK",
+                              "${user?.totalThreeDBetAmount ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.cube(),
                               textTheme,
                             ),
                             _buildStatCard(
                               "3D Total Win",
-                              "0 MMK",
+                              "${user?.totalThreeDRewardAmount ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.trophy(),
                               textTheme,
                             ),
@@ -189,27 +208,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        "fdnvklsm",
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontFamily: GoogleFonts.poppins().fontFamily,
-                        ),
-                      ),
-                      const Spacer(),
-                      Icon(PhosphorIcons.copy(), size: 20),
-                    ],
-                  ),
+
+                CopyableContainer(
+                  textToCopy: user?.invitationCode ?? "",
+                  icon: Icon(PhosphorIcons.copy(), size: 20),
+                  onCopied: () {},
                 ),
                 const SizedBox(height: 20),
 
@@ -287,20 +290,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Widget _buildSettingsList(BuildContext context, TextTheme textTheme) {
     final configAsync = ref.watch(configProvider);
-
-    // AsyncValue ထဲက အမှန်တကယ် ရှိနေတဲ့ ConfigState data ကို ဆွဲထုတ်ပါတယ်
     final configState = configAsync.value;
     final config = configState?.config;
+
     return Column(
       children: [
         _buildSettingsTile(
           context,
           textTheme,
-          PhosphorIcons.globe(),
-          "language".tr(),
+          PhosphorIcons.bell(),
+          "notis".tr(),
           trailing: Icon(PhosphorIcons.caretRight(), size: 20),
-          isExpanded: true,
-          expandedChild: const LanguageSelector(),
+          onTap: () => context.push("/notifications"),
         ),
         _buildSettingsTile(
           context,
@@ -311,31 +312,58 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           _isEnableNoti ? "disable_noti".tr() : "enable_noti".tr(),
           trailing: AppSwitch(
             value: _isEnableNoti,
-            onChanged: (val) => setState(() => _isEnableNoti = val),
+            onChanged: (val) {
+              LocalStorage.saveNotificationStatus(val);
+              setState(() => _isEnableNoti = val);
+            },
           ),
         ),
         _buildSettingsTile(
           context,
           textTheme,
-          PhosphorIcons.bell(),
-          "notis".tr(),
+          PhosphorIcons.globe(),
+          "language".tr(),
+          trailing: Icon(
+            _isLanguageExpanded
+                ? PhosphorIcons.caretDown()
+                : PhosphorIcons.caretRight(),
+            size: 20,
+          ),
+          onTap: () {
+            setState(() {
+              _isLanguageExpanded = !_isLanguageExpanded;
+            });
+          },
+        ),
+        if (_isLanguageExpanded)
+          Padding(
+            padding: const EdgeInsets.only(left: 8, right: 8, bottom: 8),
+            child: const LanguageSelector(),
+          ),
+        _buildSettingsTile(
+          context,
+          textTheme,
+          PhosphorIcons.shieldCheck(),
+          "privacy".tr(),
           trailing: Icon(PhosphorIcons.caretRight(), size: 20),
-          onTap: () => context.push("/notifications"),
+          onTap:
+              config?.privacyPolicy != null &&
+                  config!.privacyPolicy!.trim().isNotEmpty
+              ? () => _navigateToWebView(context, config.privacyPolicy)
+              : null,
         ),
-        SizedBox(height: 4,),
-        ConfigItem(
-          icon: PhosphorIcons.shieldCheck(),
-          label: "privacy".tr(),
-          type: ConfigItemType.webView,
-          value: config?.privacyPolicy,
-        ),
-        SizedBox(height: 8,),
 
-        ConfigItem(
-          icon: PhosphorIcons.fileText(),
-          label: "terms".tr(),
-          type: ConfigItemType.webView,
-          value: config?.termsAndCondition,
+        _buildSettingsTile(
+          context,
+          textTheme,
+          PhosphorIcons.fileText(),
+          "terms".tr(),
+          trailing: Icon(PhosphorIcons.caretRight(), size: 20),
+          onTap:
+              config?.termsAndCondition != null &&
+                  config!.termsAndCondition!.trim().isNotEmpty
+              ? () => _navigateToWebView(context, config.termsAndCondition)
+              : null,
         ),
       ],
     );
@@ -348,57 +376,40 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     String title, {
     required Widget trailing,
     VoidCallback? onTap,
-    bool isExpanded = false,
-    Widget? expandedChild,
   }) {
     return GestureDetector(
       onTap: onTap,
       child: Card(
+        margin: const EdgeInsets.symmetric(vertical: 4),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
           side: BorderSide(color: AppColors.primary.withValues(alpha: 0.2)),
         ),
-        child: isExpanded
-            ? Theme(
-                data: Theme.of(context).copyWith(
-                  dividerColor: Colors.transparent,
-                  splashColor: Colors.transparent,
-                ),
-                child: ExpansionTile(
-                  title: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Icon(icon, color: AppColors.primary, size: 18),
-                      SizedBox(width: 6),
-                      Text(title, style: textTheme.bodyMedium),
-                    ],
-                  ),
-                  children: [expandedChild!],
-                ),
-              )
-            : Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 15,
-                ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        Icon(icon, color: AppColors.primary, size: 18),
-                        const SizedBox(width: 8),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: Text(title, style: textTheme.bodyMedium),
-                        ),
-                      ],
+                    Icon(icon, color: AppColors.primary, size: 20),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: textTheme.bodyMedium,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                    trailing,
                   ],
                 ),
               ),
+              trailing,
+            ],
+          ),
+        ),
       ),
     );
   }

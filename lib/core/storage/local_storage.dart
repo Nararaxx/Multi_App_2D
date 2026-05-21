@@ -12,6 +12,7 @@ class LocalStorage {
   static const String _rememberEmailKey = 'remember_email';
   static const String _rememberPasswordKey = 'remember_password';
   static const String _accountsKey = 'saved_accounts';
+  static const String _notificationEnabledKey = 'notification_enabled';
 
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
@@ -76,4 +77,10 @@ class LocalStorage {
       return [];
     }
   }
+
+  static Future<void> saveNotificationStatus(bool isEnabled) async {
+    await _prefs.setBool(_notificationEnabledKey, isEnabled);
+  }
+
+  static bool isNotificationEnabled() => _prefs.getBool(_notificationEnabledKey) ?? true;
 }

@@ -84,12 +84,12 @@ class AuthRepository {
   }
 
   Future<void> _syncLocalDatabase(UserModel user) async {
-    await _db.delete(_db.user).go();
+    await _db.delete(_db.users).go();
 
     await _db
-        .into(_db.user)
+        .into(_db.users)
         .insertOnConflictUpdate(
-          UserCompanion.insert(
+          UsersCompanion.insert(
             id: user.id,
             username: user.username,
             phoneNumber: user.phoneNumber,
@@ -109,7 +109,7 @@ class AuthRepository {
 
   // Local Database မှ User ကို ပြန်ထုတ်ပြီး UserModel သို့ ပြောင်းခြင်း
   Future<UserModel> _fetchFromLocal() async {
-    final query = await _db.select(_db.user).get();
+    final query = await _db.select(_db.users).get();
     if (query.isEmpty) throw Exception("No local user data found");
 
     final local = query.first;
@@ -124,6 +124,8 @@ class AuthRepository {
       balance: local.balance,
       totalTwoDBetAmount: local.twoDWinRate,
       totalThreeDBetAmount: local.threeDWinRate,
+      totalTwoDRewardAmount: local.totalTwoDRewardAmount,
+      totalThreeDRewardAmount: local.totalThreeDRewardAmount,
       createdAt: local.createdAt,
       updatedAt: local.updatedAt,
       agentId: local.agentId,

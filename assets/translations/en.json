@@ -165,5 +165,6 @@
   "no_payment_accounts_desc": "No payment accounts found. Please link or create a payment account.",
   "transaction_success_pending_approval": "Transaction successful. Please wait for admin approval.",
   "no_transactions": "No Transactions",
-  "no_transactions_desc": "You have no transaction history at the moment."
+  "no_transactions_desc": "You have no transaction history at the moment.",
+  "mark_all_read": "Mark all as read"
 }

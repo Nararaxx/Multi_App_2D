@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -34,6 +35,16 @@ class NotificationsScreen extends StatelessWidget {
       appBar: MyAppbar(
         title: 'notis'.tr(),
         onBackPress: () => context.pop(),
+        actions: [
+          SizedBox(
+            height: 32,
+            child: AppButton(
+              text: "mark_all_read".tr(),
+              variant: AppButtonVariant.outlined,
+            ),
+          ),
+          SizedBox(width: 16),
+        ],
       ),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),

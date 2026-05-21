@@ -8,12 +8,14 @@ class UserModel {
   final String invitationCode;
   final double balance;
   final double totalTwoDBetAmount;
+  final double totalTwoDRewardAmount;
   final double totalThreeDBetAmount;
+  final double totalThreeDRewardAmount;
   final String createdAt;
   final String? updatedAt;
   final String? agentId;
   final UserAccountType? userAccountType;
-  
+
   UserModel({
     required this.id,
     required this.username,
@@ -25,10 +27,12 @@ class UserModel {
     required this.balance,
     required this.totalTwoDBetAmount,
     required this.totalThreeDBetAmount,
+    required this.totalTwoDRewardAmount,
+    required this.totalThreeDRewardAmount,
     required this.createdAt,
     this.agentId,
     this.userAccountType,
-    this.updatedAt
+    this.updatedAt,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -41,12 +45,18 @@ class UserModel {
       role: json['role'] ?? '',
       invitationCode: json['invitationCode'] ?? '',
       balance: (json['balance'] as num?)?.toDouble() ?? 0.0,
-      totalTwoDBetAmount: (json['totalTwoDBetAmount'] as num?)?.toDouble() ?? 0.0,
-      totalThreeDBetAmount: (json['totalThreeDBetAmount'] as num?)?.toDouble() ?? 0.0,
+      totalTwoDBetAmount:
+          (json['totalTwoDBetAmount'] as num?)?.toDouble() ?? 0.0,
+      totalThreeDBetAmount:
+          (json['totalThreeDBetAmount'] as num?)?.toDouble() ?? 0.0,
+      totalTwoDRewardAmount:
+          (json['totalTwoDRewardAmount'] as num?)?.toDouble() ?? 0.0,
+      totalThreeDRewardAmount:
+          (json['totalThreeDRewardAmount'] as num?)?.toDouble() ?? 0.0,
       createdAt: json['createdAt'] ?? '',
       agentId: json['agentId'],
-      userAccountType: json['userAccountType'] != null 
-          ? UserAccountType.fromJson(json['userAccountType']) 
+      userAccountType: json['userAccountType'] != null
+          ? UserAccountType.fromJson(json['userAccountType'])
           : null,
     );
   }
@@ -97,24 +107,37 @@ class UserAccountType {
 
   factory UserAccountType.fromJson(Map<String, dynamic> json) {
     // Double ပြောင်းလဲခြင်းကို လွယ်ကူစေရန် helper function
-    double? toDouble(dynamic value) => (value is num?) ? value?.toDouble() : null;
+    double? toDouble(dynamic value) =>
+        (value is num?) ? value?.toDouble() : null;
 
     return UserAccountType(
       id: json['id'] ?? '',
       twoDWinBetMultiplier: toDouble(json['twoDWinBetMultiplier']),
       nineThirtyWinBetMultiplier: toDouble(json['nineThirtyWinBetMultiplier']),
-      twelveZeroOneWinBetMultiplier: toDouble(json['twelveZeroOneWinBetMultiplier']),
+      twelveZeroOneWinBetMultiplier: toDouble(
+        json['twelveZeroOneWinBetMultiplier'],
+      ),
       twoWinBetMultiplier: toDouble(json['twoWinBetMultiplier']),
       fourThirtyWinBetMultiplier: toDouble(json['fourThirtyWinBetMultiplier']),
-      twelveZeroSixWinBetMultiplier: toDouble(json['twelveZeroSixWinBetMultiplier']),
+      twelveZeroSixWinBetMultiplier: toDouble(
+        json['twelveZeroSixWinBetMultiplier'],
+      ),
       threeDWinBetMultiplier: toDouble(json['threeDWinBetMultiplier']),
       twoDCommissionPercentage: toDouble(json['twoDCommissionPercentage']),
       threeDCommissionPercentage: toDouble(json['threeDCommissionPercentage']),
-      nineThirtyPermittedBetAmount: toDouble(json['nineThirtyPermittedBetAmount']),
-      twelveZeroOnePermittedBetAmount: toDouble(json['twelveZeroOnePermittedBetAmount']),
+      nineThirtyPermittedBetAmount: toDouble(
+        json['nineThirtyPermittedBetAmount'],
+      ),
+      twelveZeroOnePermittedBetAmount: toDouble(
+        json['twelveZeroOnePermittedBetAmount'],
+      ),
       twoPermittedBetAmount: toDouble(json['twoPermittedBetAmount']),
-      fourThirtyPermittedBetAmount: toDouble(json['fourThirtyPermittedBetAmount']),
-      twelveZeroSixPermittedBetAmount: toDouble(json['twelveZeroSixPermittedBetAmount']),
+      fourThirtyPermittedBetAmount: toDouble(
+        json['fourThirtyPermittedBetAmount'],
+      ),
+      twelveZeroSixPermittedBetAmount: toDouble(
+        json['twelveZeroSixPermittedBetAmount'],
+      ),
       threeDPermittedBetAmount: toDouble(json['threeDPermittedBetAmount']),
       status: json['status'] ?? '',
       referrals: json['referrals'] ?? [],

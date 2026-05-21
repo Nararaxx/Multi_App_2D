@@ -34,44 +34,46 @@ class _CalendarScreenState extends State<CalendarScreen> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: MyAppbar(title: "calendar".tr()),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
-              child: NoInternetBanner(),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: AppButton(
-                      text: "2D",
-                      variant: _selectedIndex == 0
-                          ? AppButtonVariant.filled
-                          : AppButtonVariant.outlined,
-                      onPressed: () => setState(() => _selectedIndex = 0),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: AppButton(
-                      text: "3D",
-                      variant: _selectedIndex == 1
-                          ? AppButtonVariant.filled
-                          : AppButtonVariant.outlined,
-                      onPressed: () => setState(() => _selectedIndex = 1),
-                    ),
-                  ),
-                ],
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
+                child: NoInternetBanner(),
               ),
-            ),
-            const SizedBox(height: 12),
-            Expanded(
-              child: _selectedIndex == 0 ? Calendar2DView() : Calendar3DView(),
-            ),
-            SizedBox(height: 32,)
-          ],
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: AppButton(
+                        text: "2D",
+                        variant: _selectedIndex == 0
+                            ? AppButtonVariant.filled
+                            : AppButtonVariant.outlined,
+                        onPressed: () => setState(() => _selectedIndex = 0),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: AppButton(
+                        text: "3D",
+                        variant: _selectedIndex == 1
+                            ? AppButtonVariant.filled
+                            : AppButtonVariant.outlined,
+                        onPressed: () => setState(() => _selectedIndex = 1),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              _selectedIndex == 0
+                  ? const Calendar2DView()
+                  : const Calendar3DView(),
+              const SizedBox(height: 32),
+            ],
+          ),
         ),
       ),
     );

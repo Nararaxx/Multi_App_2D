@@ -1,22 +1,33 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/models/twod_calendar_data_model.dart';
 import 'package:base_2d3d_kit/presentations/screens/calendar/widgets/result_popup.dart';
+import 'package:base_2d3d_kit/providers/twod/twod_calendar_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
-class Calendar2DView extends StatefulWidget {
+class Calendar2DView extends ConsumerStatefulWidget {
   const Calendar2DView({super.key});
 
   @override
-  State<Calendar2DView> createState() => _Calendar2DViewState();
+  ConsumerState<Calendar2DView> createState() => _Calendar2DViewState();
 }
 
-class _Calendar2DViewState extends State<Calendar2DView> {
+class _Calendar2DViewState extends ConsumerState<Calendar2DView> {
   DateTime _focusedDay = DateTime.now();
   final DateTime _today = DateTime.now();
 
-  // Common Text Style with Poppins
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fetchDataForFocusedMonth();
+    });
+  }
+
   TextStyle _getPoppinsStyle(
     TextStyle? baseStyle, {
     Color? color,
@@ -32,10 +43,27 @@ class _Calendar2DViewState extends State<Calendar2DView> {
     );
   }
 
+  String _formatMonthParam(DateTime date) {
+    final monthStr = date.month < 10 ? '0${date.month}' : '${date.month}';
+    return '${date.year}-$monthStr';
+  }
+
+  String _formatDateParam(DateTime date) {
+    final monthStr = date.month < 10 ? '0${date.month}' : '${date.month}';
+    final dayStr = date.day < 10 ? '0${date.day}' : '${date.day}';
+    return '${date.year}-$monthStr-$dayStr';
+  }
+
+  void _fetchDataForFocusedMonth() {
+    final monthStr = _formatMonthParam(_focusedDay);
+    ref.read(twodCalendarProvider.notifier).fetchCalendarByMonth(monthStr);
+  }
+
   void _changeMonth(int increment) {
     setState(() {
       _focusedDay = DateTime(_focusedDay.year, _focusedDay.month + increment);
     });
+    _fetchDataForFocusedMonth();
   }
 
   @override
@@ -67,20 +95,37 @@ class _Calendar2DViewState extends State<Calendar2DView> {
             child: Text(
               DateFormat('EEE, MMMM d').format(_today),
               style: _getPoppinsStyle(
-                textTheme.titleLarge,
-                fontWeight: FontWeight.w700,
+                textTheme.headlineMedium,
                 color: AppColors.primary,
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Divider(color: AppColors.primary.withValues(alpha: .1), thickness: 1),
           const SizedBox(height: 8),
           _buildCalendarHeader(context),
           const SizedBox(height: 16),
           _buildDaysOfWeek(context),
           const SizedBox(height: 8),
-          Expanded(child: _buildCalendarGrid()),
+
+          // Riverpod watch ကို သုံးပြီး state အလိုက်ခွဲပြထားပါတယ်
+          ref
+              .watch(twodCalendarProvider)
+              .when(
+                data: (calendarData) =>
+                    _buildCalendarGrid(calendarData, isLoading: false),
+                error: (err, stack) => SizedBox(
+                  height: 200,
+                  child: Center(child: Text("Error: $err")),
+                ),
+                loading: () => Skeletonizer(
+                  enabled: true,
+                  child: _buildCalendarGrid(
+                    _generateDummyData(),
+                    isLoading: true,
+                  ),
+                ),
+              ),
           const SizedBox(height: 12),
         ],
       ),
@@ -90,7 +135,7 @@ class _Calendar2DViewState extends State<Calendar2DView> {
   Widget _buildCalendarHeader(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -149,7 +194,10 @@ class _Calendar2DViewState extends State<Calendar2DView> {
     );
   }
 
-  Widget _buildCalendarGrid() {
+  Widget _buildCalendarGrid(
+    List<TwodCalendarDataModel> calendarData, {
+    required bool isLoading,
+  }) {
     final textTheme = Theme.of(context).textTheme;
     final daysInMonth = DateUtils.getDaysInMonth(
       _focusedDay.year,
@@ -160,6 +208,8 @@ class _Calendar2DViewState extends State<Calendar2DView> {
     final offset = firstDayOfMonth.weekday % 7;
 
     return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 7,
@@ -177,13 +227,38 @@ class _Calendar2DViewState extends State<Calendar2DView> {
           _focusedDay.month,
           day,
         );
-        bool isFuture = dateAtCell.isAfter(_today);
+
+        bool isFuture = isLoading ? false : dateAtCell.isAfter(_today);
+
+        final String formattedCellDate = _formatDateParam(dateAtCell);
+        final dayData = calendarData.firstWhere(
+          (element) => element.betDate == formattedCellDate,
+          orElse: () => TwodCalendarDataModel(
+            betDate: formattedCellDate,
+            lucyNumberList: [],
+          ),
+        );
+
+        final bool isActive = !isFuture && dayData.lucyNumberList.isNotEmpty;
+
+        final firstItem = dayData.lucyNumberList.isNotEmpty
+            ? dayData.lucyNumberList[0]
+            : null;
+
+        final secondItem = dayData.lucyNumberList.length > 1
+            ? dayData.lucyNumberList[1]
+            : null;
+
+        final firstNum = firstItem?.luckyNumber ?? "- -";
+        final secondNum = secondItem?.luckyNumber ?? "- -";
 
         return GestureDetector(
-          onTap: isFuture ? null : () => _showResultPopup(context, dateAtCell),
+          onTap: isActive && !isLoading
+              ? () => _showResultPopup(context, dateAtCell, dayData)
+              : null,
           child: Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: AppColors.primary.withValues(alpha: 0.2),
               ),
@@ -201,17 +276,21 @@ class _Calendar2DViewState extends State<Calendar2DView> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  isFuture ? "- -" : "45",
+                  isFuture ? "- -" : firstNum,
                   style: _getPoppinsStyle(
                     textTheme.labelSmall,
-                    color: isFuture ? Colors.black.withValues(alpha: .5) : AppColors.primary,
+                    color: isActive && firstNum != "- -"
+                        ? AppColors.primary
+                        : Colors.black.withValues(alpha: .3),
                   ),
                 ),
                 Text(
-                  isFuture ? "- -" : "76",
+                  isFuture ? "- -" : secondNum,
                   style: _getPoppinsStyle(
                     textTheme.labelSmall,
-                    color: isFuture ? Colors.black.withValues(alpha: .5) : AppColors.primary,
+                    color: isActive && secondNum != "- -"
+                        ? AppColors.primary
+                        : Colors.black.withValues(alpha: .3),
                   ),
                 ),
               ],
@@ -222,15 +301,38 @@ class _Calendar2DViewState extends State<Calendar2DView> {
     );
   }
 
-  void _showResultPopup(BuildContext context, DateTime date) {
+  List<TwodCalendarDataModel> _generateDummyData() {
+    return List.generate(31, (index) {
+      final dayStr = (index + 1) < 10 ? '0${index + 1}' : '${index + 1}';
+      return TwodCalendarDataModel(
+        betDate: '${_focusedDay.year}-${_focusedDay.month}-$dayStr',
+        lucyNumberList: [
+          TwodLuckyNumberModel(betTime: '12:01 PM', luckyNumber: '99'),
+          TwodLuckyNumberModel(betTime: '04:30 PM', luckyNumber: '00'),
+        ],
+      );
+    });
+  }
+
+  void _showResultPopup(
+    BuildContext context,
+    DateTime date,
+    TwodCalendarDataModel dayData,
+  ) {
+    final popupItems = dayData.lucyNumberList.map((item) {
+      return ResultItem(item.betTime, item.luckyNumber ?? "- -");
+    }).toList();
+
     showDialog(
       context: context,
       builder: (context) => ResultPopup(
         title: "${DateFormat('d MMM yyyy').format(date)} Result",
-        items: [
-          ResultItem("${"morning".tr()} (12:01 PM)", "45"),
-          ResultItem("${"evening".tr()} (4:30 PM)", "76"),
-        ],
+        items: popupItems.isEmpty
+            ? [
+                ResultItem("${"morning".tr()} (12:01 PM)", "- -"),
+                ResultItem("${"evening".tr()} (4:30 PM)", "- -"),
+              ]
+            : popupItems,
       ),
     );
   }
