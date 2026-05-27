@@ -171,5 +171,7 @@
   "no_notifications_desc": "You have no new notifications at the moment.",
   "load_more": "Load More",
   "noti_confirm_message": "Are you sure you want to change your notification settings?",
-  "invalid_acc_no": "Invalid account number."
+  "invalid_acc_no": "Invalid account number.",
+  "please_select_bank": "Please select bank.",
+  "please_select_amt": "Please select amount."
 }

@@ -53,7 +53,7 @@ class Calendar3DView extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12),
+      margin: const EdgeInsets.fromLTRB(12, 0, 12, 48),
       decoration: BoxDecoration(
         color: AppColors.cardBg,
         borderRadius: BorderRadius.circular(24),
@@ -126,7 +126,7 @@ class Calendar3DView extends ConsumerWidget {
               );
             },
           ),
-          const SizedBox(height: 20),
+          SizedBox(height: 24,)
         ],
       ),
     );

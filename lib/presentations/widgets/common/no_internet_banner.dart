@@ -7,7 +7,14 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class NoInternetBanner extends ConsumerWidget {
-  const NoInternetBanner({super.key});
+  final EdgeInsetsGeometry padding;
+  final EdgeInsetsGeometry margin;
+
+  const NoInternetBanner({
+    super.key,
+    this.padding = const EdgeInsets.all(12),
+    this.margin = const EdgeInsets.all(12),
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,6 +26,8 @@ class NoInternetBanner extends ConsumerWidget {
     final isOffline = displayStatus == InternetStatus.disconnected;
 
     return AnimatedContainer(
+      padding: padding,
+      margin: margin,
       duration: const Duration(milliseconds: 500),
       curve: Curves.fastOutSlowIn,
       decoration: BoxDecoration(
@@ -31,7 +40,6 @@ class NoInternetBanner extends ConsumerWidget {
             : AppColors.success.withValues(alpha: .1),
         borderRadius: BorderRadius.circular(10),
       ),
-      padding: const EdgeInsets.all(12),
       child: Row(
         children: [
           Icon(

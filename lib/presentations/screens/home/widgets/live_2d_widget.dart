@@ -1,3 +1,4 @@
+import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/providers/live_2d_stream_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,40 +29,36 @@ class Live2DWidget extends ConsumerWidget {
     dynamic data,
     required bool isLoading,
   }) {
+    final isTwelveZeroOne = data?.betTime == "TWELVE_ZERO_ONE";
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
           _buildInfoCard(
             "12:01 PM",
-            isLoading
-                ? "--"
-                : (data?.betTime == "TWELVE_ZERO_ONE" ? (data?.twod ?? "--") : "--"),
+            isLoading ? "--" : (isTwelveZeroOne ? (data?.twod ?? "--") : "--"),
             isLoading
                 ? "000.00"
-                : (data?.betTime == "TWELVE_ZERO_ONE" ? (data?.set ?? "000.00") : "--"),
+                : (isTwelveZeroOne ? (data?.set ?? "000.00") : "--"),
             isLoading
                 ? "00000"
-                : (data?.betTime == "TWELVE_ZERO_ONE" ? (data?.value ?? "00000") : "--"),
+                : (isTwelveZeroOne ? (data?.value ?? "00000") : "--"),
             context,
-            isActive: isLoading ? false : data?.betTime == "TWELVE_ZERO_ONE",
-            isMorning: true,
+            isActive: isLoading ? false : isTwelveZeroOne,
           ),
           const SizedBox(width: 10),
           _buildInfoCard(
             "04:30 PM",
-            isLoading
-                ? "--"
-                : (data?.betTime != "TWELVE_ZERO_ONE" ? (data?.twod ?? "--") : "--"),
+            isLoading ? "--" : (!isTwelveZeroOne ? (data?.twod ?? "--") : "--"),
             isLoading
                 ? "000.00"
-                : (data?.betTime != "TWELVE_ZERO_ONE" ? (data?.set ?? "000.00") : "--"),
+                : (!isTwelveZeroOne ? (data?.set ?? "000.00") : "--"),
             isLoading
                 ? "00000"
-                : (data?.betTime != "TWELVE_ZERO_ONE" ? (data?.value ?? "00000") : "--"),
+                : (!isTwelveZeroOne ? (data?.value ?? "00000") : "--"),
             context,
-            isActive: isLoading ? false : data?.betTime != "TWELVE_ZERO_ONE",
-            isMorning: false,
+            isActive: isLoading ? false : !isTwelveZeroOne,
           ),
         ],
       ),
@@ -75,79 +72,110 @@ class Live2DWidget extends ConsumerWidget {
     String value,
     BuildContext context, {
     required bool isActive,
-    required bool isMorning,
   }) {
     final appTextTheme = Theme.of(context).textTheme;
 
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: isMorning
-                ? [const Color(0xFF6A11CB), const Color(0xFF2575FC)]
-                : [
-                    const Color(0xFFFF5F6D),
-                    const Color.fromARGB(255, 234, 143, 16),
-                  ],
-          ),
+          color: AppColors.primary,
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              time,
-              style: appTextTheme.labelSmall?.copyWith(
-                color: Colors.white.withAlpha(200),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(child: _buildSmallData("SET", set, context)),
-                Container(
-                  height: 20,
-                  width: 1,
-                  color: Colors.white.withAlpha(75),
-                ),
-                Expanded(child: _buildSmallData("VALUE", value, context)),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              twod,
-              style: GoogleFonts.bebasNeue(
-                color: Colors.white,
-                fontSize: 56,
-                letterSpacing: 4,
-              ),
-            ),
-            const SizedBox(height: 12),
-            // "LIVE 2D" label badge
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.white.withAlpha(50),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (isActive) ...[_LiveDot(), const SizedBox(width: 6)],
-                  Text(
-                    "LIVE 2D",
-                    style: appTextTheme.labelSmall?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Stack(
+            children: [
+              Positioned(
+                right: -40,
+                top: -40,
+                child: Container(
+                  width: 120,
+                  height: 120,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withAlpha(20),
                   ),
-                ],
+                ),
               ),
-            ),
-          ],
+              Positioned(
+                right: -10,
+                top: 50,
+                child: Container(
+                  width: 60,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withAlpha(12),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      time,
+                      style: appTextTheme.labelSmall?.copyWith(
+                        color: Colors.white.withAlpha(200),
+                        fontSize: 10,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(child: _buildSmallData("SET", set, context)),
+                        Container(
+                          height: 20,
+                          width: 1,
+                          color: Colors.white.withAlpha(75),
+                        ),
+                        Expanded(
+                          child: _buildSmallData("VALUE", value, context),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      twod,
+                      style: GoogleFonts.bebasNeue(
+                        color: Colors.white,
+                        fontSize: 48,
+                        letterSpacing: 4,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withAlpha(50),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (isActive) ...[
+                            _LiveDot(),
+                            const SizedBox(width: 6),
+                          ],
+                          Text(
+                            "LIVE 2D",
+                            style: appTextTheme.labelSmall?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -162,8 +190,6 @@ Widget _buildSmallData(String label, String value, BuildContext context) {
         label,
         style: textTheme.labelSmall?.copyWith(
           color: Colors.white.withAlpha(180),
-          fontWeight: FontWeight.w600,
-          fontSize: 10,
         ),
       ),
       const SizedBox(height: 2),
@@ -210,8 +236,8 @@ class _LiveDotState extends State<_LiveDot>
     return FadeTransition(
       opacity: _controller,
       child: Container(
-        width: 8,
-        height: 8,
+        width: 6,
+        height: 6,
         decoration: const BoxDecoration(
           color: Color(0xFF00FF00),
           shape: BoxShape.circle,

@@ -37,9 +37,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
         body: SingleChildScrollView(
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
-                child: NoInternetBanner(),
+              NoInternetBanner(
+                margin: EdgeInsetsGeometry.fromLTRB(12, 0, 12, 12),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

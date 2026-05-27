@@ -39,6 +39,7 @@ class _AddAccountDialogState extends ConsumerState<AddAccountDialog> {
         method: selectedBankId!,
         name: nameController.text.trim(),
         number: numberController.text.trim(),
+        password: passwordController.text.trim(),
       );
 
       widget.onSave(newAccount);
@@ -119,6 +120,16 @@ class _AddAccountDialogState extends ConsumerState<AddAccountDialog> {
                               "image": method.imgUrl,
                             };
                           }).toList();
+
+                          if (selectedBankId == null &&
+                              formattedMethods.isNotEmpty) {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              setState(() {
+                                selectedBankId = formattedMethods.first['id']
+                                    .toString();
+                              });
+                            });
+                          }
 
                           return PaymentMethodSelector(
                             methods: formattedMethods,

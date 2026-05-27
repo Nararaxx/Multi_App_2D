@@ -116,9 +116,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 4, right: 4, bottom: 12),
-                  child: NoInternetBanner(),
+                NoInternetBanner(
+                  margin: EdgeInsetsGeometry.fromLTRB(0, 0, 0, 12),
                 ),
                 Card(
                   shape: RoundedRectangleBorder(

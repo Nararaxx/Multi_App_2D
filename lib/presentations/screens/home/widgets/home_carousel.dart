@@ -78,7 +78,7 @@ class _HomeCarouselState extends State<HomeCarousel> {
       child: Column(
         children: [
           SizedBox(
-            height: 170,
+            height: 150,
             child: PageView.builder(
               physics: canScroll
                   ? const BouncingScrollPhysics()

@@ -23,11 +23,13 @@ class ThreedBetNotifier extends Notifier<List<BetItemModel>> {
     final currentList = [...state];
 
     for (var num in numbersToAdd) {
-      bool isExists = currentList.any((item) => item.betNumber == num);
+      currentList.add(BetItemModel(betNumber: num, betAmount: amount));
 
-      if (!isExists) {
-        currentList.add(BetItemModel(betNumber: num, betAmount: amount));
-      }
+      // bool isExists = currentList.any((item) => item.betNumber == num);
+
+      // if (!isExists) {
+      //   currentList.add(BetItemModel(betNumber: num, betAmount: amount));
+      // }
     }
 
     state = currentList;
@@ -55,11 +57,13 @@ class ThreedBetNotifier extends Notifier<List<BetItemModel>> {
 
     // 3. လက်ရှိ list ထဲမှာ ရှိပြီးသားလား စစ်ပြီး မရှိတာတွေကိုပဲ ထည့်မယ်
     for (var num in uniqueNumbersToAdd) {
-      bool isExists = currentList.any((item) => item.betNumber == num);
+      currentList.add(BetItemModel(betNumber: num, betAmount: amount));
 
-      if (!isExists) {
-        currentList.add(BetItemModel(betNumber: num, betAmount: amount));
-      }
+      // bool isExists = currentList.any((item) => item.betNumber == num);
+
+      // if (!isExists) {
+      //   currentList.add(BetItemModel(betNumber: num, betAmount: amount));
+      // }
     }
 
     state = currentList;

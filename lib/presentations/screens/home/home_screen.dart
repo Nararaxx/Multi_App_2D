@@ -34,21 +34,19 @@ class HomeScreen extends ConsumerWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-            Padding(
-              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12, top: 12),
-              child: NoInternetBanner(),
-            ),
-            const Live2DWidget(),
-            const SizedBox(height: 16),
+            NoInternetBanner(margin: EdgeInsetsGeometry.only(top: 12, bottom: 0, left: 12, right: 12),),
+            const SizedBox(height: 12),
+
             if(bannerData?.banners.isNotEmpty ?? false)
             HomeCarousel(
               banners: bannerData?.banners ?? [],
               isLoading: isLoading,
             ),
             const SizedBox(height: 12),
-
+            const Live2DWidget(),
             const HomeSessionsList(),
             RecommendedGamesList(),
+            const SizedBox(height: 48),
           ],
         ),
       ),

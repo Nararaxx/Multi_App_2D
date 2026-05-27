@@ -49,10 +49,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         appBar: MyAppbar(title: "place_bet_history".tr()),
         body: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
-              child: NoInternetBanner(),
-            ),
+            NoInternetBanner(),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(

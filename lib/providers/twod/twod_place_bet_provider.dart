@@ -39,9 +39,26 @@ class TwodPlaceBetNotifier extends AsyncNotifier<TwodPlaceBetState> {
     state = const AsyncLoading();
 
     try {
+      final Map<String, int> combinedNumbers = {};
+
+      for (var item in numberRequests) {
+        if (combinedNumbers.containsKey(item.betNumber)) {
+          combinedNumbers[item.betNumber] = combinedNumbers[item.betNumber]! + item.betAmount;
+        } else {
+          combinedNumbers[item.betNumber] = item.betAmount;
+        }
+      }
+
+      final List<BetItemModel> finalizedRequests = combinedNumbers.entries.map((entry) {
+        return BetItemModel(
+          betNumber: entry.key,
+          betAmount: entry.value,
+        );
+      }).toList();
+
       final result = await ref
           .read(twodNumberRepositoryProvider)
-          .placeBet(betDate, betTime, numberRequests);
+          .placeBet(betDate, betTime, finalizedRequests);
 
       state = AsyncData(
         TwodPlaceBetState(status: TwodPlaceBetStatus.success, responseData: result),

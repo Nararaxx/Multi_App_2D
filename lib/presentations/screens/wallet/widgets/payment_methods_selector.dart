@@ -20,6 +20,9 @@ class PaymentMethodSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final currentSelectedId =
+        selectedMethodId ??
+        (methods.isNotEmpty ? methods.first['id'].toString() : null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -38,7 +41,7 @@ class PaymentMethodSelector extends StatelessWidget {
           runSpacing: 12,
           children: methods.map((bank) {
             final String id = bank['id'].toString();
-            final bool isSelected = selectedMethodId == id;
+            final bool isSelected = currentSelectedId == id;
 
             return GestureDetector(
               onTap: () => onSelect(id),

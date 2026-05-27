@@ -9,11 +9,7 @@ class PlaceBetState {
   final Map<String, dynamic>? responseData;
   final String? errorMessage;
 
-  PlaceBetState({
-    required this.status,
-    this.responseData,
-    this.errorMessage,
-  });
+  PlaceBetState({required this.status, this.responseData, this.errorMessage});
 
   PlaceBetState copyWith({
     PlaceBetStatus? status,
@@ -41,15 +37,28 @@ class PlaceBetNotifier extends AsyncNotifier<PlaceBetState> {
     state = const AsyncLoading();
 
     try {
+      final Map<String, int> combinedNumbers = {};
+
+      for (var item in numberRequests) {
+        if (combinedNumbers.containsKey(item.betNumber)) {
+          combinedNumbers[item.betNumber] =
+              combinedNumbers[item.betNumber]! + item.betAmount;
+        } else {
+          combinedNumbers[item.betNumber] = item.betAmount;
+        }
+      }
+
+      final List<BetItemModel> finalizedRequests = combinedNumbers.entries.map((
+        entry,
+      ) {
+        return BetItemModel(betNumber: entry.key, betAmount: entry.value);
+      }).toList();
       final result = await ref
           .read(threedNumberRepositoryProvider)
-          .placeBet(betDate, numberRequests);
+          .placeBet(betDate, finalizedRequests);
 
       state = AsyncData(
-        PlaceBetState(
-          status: PlaceBetStatus.success,
-          responseData: result,
-        ),
+        PlaceBetState(status: PlaceBetStatus.success, responseData: result),
       );
     } catch (e, stack) {
       state = AsyncError(e, stack);

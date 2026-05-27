@@ -41,7 +41,8 @@ class _CashInScreenState extends ConsumerState<CashInScreen> {
   }
 
   void _onAmountChanged() {
-    if (amountController.text.isNotEmpty && selectedAmount != null) {
+    if (amountController.text.isNotEmpty && 
+      amountController.text != selectedAmount?.toString()) {
       setState(() {
         selectedAmount = null;
       });
@@ -124,6 +125,15 @@ class _CashInScreenState extends ConsumerState<CashInScreen> {
                             "image": method.imgUrl,
                           };
                         }).toList();
+
+
+                        if (selectedBankId == null && formattedMethods.isNotEmpty) {
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            setState(() {
+                              selectedBankId = formattedMethods.first['id'].toString();
+                            });
+                          });
+                        }
         
                         return PaymentMethodSelector(
                           methods: formattedMethods,
@@ -186,8 +196,8 @@ class _CashInScreenState extends ConsumerState<CashInScreen> {
                                     backgroundColor: AppColors.error,
                                     content: Text(
                                       selectedBankId == null 
-                                          ? "Please select bank" 
-                                          : "Please select amount",
+                                          ? "please_select_bank".tr() 
+                                          : "please_select_amt".tr(),
                                       style: textTheme.bodySmall?.copyWith(
                                         color: Colors.white,
                                       ),

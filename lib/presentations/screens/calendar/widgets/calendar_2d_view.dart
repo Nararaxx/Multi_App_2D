@@ -3,6 +3,7 @@ import 'package:base_2d3d_kit/models/twod_calendar_data_model.dart';
 import 'package:base_2d3d_kit/presentations/screens/calendar/widgets/result_popup.dart';
 import 'package:base_2d3d_kit/providers/twod/twod_calendar_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -66,6 +67,77 @@ class _Calendar2DViewState extends ConsumerState<Calendar2DView> {
     _fetchDataForFocusedMonth();
   }
 
+  // Cupertino Month/Year Picker Popup ကို ပြသမည့် Function
+  void _showMonthYearPicker(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    DateTime tempSelectedDate = _focusedDay;
+
+    showCupertinoModalPopup(
+      context: context,
+      builder: (BuildContext context) => Container(
+        height: 320,
+        color: Colors.white,
+        child: Column(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: .05),
+                border: Border(
+                  bottom: BorderSide(
+                    color: AppColors.primary.withValues(alpha: .2),
+                    width: 0.5,
+                  ),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CupertinoButton(
+                    child: Text(
+                      'can_btn'.tr(),
+                      style: textTheme.bodySmall?.copyWith(
+                        color: Colors.black.withValues(alpha: .5),
+                      ),
+                    ),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                  CupertinoButton(
+                    child: Text('done'.tr(), style: textTheme.bodySmall),
+                    onPressed: () {
+                      setState(() {
+                        _focusedDay = tempSelectedDate;
+                      });
+                      _fetchDataForFocusedMonth();
+                      Navigator.pop(context);
+                    },
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: CupertinoTheme(
+                data: CupertinoThemeData(
+                  textTheme: CupertinoTextThemeData(
+                    dateTimePickerTextStyle: textTheme.bodyLarge,
+                  ),
+                ),
+                child: CupertinoDatePicker(
+                  mode: CupertinoDatePickerMode.monthYear,
+                  initialDateTime: _focusedDay,
+                  maximumDate: DateTime(_today.year + 5, 12),
+                  minimumDate: DateTime(_today.year - 5, 1),
+                  onDateTimeChanged: (DateTime newDate) {
+                    tempSelectedDate = newDate;
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -81,26 +153,27 @@ class _Calendar2DViewState extends ConsumerState<Calendar2DView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 20.0, top: 20, bottom: 4),
+            padding: const EdgeInsets.only(left: 14.0, top: 12),
             child: Text(
               "today".tr(),
               style: _getPoppinsStyle(
-                textTheme.bodyMedium,
+                textTheme.bodySmall,
                 color: Colors.black54,
               ),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            padding: const EdgeInsets.symmetric(horizontal: 14.0),
             child: Text(
               DateFormat('EEE, MMMM d').format(_today),
               style: _getPoppinsStyle(
-                textTheme.headlineMedium,
+                textTheme.bodyMedium,
                 color: AppColors.primary,
+                fontWeight: FontWeight.bold
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           Divider(color: AppColors.primary.withValues(alpha: .1), thickness: 1),
           const SizedBox(height: 8),
           _buildCalendarHeader(context),
@@ -108,7 +181,6 @@ class _Calendar2DViewState extends ConsumerState<Calendar2DView> {
           _buildDaysOfWeek(context),
           const SizedBox(height: 8),
 
-          // Riverpod watch ကို သုံးပြီး state အလိုက်ခွဲပြထားပါတယ်
           ref
               .watch(twodCalendarProvider)
               .when(
@@ -139,9 +211,27 @@ class _Calendar2DViewState extends ConsumerState<Calendar2DView> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            DateFormat('MMMM yyyy').format(_focusedDay),
-            style: _getPoppinsStyle(textTheme.bodyLarge, color: Colors.black87),
+          GestureDetector(
+            onTap: () => _showMonthYearPicker(context),
+            behavior: HitTestBehavior.opaque,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  DateFormat('MMMM yyyy').format(_focusedDay),
+                  style: _getPoppinsStyle(
+                    textTheme.bodySmall,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Icon(
+                  PhosphorIcons.caretDown(PhosphorIconsStyle.fill),
+                  color: AppColors.primary,
+                  size: 18,
+                ),
+              ],
+            ),
           ),
           Row(
             children: [
@@ -150,7 +240,7 @@ class _Calendar2DViewState extends ConsumerState<Calendar2DView> {
                 child: Icon(
                   PhosphorIcons.caretDown(PhosphorIconsStyle.fill),
                   color: AppColors.primary,
-                  size: 20,
+                  size: 18,
                 ),
               ),
               const SizedBox(width: 16),
@@ -159,7 +249,7 @@ class _Calendar2DViewState extends ConsumerState<Calendar2DView> {
                 child: Icon(
                   PhosphorIcons.caretUp(PhosphorIconsStyle.fill),
                   color: AppColors.primary,
-                  size: 20,
+                  size: 18,
                 ),
               ),
             ],

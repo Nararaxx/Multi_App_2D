@@ -34,10 +34,7 @@ class AmountSelector extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(left: 8.0),
-          child: Text(
-            "choose_amount".tr(),
-            style: textTheme.bodyMedium,
-          ),
+          child: Text("choose_amount".tr(), style: textTheme.bodyMedium),
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -52,6 +49,7 @@ class AmountSelector extends StatelessWidget {
               onPressed: () {
                 amountController.clear();
                 onAmountSelected(amt);
+                amountController.text = amt.toString();
               },
               width: 95,
               borderRadius: 8,

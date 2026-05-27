@@ -87,10 +87,8 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: NoInternetBanner(),
-                ),
+                NoInternetBanner(margin: EdgeInsetsGeometry.only(bottom: 12),),
+
                 BalanceCard(
                   balance: authState.value?.user?.balance.toString() ?? "0",
                 ),

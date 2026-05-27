@@ -43,8 +43,13 @@ class SavedAccountsList extends ConsumerWidget {
         itemBuilder: (context, index) {
           if (index == accounts.length) {
             return AppIconButton(
+              size: 25,
               onTap: onAddAccount,
-              child: Icon(PhosphorIcons.plus(), color: AppColors.primary),
+              child: Icon(
+                PhosphorIcons.plus(PhosphorIconsStyle.bold),
+                color: AppColors.primary,
+                size: 16,
+              ),
             );
           }
           final account = accounts[index];
@@ -102,7 +107,7 @@ class SavedAccountsList extends ConsumerWidget {
           ),
           child: Column(
             children: [
-              Icon(PhosphorIcons.upload(), size: 30, color: Colors.grey),
+              Icon(PhosphorIcons.upload(), size: 24, color: Colors.grey),
               const SizedBox(height: 8),
               Text(
                 "empty_acc".tr(),

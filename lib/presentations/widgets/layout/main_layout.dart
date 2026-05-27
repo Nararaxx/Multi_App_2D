@@ -135,8 +135,8 @@ class _MainLayoutState extends State<MainLayout>
             context,
             4,
             widget.navigationShell.currentIndex == 4
-                ? PhosphorIcons.user(PhosphorIconsStyle.fill)
-                : PhosphorIcons.user(),
+                ? Icons.person
+                : Icons.person_outlined,
             'profile'.tr(),
           ),
         ],

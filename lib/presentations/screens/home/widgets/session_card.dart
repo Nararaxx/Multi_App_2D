@@ -19,7 +19,6 @@ class SessionCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final locale = context.locale;
     final textTheme = Theme.of(context).textTheme;
     final bool isOpen = data.status == SessionStatus.open;
     final poppins = GoogleFonts.poppins().fontFamily;
@@ -34,7 +33,7 @@ class SessionCard extends ConsumerWidget {
             betTime: data.betTime,
             nextSessionDate: data.nextSessionDate,
             status: data.status,
-            closTime: data.closTime
+            closTime: data.closTime,
           );
       final String route = (data.betTime != "THREE_D")
           ? '/play-2d'
@@ -87,7 +86,7 @@ class SessionCard extends ConsumerWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(12),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -104,12 +103,15 @@ class SessionCard extends ConsumerWidget {
                 ),
                 const Spacer(),
                 if (!isOpen && !isSkeleton)
-                  Text(
-                    "CLOSED",
-                    style: textTheme.bodySmall?.copyWith(
-                      fontFamily: poppins,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.error,
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: Text(
+                      "CLOSED",
+                      style: textTheme.labelSmall?.copyWith(
+                        fontFamily: poppins,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.error,
+                      ),
                     ),
                   ),
               ],
@@ -162,8 +164,8 @@ class SessionCard extends ConsumerWidget {
                   ],
                 ),
                 SizedBox(
-                  height: 32,
-                  width: locale.languageCode == "en" ? 110 : 95,
+                  height: 28,
+                  width: 85,
                   child: AppButton(
                     text: "place_bet".tr(),
                     onPressed: () => handleTap(context, ref, isOpen),
@@ -188,9 +190,14 @@ class SessionCard extends ConsumerWidget {
 
     return Row(
       children: [
-        Text(label, style: style, maxLines: 1, overflow: TextOverflow.ellipsis,),
-        SizedBox(width: 12,),
-        Text(value, style: style?.copyWith(fontWeight: FontWeight.w500), maxLines: 1, overflow: TextOverflow.ellipsis,),
+        Text(label, style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
+        SizedBox(width: 12),
+        Text(
+          value,
+          style: style?.copyWith(fontWeight: FontWeight.w500),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ],
     );
   }

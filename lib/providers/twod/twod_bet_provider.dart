@@ -22,11 +22,12 @@ class TwodBetNotifier extends Notifier<List<BetItemModel>> {
     final currentList = [...state];
 
     for (var num in numbersToAdd) {
-      bool isExists = currentList.any((item) => item.betNumber == num);
+      currentList.add(BetItemModel(betNumber: num, betAmount: amount));
+      // bool isExists = currentList.any((item) => item.betNumber == num);
 
-      if (!isExists) {
-        currentList.add(BetItemModel(betNumber: num, betAmount: amount));
-      }
+      // if (!isExists) {
+      //   currentList.add(BetItemModel(betNumber: num, betAmount: amount));
+      // }
     }
 
     state = currentList;
@@ -51,11 +52,12 @@ class TwodBetNotifier extends Notifier<List<BetItemModel>> {
     final uniqueNumbersToAdd = allNumbersToAdd.toSet().toList();
 
     for (var num in uniqueNumbersToAdd) {
-      bool isExists = currentList.any((item) => item.betNumber == num);
+      currentList.add(BetItemModel(betNumber: num, betAmount: amount));
+      // bool isExists = currentList.any((item) => item.betNumber == num);
 
-      if (!isExists) {
-        currentList.add(BetItemModel(betNumber: num, betAmount: amount));
-      }
+      // if (!isExists) {
+      //   currentList.add(BetItemModel(betNumber: num, betAmount: amount));
+      // }
     }
 
     state = currentList;

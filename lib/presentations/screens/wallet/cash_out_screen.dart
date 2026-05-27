@@ -73,6 +73,7 @@ class _CashOutScreenState extends ConsumerState<CashOutScreen> {
       selectedBankId = account.method;
       nameController.text = account.name;
       numberController.text = account.number;
+      passwordController.text = account.password;
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -134,11 +135,13 @@ class _CashOutScreenState extends ConsumerState<CashOutScreen> {
       if (selectedBankId == null || finalAmount == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
+            backgroundColor: AppColors.error,
             content: Text(
-              "please_select_payment_method".tr(),
+              selectedBankId == null
+                  ? "please_select_bank".tr()
+                  : "please_select_amt".tr(),
               style: textTheme.bodySmall?.copyWith(color: Colors.white),
             ),
-            backgroundColor: AppColors.error,
           ),
         );
         return;
@@ -234,6 +237,16 @@ class _CashOutScreenState extends ConsumerState<CashOutScreen> {
                           };
                         }).toList();
 
+                        if (selectedBankId == null &&
+                            formattedMethods.isNotEmpty) {
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            setState(() {
+                              selectedBankId = formattedMethods.first['id']
+                                  .toString();
+                            });
+                          });
+                        }
+
                         return PaymentMethodSelector(
                           methods: formattedMethods,
                           selectedMethodId: selectedBankId,
@@ -264,6 +277,7 @@ class _CashOutScreenState extends ConsumerState<CashOutScreen> {
                               if (numberController.text == account.number) {
                                 nameController.clear();
                                 numberController.clear();
+                                passwordController.clear();
                                 selectedBankId = null;
                               }
                               setState(() {});

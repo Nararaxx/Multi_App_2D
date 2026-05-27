@@ -13,7 +13,6 @@ class AppDateTimePicker {
   }) {
     final textTheme = Theme.of(context).textTheme;
     
-    // Temporary variable to hold selection until "Done" is pressed
     DateTime selectedDateTime = initialDateTime;
 
     showCupertinoModalPopup(
@@ -23,7 +22,6 @@ class AppDateTimePicker {
         color: Colors.white,
         child: Column(
           children: [
-            // Header Bar
             Container(
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: .05),
@@ -56,7 +54,6 @@ class AppDateTimePicker {
                 ],
               ),
             ),
-            // Picker
             Expanded(
               child: CupertinoTheme(
                 data: CupertinoThemeData(

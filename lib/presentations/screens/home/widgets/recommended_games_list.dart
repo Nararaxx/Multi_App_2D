@@ -51,7 +51,7 @@ class RecommendedGamesList extends StatelessWidget {
                 padding: const EdgeInsets.only(right: 16),
                 child: Column(
                   children: [
-                    RenderImage(imageUrl: game.imageUrl ?? "", height: 50, width: 50, borderRadius: 25,),
+                    RenderImage(imageUrl: game.imageUrl ?? "", height: 80, width: 80, borderRadius: 10,),
                     const SizedBox(height: 8),
                     Text(game.name, style: GoogleFonts.poppins(fontSize: 12)),
                   ],

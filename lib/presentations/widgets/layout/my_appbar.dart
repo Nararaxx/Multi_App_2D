@@ -38,18 +38,24 @@ class MyAppbar extends ConsumerWidget implements PreferredSizeWidget {
       titleSpacing: 16,
       title: hasTitle
           ? _buildTitleView(context, canPop, theme)
-          : _buildDynamicLeading(authState, theme),
-      actions: actions ?? _buildDefaultActions(context, authState.value?.user != null)
+          : _buildDynamicLeading(authState, theme, context),
+      actions:
+          actions ??
+          _buildDefaultActions(context, authState.value?.user != null),
     );
   }
 
-  // Title မရှိတဲ့အချိန်မှာ Auth အခြေအနေအရ ပြမယ့် view
-  Widget _buildDynamicLeading(AsyncValue authState, ThemeData theme) {
+  Widget _buildDynamicLeading(
+    AsyncValue authState,
+    ThemeData theme,
+    BuildContext context,
+  ) {
     return authState.maybeWhen(
       data: (state) {
         final user = state.user;
         if (user != null) {
           return _buildUserInfo(
+            context,
             theme,
             user.username ?? "",
             user.phoneNumber ?? "",
@@ -63,6 +69,7 @@ class MyAppbar extends ConsumerWidget implements PreferredSizeWidget {
   }
 
   Widget _buildUserInfo(
+    BuildContext context,
     ThemeData theme,
     String name,
     String phone,
@@ -72,44 +79,47 @@ class MyAppbar extends ConsumerWidget implements PreferredSizeWidget {
         ? "********${phone.substring(phone.length - 3)}"
         : "**********";
 
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(.5),
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: .1),
-            shape: BoxShape.circle,
-          ),
-          child: RenderImage(
-            imageUrl: imageUrl,
-            width: 45, // Size ကို နည်းနည်းထိန်းလိုက်ပါတယ်
-            height: 45,
-            borderRadius: 22.5,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              name,
-              style: theme.textTheme.labelLarge?.copyWith(
-                fontFamily: GoogleFonts.poppins().fontFamily,
-                fontWeight: FontWeight.bold,
-              ),
+    return GestureDetector(
+      onTap: () => context.push("/profile-update"),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(.5),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: .1),
+              shape: BoxShape.circle,
             ),
-            const SizedBox(height: 2),
-            Text(
-              maskedPhone,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: Colors.black.withValues(alpha: .5),
-                fontFamily: GoogleFonts.poppins().fontFamily,
-              ),
+            child: RenderImage(
+              imageUrl: imageUrl,
+              width: 45,
+              height: 45,
+              borderRadius: 22.5,
             ),
-          ],
-        ),
-      ],
+          ),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                name,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontFamily: GoogleFonts.poppins().fontFamily,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                maskedPhone,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: Colors.black.withValues(alpha: .5),
+                  fontFamily: GoogleFonts.poppins().fontFamily,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
