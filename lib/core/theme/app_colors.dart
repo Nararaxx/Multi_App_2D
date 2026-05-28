@@ -17,7 +17,7 @@ class AppColors {
   static const Color textPrimary = Color(0xFF0425B8);
   static const Color textSecondary = Color(0xFF005DFF);
 
-  static const Color accent = Color(0xFFFFB039);
+  static const Color accent = Color(0xFFD4CD0E);
   static const Color error = Color(0xffE70004);
   static const Color success = Color.fromARGB(255, 13, 163, 20);
 }

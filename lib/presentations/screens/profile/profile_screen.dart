@@ -68,7 +68,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget build(BuildContext context) {
     final authState = ref.watch(authProvider);
     final user = authState.value?.user;
-    final locale = context.locale;
+    // final locale = context.locale;
     final textTheme = Theme.of(context).textTheme;
 
     if (authState.value?.status != AuthStatus.authenticated) {
@@ -96,19 +96,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: MyAppbar(
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: SizedBox(
-                height: 35,
-                width: locale.languageCode == "en" ? 100 : 140,
-                child: AppButton(
-                  text: "update".tr(),
-                  onPressed: () => context.push("/profile-update"),
-                ),
-              ),
-            ),
-          ],
+          // actions: [
+          //   Padding(
+          //     padding: const EdgeInsets.only(right: 12),
+          //     child: SizedBox(
+          //       height: 35,
+          //       width: locale.languageCode == "en" ? 100 : 140,
+          //       child: AppButton(
+          //         text: "update".tr(),
+          //         onPressed: () => context.push("/profile-update"),
+          //       ),
+          //     ),
+          //   ),
+          // ],
         ),
         body: SafeArea(
           child: SingleChildScrollView(
@@ -119,6 +119,37 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 NoInternetBanner(
                   margin: EdgeInsetsGeometry.fromLTRB(0, 0, 0, 12),
                 ),
+                Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: BorderSide(
+                      color: AppColors.primary.withValues(alpha: 0.2),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Invite Code
+                        Text(
+                          "invitation_code".tr(),
+                          style: textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+
+                        CopyableContainer(
+                          textToCopy: user?.invitationCode ?? "",
+                          icon: Icon(PhosphorIcons.copy(), size: 20),
+                          onCopied: () {},
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: 4),
                 Card(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -138,7 +169,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             bottom: 3,
                           ),
                           child: Text(
-                            "Statistics",
+                            "statistics".tr(),
                             style: textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -153,40 +184,46 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           mainAxisSpacing: 6,
                           children: [
                             _buildStatCard(
-                              "Balance",
+                              "balance".tr(),
                               "${user?.balance ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.wallet(),
                               textTheme,
+                              AppColors.accent
                             ),
                             _buildStatCard(
-                              "User ID",
-                              user?.id ?? "",
-                              PhosphorIcons.at(),
+                              "2d_win_rate".tr(),
+                              "${user?.twoDWinRate.toString() ?? "0.0"} %",
+                              PhosphorIcons.sealPercent(),
                               textTheme,
+                              AppColors.hightlight
                             ),
                             _buildStatCard(
-                              "2D Total Bet",
+                              "2d_total_bet".tr(),
                               "${user?.totalTwoDBetAmount ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.gridNine(),
                               textTheme,
+                              AppColors.error
                             ),
                             _buildStatCard(
-                              "2D Total Win",
+                              "2d_total_win".tr(),
                               "${user?.totalTwoDRewardAmount ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.trophy(),
                               textTheme,
+                              AppColors.success
                             ),
                             _buildStatCard(
-                              "3D Total Bet",
+                              "3d_total_bet".tr(),
                               "${user?.totalThreeDBetAmount ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.cube(),
                               textTheme,
+                              AppColors.error
                             ),
                             _buildStatCard(
-                              "3D Total Win",
+                              "3d_total_win".tr(),
                               "${user?.totalThreeDRewardAmount ?? "0"} ${"kyat".tr()}",
                               PhosphorIcons.trophy(),
                               textTheme,
+                              AppColors.success
                             ),
                           ],
                         ),
@@ -196,49 +233,44 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // Invite Code
-                Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
-                  child: Text(
-                    "invitation_code".tr(),
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-
-                CopyableContainer(
-                  textToCopy: user?.invitationCode ?? "",
-                  icon: Icon(PhosphorIcons.copy(), size: 20),
-                  onCopied: () {},
-                ),
-                const SizedBox(height: 20),
-
                 // Settings
-                Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
-                  child: Text(
-                    "settings".tr(),
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+                Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    side: BorderSide(
+                      color: AppColors.primary.withValues(alpha: 0.2),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "settings".tr(),
+                          style: textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        _buildSettingsList(context, textTheme),
+                      ],
                     ),
                   ),
                 ),
-                const SizedBox(height: 10),
-                _buildSettingsList(context, textTheme),
 
-                const SizedBox(height: 32),
+                const SizedBox(height: 12),
 
-                AppButton(
-                  variant: AppButtonVariant.outlined,
-                  width: double.infinity,
-                  text: "logout".tr(),
-                  startIcon: PhosphorIcons.signOut(),
-                  onPressed: handleLogout,
-                  borderColor: AppColors.primary.withValues(alpha: 0.2),
-                  foregroundColor: AppColors.error,
-                  borderRadius: 8,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                  child: AppButton(
+                    width: double.infinity,
+                    text: "logout".tr(),
+                    startIcon: PhosphorIcons.signOut(),
+                    onPressed: handleLogout,
+                    backgroundColor: AppColors.error,
+                    borderRadius: 8,
+                  ),
                 ),
                 const SizedBox(height: 24),
               ],
@@ -254,6 +286,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     String value,
     PhosphorIconData icon,
     TextTheme textTheme,
+    Color iconColor,
   ) {
     return Card(
       shape: RoundedRectangleBorder(
@@ -262,14 +295,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ),
       child: ListTile(
         title: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, size: 18, color: Colors.black.withValues(alpha: .5)),
-            const SizedBox(width: 4),
-            Text(
-              title,
-              style: textTheme.labelSmall?.copyWith(
-                fontFamily: GoogleFonts.poppins().fontFamily,
-                color: Colors.black.withValues(alpha: .5),
+            Icon(icon, size: 18, color: iconColor),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                title,
+                style: textTheme.labelSmall?.copyWith(
+                  fontFamily: GoogleFonts.poppins().fontFamily,
+                  color: Colors.black.withValues(alpha: .5),
+                ),
               ),
             ),
           ],

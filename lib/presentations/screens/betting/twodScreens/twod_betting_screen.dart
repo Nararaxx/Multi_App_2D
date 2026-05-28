@@ -148,86 +148,99 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
               ),
             ),
             padding: const EdgeInsets.all(12),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "${"date".tr()} : ${status == SessionStatus.open ? activeSession.betDate : activeSession.nextSessionDate}",
-                        style: textTheme.bodySmall,
-                      ),
-                      Text(
-                        "${"close_time".tr()} : ${DateTimeUtils.formatTo12Hour(activeSession.closTime ?? "")}",
-                        style: textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-
-                  AnnouncementBar(
-                    message: "total_amount".tr(),
-                    trailingText: "$totalAmount ${"kyat".tr()}",
-                  ),
-                  const SizedBox(height: 12),
-                  betList.isEmpty
-                      ? EmptyStateWidget(
-                          icon: PhosphorIcons.warning(),
-                          title: "no_bet_number_title".tr(),
-                          description: "no_bet_number_des".tr(),
-                        )
-                      : AppTable(
-                          headers: const [
-                            "number",
-                            "multiplier",
-                            "bet_amount",
-                            "",
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "${"date".tr()} : ${status == SessionStatus.open ? activeSession.betDate : activeSession.nextSessionDate}",
+                              style: textTheme.bodySmall,
+                            ),
+                            Text(
+                              "${"close_time".tr()} : ${DateTimeUtils.formatTo12Hour(activeSession.closTime ?? "")}",
+                              style: textTheme.bodySmall,
+                            ),
                           ],
-                          columnFlex: const [2, 2, 2, 2],
-                          rows: betList.map((item) {
-                            return [
-                              item.betNumber,
-                              "85",
-                              item.betAmount.toString(),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  InkWell(
-                                    onTap: () =>
-                                        context.push("/2d-bet-list-edit"),
-                                    child: Icon(
-                                      PhosphorIcons.pen(),
-                                      size: 18,
-                                      color: Colors.black.withValues(alpha: .5),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  InkWell(
-                                    onTap: () {
-                                      ref
-                                          .read(twodBetProvider.notifier)
-                                          .removeBet(item.betNumber);
-                                    },
-                                    child: Icon(
-                                      PhosphorIcons.trash(),
-                                      size: 18,
-                                      color: AppColors.error,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ];
-                          }).toList(),
                         ),
-                  const SizedBox(height: 12),
+                        const SizedBox(height: 24),
 
-                  const TwodKeyboardSection(),
-                ],
-              ),
+                        AnnouncementBar(
+                          message: "total_amount".tr(),
+                          trailingText: "$totalAmount ${"kyat".tr()}",
+                        ),
+                        const SizedBox(height: 12),
+
+                        betList.isEmpty
+                            ? EmptyStateWidget(
+                                icon: PhosphorIcons.warning(),
+                                title: "no_bet_number_title".tr(),
+                                description: "no_bet_number_des".tr(),
+                              )
+                            : AppTable(
+                                headers: const [
+                                  "number",
+                                  "multiplier",
+                                  "bet_amount",
+                                  "",
+                                ],
+                                columnFlex: const [2, 2, 2, 2],
+                                rows: betList.map((item) {
+                                  return [
+                                    item.betNumber,
+                                    "85",
+                                    item.betAmount.toString(),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        InkWell(
+                                          onTap: () =>
+                                              context.push("/2d-bet-list-edit"),
+                                          child: Icon(
+                                            PhosphorIcons.pen(),
+                                            size: 18,
+                                            color: Colors.black.withValues(
+                                              alpha: .5,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+                                        InkWell(
+                                          onTap: () {
+                                            ref
+                                                .read(twodBetProvider.notifier)
+                                                .removeBet(item.betNumber);
+                                          },
+                                          child: Icon(
+                                            PhosphorIcons.trash(),
+                                            size: 18,
+                                            color: AppColors.error,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ];
+                                }).toList(),
+                              ),
+                        const SizedBox(height: 12),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const Divider(height: 1, color: Colors.transparent),
+
+                const TwodKeyboardSection(),
+              ],
             ),
           ),
         ),

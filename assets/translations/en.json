@@ -173,5 +173,11 @@
   "noti_confirm_message": "Are you sure you want to change your notification settings?",
   "invalid_acc_no": "Invalid account number.",
   "please_select_bank": "Please select bank.",
-  "please_select_amt": "Please select amount."
+  "please_select_amt": "Please select amount.",
+  "2d_win_rate": "2D Win Rate",
+  "2d_total_bet": "2D Total Bet",
+  "2d_total_win": "2D Total Win",
+  "3d_total_bet": "3D Total Bet",
+  "3d_total_win": "3D Total Win",
+  "statistics": "Statistics"
 }

@@ -175,6 +175,7 @@ class _TwodKeyboardSectionState extends ConsumerState<TwodKeyboardSection> {
     final textTheme = Theme.of(context).textTheme;
 
     return Container(
+      margin: EdgeInsetsDirectional.only(top: 12),
       decoration: BoxDecoration(
         color: AppColors.cardBg,
         borderRadius: BorderRadius.circular(12),

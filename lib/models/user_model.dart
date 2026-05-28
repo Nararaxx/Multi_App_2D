@@ -7,6 +7,8 @@ class UserModel {
   final String role;
   final String invitationCode;
   final double balance;
+  final double twoDWinRate;
+  final double threeDWinRate;
   final double totalTwoDBetAmount;
   final double totalTwoDRewardAmount;
   final double totalThreeDBetAmount;
@@ -25,6 +27,8 @@ class UserModel {
     required this.role,
     required this.invitationCode,
     required this.balance,
+    required this.twoDWinRate,
+    required this.threeDWinRate,
     required this.totalTwoDBetAmount,
     required this.totalThreeDBetAmount,
     required this.totalTwoDRewardAmount,
@@ -36,6 +40,8 @@ class UserModel {
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
+    double toDouble(dynamic value) => (value as num?)?.toDouble() ?? 0.0;
+
     return UserModel(
       id: json['id'] ?? '',
       username: json['username'] ?? '',
@@ -44,21 +50,43 @@ class UserModel {
       status: json['status'] ?? '',
       role: json['role'] ?? '',
       invitationCode: json['invitationCode'] ?? '',
-      balance: (json['balance'] as num?)?.toDouble() ?? 0.0,
-      totalTwoDBetAmount:
-          (json['totalTwoDBetAmount'] as num?)?.toDouble() ?? 0.0,
-      totalThreeDBetAmount:
-          (json['totalThreeDBetAmount'] as num?)?.toDouble() ?? 0.0,
-      totalTwoDRewardAmount:
-          (json['totalTwoDRewardAmount'] as num?)?.toDouble() ?? 0.0,
-      totalThreeDRewardAmount:
-          (json['totalThreeDRewardAmount'] as num?)?.toDouble() ?? 0.0,
+      balance: toDouble(json['balance']),
+      twoDWinRate: toDouble(json['twoDWinRate']),
+      threeDWinRate: toDouble(json['threeDWinRate']), 
+      totalTwoDBetAmount: toDouble(json['totalTwoDBetAmount']),
+      totalThreeDBetAmount: toDouble(json['totalThreeDBetAmount']),
+      totalTwoDRewardAmount: toDouble(json['totalTwoDRewardAmount']),
+      totalThreeDRewardAmount: toDouble(json['totalThreeDRewardAmount']),
       createdAt: json['createdAt'] ?? '',
+      updatedAt: json['updatedAt'],
       agentId: json['agentId'],
       userAccountType: json['userAccountType'] != null
           ? UserAccountType.fromJson(json['userAccountType'])
           : null,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'username': username,
+      'phoneNumber': phoneNumber,
+      'invitedBy': invitedBy,
+      'status': status,
+      'role': role,
+      'invitationCode': invitationCode,
+      'balance': balance,
+      'twoDWinRate': twoDWinRate,
+      'threeDWinRate': threeDWinRate,
+      'totalTwoDBetAmount': totalTwoDBetAmount,
+      'totalThreeDBetAmount': totalThreeDBetAmount,
+      'totalTwoDRewardAmount': totalTwoDRewardAmount,
+      'totalThreeDRewardAmount': totalThreeDRewardAmount,
+      'createdAt': createdAt,
+      'updatedAt': updatedAt,
+      'agentId': agentId,
+      'userAccountType': userAccountType?.toJson(),
+    };
   }
 }
 
@@ -67,6 +95,7 @@ class UserAccountType {
   final double? twoDWinBetMultiplier;
   final double? nineThirtyWinBetMultiplier;
   final double? twelveZeroOneWinBetMultiplier;
+  final double? twoDWinRate;
   final double? twoWinBetMultiplier;
   final double? fourThirtyWinBetMultiplier;
   final double? twelveZeroSixWinBetMultiplier;
@@ -85,6 +114,7 @@ class UserAccountType {
 
   UserAccountType({
     required this.id,
+    this.twoDWinRate,
     this.twoDWinBetMultiplier,
     this.nineThirtyWinBetMultiplier,
     this.twelveZeroOneWinBetMultiplier,
@@ -106,12 +136,12 @@ class UserAccountType {
   });
 
   factory UserAccountType.fromJson(Map<String, dynamic> json) {
-    // Double ပြောင်းလဲခြင်းကို လွယ်ကူစေရန် helper function
     double? toDouble(dynamic value) =>
         (value is num?) ? value?.toDouble() : null;
 
     return UserAccountType(
       id: json['id'] ?? '',
+      twoDWinRate: toDouble(json['twoDWinRate']),
       twoDWinBetMultiplier: toDouble(json['twoDWinBetMultiplier']),
       nineThirtyWinBetMultiplier: toDouble(json['nineThirtyWinBetMultiplier']),
       twelveZeroOneWinBetMultiplier: toDouble(
@@ -143,5 +173,30 @@ class UserAccountType {
       referrals: json['referrals'] ?? [],
       blockNumbers: json['blockNumbers'] ?? [],
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'twoDWinRate': twoDWinRate,
+      'twoDWinBetMultiplier': twoDWinBetMultiplier,
+      'nineThirtyWinBetMultiplier': nineThirtyWinBetMultiplier,
+      'twelveZeroOneWinBetMultiplier': twelveZeroOneWinBetMultiplier,
+      'twoWinBetMultiplier': twoWinBetMultiplier,
+      'fourThirtyWinBetMultiplier': fourThirtyWinBetMultiplier,
+      'twelveZeroSixWinBetMultiplier': twelveZeroSixWinBetMultiplier,
+      'threeDWinBetMultiplier': threeDWinBetMultiplier,
+      'twoDCommissionPercentage': twoDCommissionPercentage,
+      'threeDCommissionPercentage': threeDCommissionPercentage,
+      'nineThirtyPermittedBetAmount': nineThirtyPermittedBetAmount,
+      'twelveZeroOnePermittedBetAmount': twelveZeroOnePermittedBetAmount,
+      'twoPermittedBetAmount': twoPermittedBetAmount,
+      'fourThirtyPermittedBetAmount': fourThirtyPermittedBetAmount,
+      'twelveZeroSixPermittedBetAmount': twelveZeroSixPermittedBetAmount,
+      'threeDPermittedBetAmount': threeDPermittedBetAmount,
+      'status': status,
+      'referrals': referrals,
+      'blockNumbers': blockNumbers,
+    };
   }
 }

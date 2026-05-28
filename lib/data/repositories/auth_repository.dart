@@ -107,7 +107,6 @@ class AuthRepository {
         );
   }
 
-  // Local Database မှ User ကို ပြန်ထုတ်ပြီး UserModel သို့ ပြောင်းခြင်း
   Future<UserModel> _fetchFromLocal() async {
     final query = await _db.select(_db.users).get();
     if (query.isEmpty) throw Exception("No local user data found");
@@ -115,6 +114,8 @@ class AuthRepository {
     final local = query.first;
     return UserModel(
       id: local.id,
+      threeDWinRate: local.threeDWinRate,
+      twoDWinRate: local.twoDWinRate,
       username: local.username,
       phoneNumber: local.phoneNumber,
       invitedBy: local.invitedBy,
