@@ -1,9 +1,12 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/utils/get_multiplier.dart';
 import 'package:base_2d3d_kit/presentations/screens/betting/widgets/bet_amount_player.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_table.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/confirm_dialog.dart';
 import 'package:base_2d3d_kit/presentations/widgets/layout/my_appbar.dart';
+import 'package:base_2d3d_kit/providers/active_session_provider.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:base_2d3d_kit/providers/twod/twod_bet_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -16,15 +19,21 @@ class TwodBetUpdate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authProvider).value?.user;
     final betList = ref.watch(twodBetProvider);
+    final activeSession = ref.watch(activeSessionProvider);
     final notifier = ref.read(twodBetProvider.notifier);
+    final displayMultiplier = BetMultiplierUtils.getBetMultiplier(
+      activeSession: activeSession,
+      accountType: user?.userAccountType,
+    );
 
     final rows = betList.map((item) {
       final controller = TextEditingController(text: item.betAmount.toString());
 
       return [
         item.betNumber,
-        "85",
+        displayMultiplier,
         Center(
           child: InkWell(
             onTap: () => notifier.removeBet(item.betNumber),

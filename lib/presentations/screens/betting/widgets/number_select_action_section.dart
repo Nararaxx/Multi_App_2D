@@ -1,5 +1,8 @@
+import 'package:base_2d3d_kit/core/utils/get_multiplier.dart';
 import 'package:base_2d3d_kit/presentations/screens/betting/widgets/bet_amount_player.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
+import 'package:base_2d3d_kit/providers/active_session_provider.dart';
+import 'package:base_2d3d_kit/providers/auth_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
@@ -15,7 +18,6 @@ class BettingActionSection extends ConsumerWidget {
   final VoidCallback onBetAmountChanged;
   final bool isRSelected;
   final VoidCallback onRToggled;
-  final String? multiplier;
 
   const BettingActionSection({
     super.key,
@@ -28,12 +30,17 @@ class BettingActionSection extends ConsumerWidget {
     required this.onBetAmountChanged,
     required this.isRSelected,
     required this.onRToggled,
-    this.multiplier = "600"
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
+    final user = ref.watch(authProvider).value?.user;
+    final activeSession = ref.watch(activeSessionProvider);
+    final displayMultiplier = BetMultiplierUtils.getBetMultiplier(
+      activeSession: activeSession,
+      accountType: user?.userAccountType,
+    );
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -66,7 +73,7 @@ class BettingActionSection extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 8),
               GestureDetector(
                 onTap: onRToggled,
                 child: Row(
@@ -102,7 +109,7 @@ class BettingActionSection extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      "${"multiplier".tr()} * $multiplier",
+                      "${"multiplier".tr()} * $displayMultiplier",
                       style: textTheme.labelSmall,
                     ),
                   ],
@@ -110,7 +117,7 @@ class BettingActionSection extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
           Row(
             children: [
               Text("${"bet_amount".tr()} : ", style: textTheme.bodySmall),
@@ -124,21 +131,21 @@ class BettingActionSection extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
 
           Row(
             children: [
-              Text("${"number".tr()} : ", style: const TextStyle(fontSize: 13)),
-              Expanded(child: _buildValueBox(totalCount)),
+              Text("${"number".tr()} : ", style: textTheme.labelSmall),
+              Expanded(child: _buildValueBox(totalCount, textTheme)),
               const SizedBox(width: 12),
               Text(
                 "${"total_amount".tr()} : ",
-                style: const TextStyle(fontSize: 13),
+                style: textTheme.labelSmall,
               ),
-              Expanded(child: _buildValueBox(totalAmount)),
+              Expanded(child: _buildValueBox(totalAmount, textTheme)),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
 
           AppButton(text: "con_btn".tr(), onPressed: onBetPressed),
         ],
@@ -146,16 +153,16 @@ class BettingActionSection extends ConsumerWidget {
     );
   }
 
-  Widget _buildValueBox(String value) {
+  Widget _buildValueBox(String value, TextTheme textTheme) {
     return Container(
-      height: 34,
+      height: 32,
       decoration: BoxDecoration(
         color: AppColors.cardBg,
         border: Border.all(color: AppColors.primary.withValues(alpha: .2)),
         borderRadius: BorderRadius.circular(8),
       ),
       alignment: Alignment.center,
-      child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis),
+      child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: textTheme.labelSmall,),
     );
   }
 }

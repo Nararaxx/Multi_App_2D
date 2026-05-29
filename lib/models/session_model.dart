@@ -46,6 +46,36 @@ class SessionModel {
     this.threeDDisplayNumber,
   });
 
+  SessionModel copyWith({
+    String? betTime,
+    String? betTimeStr,
+    String? closTime,
+    String? betDate,
+    String? nextSessionDate,
+    SessionStatus? status,
+    String? luckyNumber,
+    String? set,
+    String? value,
+    String? modern,
+    String? internet,
+    String? threeDDisplayNumber,
+  }) {
+    return SessionModel(
+      betTime: betTime ?? this.betTime,
+      betTimeStr: betTimeStr ?? this.betTimeStr,
+      closTime: closTime ?? this.closTime,
+      betDate: betDate ?? this.betDate,
+      nextSessionDate: nextSessionDate ?? this.nextSessionDate,
+      status: status ?? this.status,
+      luckyNumber: luckyNumber ?? this.luckyNumber,
+      set: set ?? this.set,
+      value: value ?? this.value,
+      modern: modern ?? this.modern,
+      internet: internet ?? this.internet,
+      threeDDisplayNumber: threeDDisplayNumber ?? this.threeDDisplayNumber,
+    );
+  }
+
   factory SessionModel.fromJson(Map<String, dynamic> json) {
     return SessionModel(
       betTime: json['betTime'] ?? "",

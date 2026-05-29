@@ -71,7 +71,6 @@ class _TwodQuickSelectScreenState extends ConsumerState<TwodQuickSelectScreen> {
     void submitBets() {
       final amountText = _amountController.text.trim();
 
-      // ၁။ ဂဏန်း ရွေးထားခြင်း ရှိမရှိ စစ်ဆေးခြင်း
       if (selectedNumbers.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -85,7 +84,6 @@ class _TwodQuickSelectScreenState extends ConsumerState<TwodQuickSelectScreen> {
         return;
       }
 
-      // ၂။ Bet Amount ထည့်ထားခြင်း ရှိမရှိ စစ်ဆေးခြင်း
       if (amountText.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

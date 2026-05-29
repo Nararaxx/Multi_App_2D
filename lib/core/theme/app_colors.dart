@@ -19,5 +19,5 @@ class AppColors {
 
   static const Color accent = Color(0xFFD4CD0E);
   static const Color error = Color(0xffE70004);
-  static const Color success = Color.fromARGB(255, 13, 163, 20);
+  static const Color success = Color(0xff3CC424);
 }

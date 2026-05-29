@@ -1,5 +1,6 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/core/utils/datetime_utils.dart';
+import 'package:base_2d3d_kit/core/utils/get_multiplier.dart';
 import 'package:base_2d3d_kit/models/session_model.dart';
 import 'package:base_2d3d_kit/presentations/screens/betting/widgets/twod_keyboard_section.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/announcement_bar.dart';
@@ -64,11 +65,17 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final user = ref.watch(authProvider).value?.user;
     final activeSession = ref.watch(activeSessionProvider);
     final status = activeSession.status;
     final textTheme = Theme.of(context).textTheme;
     final betList = ref.watch(twodBetProvider);
     final totalAmount = ref.watch(twodBetProvider.notifier).totalAmount;
+
+    final displayMultiplier = BetMultiplierUtils.getBetMultiplier(
+      activeSession: activeSession,
+      accountType: user?.userAccountType,
+    );
 
     ref.listen<AsyncValue<TwodPlaceBetState>>(twodPlaceBetProvider, (
       previous,
@@ -195,7 +202,7 @@ class _TwodBettingScreenState extends ConsumerState<TwodBettingScreen> {
                                 rows: betList.map((item) {
                                   return [
                                     item.betNumber,
-                                    "85",
+                                    displayMultiplier,
                                     item.betAmount.toString(),
                                     Row(
                                       mainAxisAlignment:

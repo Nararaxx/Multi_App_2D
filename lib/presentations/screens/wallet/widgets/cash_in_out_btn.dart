@@ -1,27 +1,41 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class CashInOutBtn extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final String? imageUrl;
   final String label;
   final VoidCallback? onTap;
   final bool isFlipped;
 
   const CashInOutBtn({
     super.key,
-    required this.icon,
+    this.icon,
+    this.imageUrl,
     required this.label,
     required this.onTap,
     required this.isFlipped,
-  });
+  }) : assert(icon != null || imageUrl != null, 'You must provide either an icon or an imageUrl');
 
   @override
   Widget build(BuildContext context) {
-    Widget iconWidget = Icon(
-      icon,
-      color: Colors.black.withValues(alpha: .8),
-      size: 28,
-    );
+    Widget iconWidget;
+    
+    if (imageUrl != null) {
+      iconWidget = SvgPicture.asset(
+        imageUrl!,
+        height: 28,
+        width: 28
+      );
+    } else {
+      iconWidget = Icon(
+        icon,
+        color: Colors.black.withValues(alpha: .8),
+        size: 28,
+      );
+    }
+
     if (isFlipped) {
       iconWidget = Transform.flip(flipX: true, child: iconWidget);
     }

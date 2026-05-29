@@ -128,7 +128,6 @@ class _TwodSelectScreenState extends ConsumerState<TwodSelectScreen> {
               ),
 
               BettingActionSection(
-                multiplier: "85",
                 balance: user?.balance.toString() ?? "0",
                 betAmountController: _betAmountController,
                 step: 100,

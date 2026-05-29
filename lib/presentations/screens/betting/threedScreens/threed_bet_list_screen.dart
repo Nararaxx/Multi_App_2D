@@ -1,4 +1,5 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
+import 'package:base_2d3d_kit/core/utils/get_multiplier.dart';
 import 'package:base_2d3d_kit/models/session_model.dart';
 import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/announcement_bar.dart';
 import 'package:base_2d3d_kit/presentations/widgets/common/app_button.dart';
@@ -26,11 +27,16 @@ class ThreedBetListScreen extends ConsumerWidget {
     final placeBetState = ref.watch(placeBetProvider);
     final betList = ref.watch(threedBetProvider);
     final notifier = ref.read(threedBetProvider.notifier);
+    final user = ref.watch(authProvider).value?.user;
+    final displayMultiplier = BetMultiplierUtils.getBetMultiplier(
+      activeSession: activeSession,
+      accountType: user?.userAccountType,
+    );
 
     final rows = betList.map((item) {
       return [
         item.betNumber,
-        "600",
+        displayMultiplier,
         item.betAmount.toString(),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

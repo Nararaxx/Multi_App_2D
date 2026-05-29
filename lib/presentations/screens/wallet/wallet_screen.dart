@@ -97,7 +97,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                   children: [
                     Expanded(
                       child: CashInOutBtn(
-                        icon: PhosphorIconsRegular.handCoins,
+                        imageUrl: "assets/images/cash_in_icon.svg",
                         label: "cash_in".tr(),
                         isFlipped: false,
                         onTap: () => handleCashTap("/cash-in"),
@@ -106,7 +106,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: CashInOutBtn(
-                        icon: PhosphorIconsRegular.handCoins,
+                        imageUrl: "assets/images/cash_out_icon.svg",
                         label: "cash_out".tr(),
                         isFlipped: true,
                         onTap: () => handleCashTap("/cash-out"),
@@ -122,7 +122,8 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                     return Column(
                       children: [
                         ConfigItem(
-                          icon: PhosphorIconsRegular.video,
+                          imageUrl: "assets/images/cash_in_icon.svg",
+                          // icon: PhosphorIconsRegular.video,
                           label: "cash_in_vid".tr(),
                           value: config?.cashInVideo,
                           type: ConfigItemType.webView,
@@ -130,7 +131,8 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                         SizedBox(height: 12),
         
                         ConfigItem(
-                          icon: PhosphorIconsRegular.video,
+                          // icon: PhosphorIconsRegular.video,
+                          imageUrl: "assets/images/cash_out_icon.svg",
                           label: "cash_out_vid".tr(),
                           value: config?.cashOutVideo,
                           type: ConfigItemType.webView,
@@ -138,7 +140,8 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                         SizedBox(height: 12),
         
                         ConfigItem(
-                          icon: PhosphorIconsRegular.deviceMobile,
+                          // icon: PhosphorIconsRegular.deviceMobile,
+                          imageUrl: "assets/images/proicons_phone.svg",
                           label: "app_user_guide_vid".tr(),
                           value: config?.howToVideo,
                           type: ConfigItemType.webView,
@@ -147,6 +150,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
         
                         ConfigItem(
                           icon: PhosphorIconsRegular.gameController,
+                          iconColor: Color(0xffA736AC),
                           label: "place_bet_vid".tr(),
                           value: config?.howToPlay,
                           type: ConfigItemType.webView,
@@ -154,7 +158,8 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                         SizedBox(height: 12),
         
                         ConfigItem(
-                          icon: PhosphorIconsRegular.telegramLogo,
+                          imageUrl: "assets/images/telegram_icon.svg",
+                          // icon: PhosphorIconsRegular.telegramLogo,
                           label: "contact_telegram".tr(),
                           value: config?.telegram,
                           type: ConfigItemType.telegram,
@@ -162,7 +167,8 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                         SizedBox(height: 12),
         
                         ConfigItem(
-                          icon: PhosphorIconsRegular.chatsCircle,
+                          imageUrl: "assets/images/viber_icon.svg",
+                          // icon: PhosphorIconsRegular.chatsCircle,
                           label: "contact_viber".tr(),
                           value: config?.viber,
                           type: ConfigItemType.viber,

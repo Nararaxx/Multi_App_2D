@@ -1,9 +1,11 @@
 import 'package:base_2d3d_kit/core/theme/app_colors.dart';
 import 'package:base_2d3d_kit/core/utils/datetime_utils.dart';
 import 'package:base_2d3d_kit/models/transaction_model.dart';
+import 'package:base_2d3d_kit/presentations/screens/wallet/widgets/status_badge.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class TransactionItemWidget extends StatelessWidget {
   final TransactionModel transaction;
@@ -35,12 +37,14 @@ class TransactionItemWidget extends StatelessWidget {
               ),
             ),
             child: Center(
-              child: Transform.flip(
-                flipX: isCashOut,
-                child: Icon(
-                  PhosphorIcons.handCoins(PhosphorIconsStyle.regular),
-                  size: 28,
-                  color: AppColors.primary,
+              child: SizedBox(
+                width: 28,
+                height: 28,
+                child: SvgPicture.asset(
+                  isCashOut
+                      ? "assets/images/cash_out_icon.svg"
+                      : "assets/images/cash_in_icon.svg",
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
@@ -56,13 +60,14 @@ class TransactionItemWidget extends StatelessWidget {
                   style: textTheme.bodyMedium,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
                 Row(
                   children: [
                     Text(
                       "Transaction ID",
                       style: textTheme.labelSmall?.copyWith(
                         color: Colors.black.withValues(alpha: .5),
+                        fontFamily: GoogleFonts.poppins().fontFamily,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -77,6 +82,16 @@ class TransactionItemWidget extends StatelessWidget {
                     ),
                   ],
                 ),
+                SizedBox(height: 4),
+                Text(
+                  DateTimeUtils.convertDateFormat(
+                    transaction.createdAt.toString(),
+                  ),
+                  style: textTheme.labelSmall?.copyWith(
+                    color: Colors.black.withValues(alpha: .5),
+                    fontFamily: GoogleFonts.poppins().fontFamily,
+                  ),
+                ),
               ],
             ),
           ),
@@ -87,17 +102,17 @@ class TransactionItemWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                NumberFormat("#,##0").format(transaction.amount.toInt()),
+                "${isCashOut ? "-" : "+"} ${NumberFormat("#,##0").format(transaction.amount.toInt())}",
                 style: textTheme.bodyMedium?.copyWith(
-                  color: isCashOut ? AppColors.error : AppColors.success,
-                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                  fontFamily: GoogleFonts.poppins().fontFamily
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
+              StatusBadge(status: transaction.status),
+              const SizedBox(height: 4),
               Text(
-                DateTimeUtils.convertDateFormat(
-                  transaction.createdAt.toString(),
-                ),
+                DateTimeUtils.formatTo12Hour(transaction.createdAt.toString()),
                 style: textTheme.labelSmall?.copyWith(
                   color: Colors.black.withValues(alpha: .5),
                 ),

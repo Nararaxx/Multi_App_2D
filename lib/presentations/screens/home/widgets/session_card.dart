@@ -25,6 +25,26 @@ class SessionCard extends ConsumerWidget {
 
     final isSkeleton = Skeletonizer.maybeOf(context)?.enabled ?? false;
 
+    final bool isTW = data.betTime == "TWELVE_ZERO_SIX";
+
+    final bgGradient = isTW
+        ? LinearGradient(
+            colors: [
+              Color(0xFFED70D2).withValues(alpha: .8),
+              Color(0xFFC9C9C9).withValues(alpha: .5),
+            ],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          )
+        : LinearGradient(
+            colors: [
+              Color(0xFF57AEE4).withValues(alpha: .8),
+              Color(0xFFDCE2E6).withValues(alpha: .5),
+            ],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          );
+
     void navigateToPlay(BuildContext context) {
       ref
           .read(activeSessionProvider.notifier)
@@ -79,26 +99,33 @@ class SessionCard extends ConsumerWidget {
       }
     }
 
-    return Card(
+    return Container(
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
-      shape: RoundedRectangleBorder(
-        side: BorderSide(color: AppColors.primary.withValues(alpha: .2)),
+      decoration: BoxDecoration(
+        gradient: bgGradient,
         borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(PhosphorIcons.clock(), size: 18, color: AppColors.primary),
-                const SizedBox(width: 4),
+                Icon(
+                  PhosphorIcons.clock(PhosphorIconsStyle.fill),
+                  color: Colors.white,
+                  size: 14,
+                ),
+                const SizedBox(width: 6),
                 Text(
-                  data.closTime,
+                  data.betTimeStr,
                   style: textTheme.labelSmall?.copyWith(
                     fontFamily: poppins,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
                   ),
                 ),
                 const Spacer(),
@@ -106,40 +133,41 @@ class SessionCard extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.only(right: 8.0),
                     child: Text(
-                      "CLOSED",
+                      "Closed",
                       style: textTheme.labelSmall?.copyWith(
                         fontFamily: poppins,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.error,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFFC62828),
                       ),
                     ),
                   ),
               ],
             ),
-            const SizedBox(height: 6),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
                       data.luckyNumber ?? "--",
-                      style: textTheme.displaySmall?.copyWith(
-                        fontFamily: poppins,
-                        fontWeight: FontWeight.w600,
+                      style: textTheme.headlineLarge?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(width: 32),
                     Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         if (data.betTimeStr == "3D")
                           Text(
                             "3D",
                             style: textTheme.bodySmall?.copyWith(
                               fontFamily: poppins,
+                              color: Colors.white70,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         _buildDataRow("SET", data.set, textTheme, poppins),
@@ -164,8 +192,8 @@ class SessionCard extends ConsumerWidget {
                   ],
                 ),
                 SizedBox(
-                  height: 28,
-                  width: 85,
+                  height: 30,
+                  width: 90,
                   child: AppButton(
                     text: "place_bet".tr(),
                     onPressed: () => handleTap(context, ref, isOpen),
@@ -186,15 +214,21 @@ class SessionCard extends ConsumerWidget {
     String? fontFamily,
   ) {
     if (value == null || value.isEmpty) return const SizedBox.shrink();
-    final style = textTheme.bodySmall?.copyWith(fontFamily: fontFamily);
+    final style = textTheme.bodySmall?.copyWith(
+      fontFamily: fontFamily,
+      color: Colors.white70,
+    );
 
     return Row(
       children: [
         Text(label, style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
-        SizedBox(width: 12),
+        const SizedBox(width: 12),
         Text(
           value,
-          style: style?.copyWith(fontWeight: FontWeight.w500),
+          style: style?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
